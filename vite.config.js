@@ -27,8 +27,8 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icons/*.png', 'logo.svg'],
       manifest: {
         id: './',
-        name: 'Saphal CA Intelligence Lab',
-        short_name: 'CA Lab',
+        name: 'Saphal Hub',
+        short_name: 'Saphal Hub',
         description: 'The practice library and toolkit for a Chartered Accountant in Nepal, by Saphal & Associates, Chartered Accountants.',
         start_url: './',
         scope: './',

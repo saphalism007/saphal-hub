@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Saphal CA Intelligence Lab. Newest first. Dates in AD with BS.
+All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
 ## v1.0.0, 2 December 2026 (16 Mangsir 2083)
 

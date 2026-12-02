@@ -36,7 +36,8 @@ export const RATES = {
     childEducation: { fraction: 0.25, cap: 25000, source: 'Schedule 1, section 1(16Kha), added by Finance Act 2083', verify: false },
     pensionReduction: { fractionOfFirstBand: 0.25, source: 'Schedule 1, section 1(9Ka)', verify: false },
     disabilityReduction: { fractionOfFirstBand: 0.5, source: 'Schedule 1, section 1(10)', verify: false },
-    femaleRebate: { rate: 0.10, source: 'Schedule 1, section 1(5): 10% rebate for a resident woman with only employment income; IRD rate sheet 2083/84', verify: false },
+    // Applied to tax other than the 1% social security tax, as in the owner's payroll practice. Not stated expressly in the Act text read so far.
+    femaleRebate: { rate: 0.10, excludesSsTax: true, source: 'Schedule 1, section 1(5): 10% rebate for a resident woman with only employment income; IRD rate sheet 2083/84', verify: true },
     // IRD rate sheet states 15% or 750, whichever is lower. The ICAN Sixth Edition shows 1,500. Kept at 750 until Rule 17 is read.
     medicalCredit: { rate: 0.15, cap: 750, source: 'Section 51 and Rule 17; IRD rate sheet 2083/84', verify: true },
     remoteArea: {
@@ -136,6 +137,9 @@ export const RATES = {
     withholdingSource: 'VAT Rules 2053, Rule 6Ga, as amended 2083 (previously 50%)',
   },
 
+  // IRD revenue codes for salary withholding deposits. From the owner's payroll workbook and IRD practice.
+  revenueCodes: { socialSecurityTax: '11111', remunerationTax: '11211' },
+
   // Depreciation, Schedule 2. Checked 2 Dec 2026.
   depreciation: {
     source: 'Income Tax Act 2058, section 19 and Schedule 2',
@@ -162,6 +166,10 @@ export const RATES = {
     minimumDearness: 7380,
     minimumMonthly: 19550,
     homeLeave: { workDaysPerLeaveDay: 20, maxAccumulate: 90 },
+    // Labour Act 2074 section 37: festival allowance of one month's basic salary a year.
+    festivalAllowanceMonths: 1,
+    // Employer 20% under SSF = 10% provident fund + 8.33% gratuity + 1.67% other schemes; employee 11% = 10% + 1%.
+    ssfSplit: { employerPf: 0.10, employerGratuity: 0.0833, employerOther: 0.0167, employeePf: 0.10, employeeOther: 0.01 },
     sickLeave: { perYear: 12, maxAccumulate: 45 },
   },
 

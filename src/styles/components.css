@@ -338,3 +338,5 @@ fieldset.pool-set legend { font-size: var(--text-sm); font-weight: 600; padding:
 .dl-row.is-soon .dl-when { color: var(--warn); font-weight: 600; }
 @media (max-width: 480px) { .dl-summary { grid-template-columns: repeat(2, 1fr); } .dl-when { max-width: 5.5em; white-space: normal; } }
 .home-dl .dl-row { padding-left: var(--s-3); }
+.payroll-sheet { font-size: var(--text-sm); white-space: nowrap; }
+.calc-result .section-title, #result .section-title { margin: var(--s-5) 0 var(--s-2); }

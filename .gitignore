@@ -6,3 +6,8 @@ ICAN CAP III Study Material/
 .DS_Store
 *.log
 .certs/
+
+# Owner samples (may hold client data)
+*.xlsx
+*.xls
+*.csv

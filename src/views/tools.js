@@ -9,6 +9,7 @@ import { pageHead } from './_parts.js';
 
 const TOOLS = [
   { id: 'salary-tds', icon: 'Receipt', title: 'Salary TDS, FY 2083/84', blurb: 'Individual and couple, SSF and non SSF, monthly and annual.', ready: true },
+  { id: 'payroll', icon: 'Users', title: 'Payroll, SSF and non SSF', blurb: 'Salary structure, tax, 12 month salary sheet and deposit dates.', ready: true },
   { id: 'advance-tax', icon: 'Calculator', title: 'Advance tax, Section 94', blurb: 'Installments with interest on shortfall.', ready: true },
   { id: 'penalty', icon: 'Gavel', title: 'Penalty and interest', blurb: 'Pick any provision, enter amount and dates.', ready: true },
   { id: 'vat-tds', icon: 'Percent', title: 'VAT and TDS', blurb: 'VAT inclusive and exclusive, every TDS type.', ready: true },
@@ -31,6 +32,7 @@ const projectedNote = (y) => isVerifiedYear(y) ? '' :
 // Calculators live in src/tools/<id>.js and load only when opened.
 const LOADERS = {
   'salary-tds': () => import('../tools/salary-tds.js'),
+  payroll: () => import('../tools/payroll.js'),
   'advance-tax': () => import('../tools/advance-tax.js'),
   penalty: () => import('../tools/penalty.js'),
   'vat-tds': () => import('../tools/vat-tds.js'),

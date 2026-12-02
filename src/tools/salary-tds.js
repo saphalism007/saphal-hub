@@ -70,7 +70,8 @@ export function salaryTax(v) {
 
   const ssWaived = scheme === 'ssf';
   const slab = slabTax(balance, { ssWaived });
-  const rebate = v.female ? slab.total * P.femaleRebate.rate : 0;
+  const ssTaxAmount = slab.rows[0]?.tax || 0;
+  const rebate = v.female ? (slab.total - (P.femaleRebate.excludesSsTax ? ssTaxAmount : 0)) * P.femaleRebate.rate : 0;
   const afterRebate = slab.total - rebate;
   const medical = Math.min(parseAmount(v.medical) * P.medicalCredit.rate, P.medicalCredit.cap, afterRebate);
   const tax = Math.max(0, afterRebate - medical);
@@ -104,7 +105,7 @@ function compute(v) {
     rows.push([`${b.label} at ${pct(b.rate * 100)}`, npr(b.tax), { indent: true, note: b.waived ? 'Social security tax not charged for an SSF contributor.' : `On ${npr(b.amount)}` }]);
   }
   rows.push(['Tax before rebate and credit', npr(r.slab.total), { strong: true }]);
-  if (r.rebate) rows.push(['Less: 10% rebate for a woman', npr(-r.rebate)]);
+  if (r.rebate) rows.push(['Less: 10% rebate for a woman', npr(-r.rebate), { note: 'On tax other than the 1% social security tax. Verify.' }]);
   if (r.medical) rows.push(['Less: medical tax credit', npr(-r.medical)]);
   rows.push(['Annual tax', npr(r.tax), { strong: true }], [`Monthly TDS (over ${r.months} months)`, npr(r.monthly), { strong: true }]);
 

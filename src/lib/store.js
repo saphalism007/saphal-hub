@@ -68,12 +68,12 @@ export const store = {
   setting(k, v) { state.settings[k] = v; save(); },
 
   exportJson() {
-    return JSON.stringify({ app: 'saphal-ca-intelligence-lab', exportedAt: new Date().toISOString(), data: state }, null, 2);
+    return JSON.stringify({ app: 'saphal-hub', exportedAt: new Date().toISOString(), data: state }, null, 2);
   },
   importJson(text) {
     const parsed = JSON.parse(text);
     const data = parsed.data || parsed;
-    if (typeof data !== 'object' || !('bookmarks' in data)) throw new Error('This file is not a CA Lab backup.');
+    if (typeof data !== 'object' || !('bookmarks' in data)) throw new Error('This file is not a Saphal Hub backup.');
     state = { ...DEFAULTS(), ...data };
     save();
   },

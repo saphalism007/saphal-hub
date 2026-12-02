@@ -97,7 +97,7 @@ export function markActive(path) {
 
 export function setTitle(text) {
   document.getElementById('topbar-title').textContent = text || '';
-  document.title = text ? `${text} | CA Lab` : 'Saphal CA Intelligence Lab';
+  document.title = text ? `${text} | Saphal Hub` : 'Saphal Hub';
 }
 
 export const todayLine = () => formatBoth(new Date());

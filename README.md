@@ -1,4 +1,4 @@
-# Saphal CA Intelligence Lab
+# Saphal Hub
 
 The practice library and toolkit for a Chartered Accountant in Nepal, by Saphal & Associates, Chartered Accountants, Kathmandu.
 

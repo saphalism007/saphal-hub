@@ -1,8 +1,8 @@
 {
-  "name": "saphal-ca-intelligence-lab",
+  "name": "saphal-hub",
   "private": true,
   "version": "1.0.0",
-  "description": "Saphal CA Intelligence Lab, by Saphal & Associates, Chartered Accountants",
+  "description": "Saphal Hub, by Saphal & Associates, Chartered Accountants",
   "type": "module",
   "scripts": {
     "dev": "vite --host",

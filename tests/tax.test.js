@@ -72,3 +72,18 @@ test('per unit fine with cap (Labour Act contracts)', () => {
   assert.equal(penaltyAmount(p, { amount: 12 }).amount, 120000);
   assert.equal(penaltyAmount(p, { amount: 80 }).amount, 500000);
 });
+
+test('payroll matches the owner workbook method (SSF, 18 lakh gross)', async () => {
+  const { payroll } = await import('../src/tools/_payroll.js');
+  const r = payroll({ scheme: 'ssf', gross: 1800000, basic: 12170, da: 7370 });
+  assert.equal(r.otherPm, 129446);
+  assert.equal(r.otherAshadh, 129444);
+  assert.equal(r.assessable, 1829208);
+  assert.equal(r.retire, 45276);
+  assert.equal(r.netTax, 106786);
+  assert.equal(r.months[0].tds, 8899);
+  assert.equal(r.months[11].tds, 8897);
+  assert.ok(r.checks.grossAgrees && r.checks.taxAgrees);
+  const pf = payroll({ scheme: 'pf', gross: 1800000, basic: 12170, da: 7380 });
+  assert.equal(pf.sstYear, 10000); // 1% social security tax applies outside SSF
+});

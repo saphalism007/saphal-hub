@@ -1,6 +1,6 @@
 // Firm identity and standing text. Edit here, used everywhere (screen and print).
 export const SITE = {
-  appName: 'Saphal CA Intelligence Lab',
+  appName: 'Saphal Hub',
   subtitle: 'by Saphal & Associates, Chartered Accountants',
   firm: 'Saphal & Associates',
   firmLong: 'Saphal & Associates, Chartered Accountants',

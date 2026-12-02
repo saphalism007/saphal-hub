@@ -68,7 +68,7 @@ export function render() {
         const a = e.target.closest('[data-a]')?.dataset.a;
         if (a === 'export') {
           const blob = new Blob([store.exportJson()], { type: 'application/json' });
-          const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `ca-lab-backup-${formatBsIso(adToBs(new Date()))}.json` });
+          const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `saphal-hub-backup-${formatBsIso(adToBs(new Date()))}.json` });
           link.click();
           setTimeout(() => URL.revokeObjectURL(link.href), 2000);
           toast('Backup exported');

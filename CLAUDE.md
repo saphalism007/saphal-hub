@@ -1,4 +1,4 @@
-# Saphal CA Intelligence Lab: standing rules
+# Saphal Hub: standing rules
 
 Owner: CA Saphal Maharjan, Proprietor, Saphal & Associates, Chartered Accountants, Kathmandu.
 Purpose: the complete practical library and toolkit for a Chartered Accountant practising in Nepal.
@@ -7,10 +7,13 @@ Every session follows these rules without being reminded.
 ## 1. Working rules
 
 - Work in phases (see PROGRESS.md). At the end of a phase: bump version, update CHANGELOG.md and PROGRESS.md, commit locally.
-- Standing instruction (2 Dec 2026, 16 Mangsir 2083): run Phases 2 to 8 continuously without asking, moving to the next phase as soon as one is committed. Stop only after Phase 8. Phase 9 (deploy) still waits for the owner to say "deploy".
-- Build locally. Commit after every meaningful step. Do NOT push to GitHub or deploy until the owner says "deploy".
+- The app is named Saphal Hub (renamed from Saphal CA Intelligence Lab on 2 Dec 2026). The repo and live URL keep the old slug unless the owner asks to rename them. The localStorage key `scil.v1` must never change, or users lose their data.
+- Deployed 2 Dec 2026 (v1.0.0) on the owner's "deploy". Pushing to `main` publishes the live site through GitHub Actions. Commit after every meaningful step.
+- End of every chat (standing instruction, 2 Dec 2026): finish the reply with the current app version and the links, so the owner can match the version shown in the app:
+  `Version vX.Y.Z | Live: https://saphalism007.github.io/saphal-ca-intelligence-lab/ | GitHub: https://github.com/saphalism007/saphal-ca-intelligence-lab`
+- The git token in the Mac keychain lacks the `workflow` scope: edit `.github/workflows/` on github.com, not by push.
 - Dev server: `npm run dev` (Vite with `--host`, port 5173). The owner tests on iPhone and iPad over home Wi Fi at `http://<Mac LAN IP>:5173`.
-- Deploy target (only on "deploy"): repo `saphal-ca-intelligence-lab` on the owner's GitHub account (saphalism007), GitHub Pages through a GitHub Actions workflow. v1.0.0 is released at first deployment.
+- Deploy target: repo `saphal-ca-intelligence-lab` on the owner's GitHub account (saphalism007), GitHub Pages through `.github/workflows/deploy.yml`.
 
 ## 2. Versioning protocol (automatic, every session)
 
@@ -34,7 +37,7 @@ At the end of EVERY session in which anything changed, without being asked:
    Omit empty groups. Compute the BS date with `node scripts/bs-date.mjs` (never guess it).
 3. Update PROGRESS.md (phase status, done, pending, Verify list).
 4. The in app version info reads package.json and CHANGELOG.md automatically, so no other file needs editing. The service worker cache is versioned from the build, so the "Update available" banner appears by itself.
-5. Run `npm run check` and `npm run build`, then commit locally.
+5. Run `npm run check`, `npm test` and `npm run build`, commit, then push to `main` and confirm the Actions run passed.
 
 ## 3. Accuracy rules (non negotiable)
 
