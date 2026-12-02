@@ -1,0 +1,35 @@
+/* Print and Save as PDF, with firm branding on every page. */
+
+.print-head, .print-foot { display: none; }
+
+@media print {
+  @page { size: A4; margin: 18mm 16mm 20mm; }
+  :root { color-scheme: light; --reading-scale: 0.92; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .sidebar, .tabbar, .topbar, .article-tools, .toc, .banner, .overlay, .no-print, .app-footer, .pager, .hl-pop { display: none !important; }
+  .shell { display: block !important; }
+  .main { padding: 0 !important; }
+  .view { padding: 0 !important; max-width: none !important; animation: none !important; }
+  .prose > * { content-visibility: visible !important; }
+  .article-layout { display: block !important; }
+  .prose, .article-head, .summary-box, .article-foot { max-width: none !important; }
+  a { color: #111 !important; text-decoration: none; }
+  .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; word-break: break-all; }
+  .card, .callout, .summary-box, .table-wrap { box-shadow: none !important; break-inside: avoid; }
+  .prose h2, .prose h3 { break-after: avoid; }
+  table { font-size: 9.5pt; }
+  .hl { background: #f6e3a8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .print-head {
+    display: flex !important; align-items: center; gap: 12px;
+    padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1.5px solid #b98a24;
+  }
+  .print-head img { width: 40px; height: 40px; }
+  .print-head .firm { font-family: var(--font-display); font-size: 15pt; font-weight: 600; color: #16273c; }
+  .print-head .sub { font-size: 8.5pt; color: #555; }
+  .print-head .right { margin-left: auto; text-align: right; font-size: 8pt; color: #555; }
+  .print-foot {
+    display: block !important; margin-top: 24px; padding-top: 8px; border-top: 1px solid #ccc;
+    font-size: 7.5pt; color: #666; line-height: 1.5;
+  }
+}

@@ -1,0 +1,162 @@
+/* Design tokens. Brand from the Saphal & Associates seal: navy lettering,
+   gold ring, green tick, cream paper. Every colour in the app comes from here. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Brand */
+  --navy-950: #0d1826;
+  --navy-900: #16273c;
+  --navy-800: #1e3651;
+  --navy-700: #254568;
+  --navy-600: #2d5680;
+  --gold-600: #96691c;
+  --gold-500: #b98a24;
+  --gold-400: #c9a24a;
+  --gold-100: #f5e8c8;
+  --green-600: #4a772a;
+  --cream: #fdfbf6;
+
+  /* Surfaces and ink (light) */
+  --bg: #f6f3ec;
+  --surface: #fffefb;
+  --surface-2: #faf7f0;
+  --surface-sunk: #efebe2;
+  --ink: #1a2433;
+  --ink-2: #4a5565;
+  --ink-3: #7b8594;
+  --line: #e4dfd3;
+  --line-strong: #d3ccbd;
+  --brand: var(--navy-900);
+  --brand-ink: var(--navy-700);
+  --accent: var(--gold-500);
+  --accent-ink: var(--gold-600);
+  --accent-soft: #f7efdc;
+  --focus: #2d5680;
+
+  --good: #3a6b23;
+  --good-soft: #e9f2e1;
+  --warn: #8a5a0b;
+  --warn-soft: #fbf1dc;
+  --bad: #9b2c2c;
+  --bad-soft: #f9e8e6;
+  --info-soft: #e8eef5;
+
+  --mark: #f6e3a8;
+
+  /* Module accent, overridden per module on the page container */
+  --mod: var(--navy-700);
+  --mod-soft: color-mix(in srgb, var(--mod) 9%, var(--surface));
+  --mod-line: color-mix(in srgb, var(--mod) 24%, var(--line));
+
+  /* Type */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: ui-serif, "New York", "Iowan Old Style", "Charter", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.25rem;
+  --reading-scale: 1;
+
+  /* Space: 8 px grid (4 px half steps for fine tuning) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 40px;
+  --s-8: 48px;
+  --s-9: 64px;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --hair: 1px solid var(--line);
+
+  --shadow-1: 0 1px 2px rgba(22, 39, 60, 0.05);
+  --shadow-2: 0 1px 2px rgba(22, 39, 60, 0.04), 0 4px 16px rgba(22, 39, 60, 0.06);
+  --shadow-3: 0 2px 6px rgba(22, 39, 60, 0.06), 0 18px 48px rgba(22, 39, 60, 0.16);
+
+  --sidebar-w: 272px;
+  --topbar-h: 56px;
+  --tabbar-h: 56px;
+  --measure: 70ch;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 160ms;
+
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+/* Dark: deep navy ground, warm ink, gold kept muted. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c141f;
+    --surface: #111b28;
+    --surface-2: #142030;
+    --surface-sunk: #0a111a;
+    --ink: #e9e6df;
+    --ink-2: #b3b8c0;
+    --ink-3: #848c98;
+    --line: #223043;
+    --line-strong: #2e3f55;
+    --brand: #e9e6df;
+    --brand-ink: #a9c3e0;
+    --accent: #d4b065;
+    --accent-ink: #e0bd73;
+    --accent-soft: #2a2414;
+    --focus: #8fb2d1;
+    --good: #93c46c;
+    --good-soft: #17271a;
+    --warn: #e0b45e;
+    --warn-soft: #2b2312;
+    --bad: #e58b84;
+    --bad-soft: #321b1b;
+    --info-soft: #162435;
+    --mark: #5a4a1e;
+    --mod: var(--mod-dark, #8fb2d1);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.35);
+    --shadow-3: 0 2px 8px rgba(0, 0, 0, 0.4), 0 24px 56px rgba(0, 0, 0, 0.55);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c141f;
+  --surface: #111b28;
+  --surface-2: #142030;
+  --surface-sunk: #0a111a;
+  --ink: #e9e6df;
+  --ink-2: #b3b8c0;
+  --ink-3: #848c98;
+  --line: #223043;
+  --line-strong: #2e3f55;
+  --brand: #e9e6df;
+  --brand-ink: #a9c3e0;
+  --accent: #d4b065;
+  --accent-ink: #e0bd73;
+  --accent-soft: #2a2414;
+  --focus: #8fb2d1;
+  --good: #93c46c;
+  --good-soft: #17271a;
+  --warn: #e0b45e;
+  --warn-soft: #2b2312;
+  --bad: #e58b84;
+  --bad-soft: #321b1b;
+  --info-soft: #162435;
+  --mark: #5a4a1e;
+  --mod: var(--mod-dark, #8fb2d1);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-3: 0 2px 8px rgba(0, 0, 0, 0.4), 0 24px 56px rgba(0, 0, 0, 0.55);
+}
+:root[data-theme="light"] { color-scheme: light; }

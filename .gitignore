@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dev-dist/
+.reference/
+ICAN CAP III Study Material/
+.DS_Store
+*.log
+.certs/
