@@ -4,7 +4,7 @@ All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0
 
 ## v1.1.0, 2 December 2026 (16 Mangsir 2083)
 
-Summary: The app is renamed Saphal Hub everywhere in the interface, manifest and documents; the repository and live address keep the old slug so installed copies keep working. A payroll tool now runs a full year for one employee under SSF or under the older provident fund and gratuity scheme, matched to the owner's sample workbook to the rupee. Eight new articles cover payroll, non residents and treaties, digital services tax, cheque dishonour, partnership firms, electronic transactions and privacy, freelancers and IT exporters, plus What's New pages for the Finance Act 2083. Every reply now ends with the version and links so the owner can match the version shown in the app.
+Summary: The app is renamed Saphal Hub everywhere in the interface, manifest and documents; the repository and live address keep the old slug so installed copies keep working. A payroll tool now runs a full year for one employee under SSF or under the older provident fund and gratuity scheme, matched to the owner's sample workbook to the rupee. Seven new articles cover payroll, non residents and treaties, digital services tax, cheque dishonour, partnership firms, electronic transactions and privacy, freelancers and IT exporters, plus What's New pages for the Finance Act 2083. Every reply now ends with the version and links so the owner can match the version shown in the app.
 
 ### Added
 - Payroll tool: salary structure, annual tax computation, 12 month salary sheet, deposit schedule for SSF, PF and gratuity, SST and TDS with BS and AD due dates, and checks that the months agree with the annual figures.

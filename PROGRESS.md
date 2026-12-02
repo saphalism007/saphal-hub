@@ -93,7 +93,7 @@ Current phase: Phase 9 complete. Live at https://saphalism007.github.io/saphal-c
 
 - Renamed to Saphal Hub; repo slug and live URL unchanged.
 - Payroll tool (SSF and non SSF) checked against the owner's sample workbook.
-- Eight new articles in tax and law; What's New pages.
+- Seven new articles in tax and law; What's New pages.
 
 ## Next
 
