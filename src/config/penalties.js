@@ -18,6 +18,8 @@ const CUS = 'Customs Act 2082';
 const CA = 'Companies Act 2063';
 const LAB = 'Labour Act 2074';
 const IEA = 'Industrial Enterprises Act 2076';
+const AML = 'Asset (Money) Laundering Prevention Act 2064';
+const SEC = 'Securities Act 2063';
 
 export const PENALTIES = [
   // Income tax
@@ -73,6 +75,15 @@ export const PENALTIES = [
   // Industrial Enterprises Act 2076, Section 30 (ICAN Sixth Edition). Amounts are for a large industry; see the article for other sizes.
   { id: 'iea-30-unregistered', act: IEA, section: '30', title: 'Operating an industry without registration', basis: 'Micro 5,000; cottage and small 25,000; medium 50,000; large 1,00,000; and closure', calc: { type: 'fixed', amount: 100000 } },
   { id: 'iea-30-no-intimation', act: IEA, section: '30', title: 'Commercial production not reported within 30 days', basis: 'Every six months: micro 2,000; cottage and small 10,000; medium and large 25,000', calc: { type: 'fixed', amount: 25000 } },
+
+  // Asset (Money) Laundering Prevention Act 2064, regulator sanctions (ICAN Sixth Edition). Upper limits shown.
+  { id: 'aml-regulator-fi', act: AML, section: 'Regulator sanctions', title: 'AML breach by a bank or financial institution', basis: 'Rs 10 lakh to Rs 5 crore by gravity, plus other regulatory action', calc: { type: 'fixed', amount: 50000000 }, verify: true },
+  { id: 'aml-regulator-other', act: AML, section: 'Regulator sanctions', title: 'AML breach by another reporting entity (including DNFBPs)', basis: 'Rs 1 lakh to Rs 1 crore by gravity, plus other regulatory action', calc: { type: 'fixed', amount: 10000000 }, verify: true },
+
+  // Securities Act 2063, Section 101 (ICAN Sixth Edition). Upper limits shown for ranges.
+  { id: 'sec-101-insider', act: SEC, section: '101', title: 'Insider trading', basis: 'Fine equal to the amount involved, imprisonment up to 1 year, or both', calc: { type: 'percent', rate: 1 }, amountLabel: 'Amount involved' },
+  { id: 'sec-101-records', act: SEC, section: '101', title: 'Required books, reports or notices not kept or filed, or false', basis: 'SEBON fine of 50,000 to 2,00,000', calc: { type: 'fixed', amount: 200000 } },
+  { id: 'sec-101-general', act: SEC, section: '101', title: 'Other breach of the Act, rules, bye laws or SEBON directions', basis: 'SEBON fine of 25,000 to 75,000', calc: { type: 'fixed', amount: 75000 } },
 ];
 
 export const penaltyById = (id) => PENALTIES.find((p) => p.id === id);
