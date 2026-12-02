@@ -23,10 +23,10 @@ penalties: [ca-81-late-filing]
 ## Key points
 
 - Two kinds of company matter in practice: private and public. A private company may have at most 101 shareholders and one promoter is enough. A public company needs at least seven promoters and a paid up capital of at least Rs 1 crore.
-- Every company holds its annual general meeting within six months of the end of its financial year (Section 76).
+- A public company holds its first AGM within one year of starting business and later AGMs within six months of year end. A private company holds one within six months of year end where its articles provide for an AGM (Section 76).
 - Every company sends its audited financial statements to OCR within six months of year end. A public company also files the AGM return within 30 days of the meeting (Sections 78 and 80).
 - Late filing attracts a fine under Section 81(2), banded by paid up capital. Three consecutive years of non filing is ground for OCR to cancel the registration (Section 136).
-- Amendments made through the business environment improvement legislation of 2081 and 2082 changed several procedures. Confirm the current text on the OCR site before relying on a section number. {{verify}}
+- The Act to amend some Nepal Acts for the economic and business environment 2081 (authenticated Chaitra 2081) changed several points: shares issued for non cash consideration are capped at 20 percent of paid up capital (40 percent for startups), employee share purchase plans are allowed, and a temporary 90 percent fine waiver ran to the end of Ashadh 2082. Confirm the current text on the OCR site before relying on a section number. {{updated}}
 
 ## Private and public company compared
 
@@ -48,7 +48,7 @@ penalties: [ca-81-late-filing]
 | Approval of accounts | Board approves and signs before the audit report is issued | 109 |
 | Annual return | Public company to OCR within 30 days of the AGM, with accounts, reports and resolutions | 78, 80 |
 | Audited accounts | Every company to OCR within six months of year end | 80 |
-| Audit committee | Listed company with paid up capital of Rs 3 crore or more, and wholly or partly government owned companies; at least three non executive directors | 164, 165 |
+| Audit committee | Listed company with paid up capital of Rs 3 crore or more (some summaries say authorised capital {{verify}}), and wholly or partly government owned companies; at least three non executive directors | 164, 165 |
 | Company secretary | Company with paid up capital of Rs 1 crore or more appoints a qualified Nepali citizen | 185 |
 | Dividend | Pay within 45 days of declaration; fine of Rs 5,000 to 20,000 for delay | 162 |
 
@@ -63,7 +63,7 @@ The fine depends on paid up capital and how late the filing is. The calculator i
 | Above Rs 1 crore | 5,000 | 7,000 | 10,000 | 20,000 |
 
 :::verify Check before quoting
-Confirm the band text with OCR. Finance Act 2083, Section 48, gave a one time waiver of earlier fines where the company files for FY 2082/83 and pays dues up to that year by the end of Poush 2083.
+Other filings late by more than a month cost Rs 200 a month (Section 81(6)). Not for profit companies pay at the "up to Rs 1 crore" rate (Section 81(3)). Finance Act 2083, Section 48, gave a one time waiver of earlier fines where the company files for FY 2082/83 and pays dues up to that year by the end of Poush 2083.
 :::
 
 ## Restrictions on directors and officers

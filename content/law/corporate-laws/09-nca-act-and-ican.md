@@ -44,7 +44,7 @@ The Council revises the limits every three years using the NRB wholesale price i
 | Following 60 days | Annual fee plus 25 percent |
 | After that | Membership cancelled automatically |
 
-CPE hours required per year are set by the ICAN CPE directive and differ for members in practice and in service. {{verify}}
+CPE hours are set by the ICAN CPE Guidelines. Under the 2082 guidelines the annual requirement is reported as 40 hours for CAs and class B and C Registered Auditors, 30 hours for class D, and 20 hours for members not in practice. {{verify}}
 
 ## Statutory code of conduct, Section 34 (summary)
 

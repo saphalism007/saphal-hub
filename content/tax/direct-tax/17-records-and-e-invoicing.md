@@ -10,7 +10,7 @@ last_verified: 2026-12-02
 updated_fy: "2083/84"
 tags: [records, books of account, e invoice, CBMS, billing software, document retention]
 related: [tax/direct-tax/15-returns-and-assessment]
-penalties: [it-117-records, it-119ka-einvoice]
+penalties: [it-117-records, it-119ka-ebilling]
 sources:
   - label: Inland Revenue Department
     url: https://ird.gov.np/

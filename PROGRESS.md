@@ -1,7 +1,7 @@
 # Progress
 
-Current version: v0.4.0
-Current phase: Phase 4 complete. Phase 5 in progress (running Phases 2 to 8 continuously per owner instruction)
+Current version: v0.5.0
+Current phase: Phase 5 complete. Phase 6 in progress (running Phases 2 to 8 continuously per owner instruction)
 
 ## Phases
 
@@ -11,7 +11,7 @@ Current phase: Phase 4 complete. Phase 5 in progress (running Phases 2 to 8 cont
 | 2 | Tools with researched rates; Tax Part A (Direct Tax) | Done, v0.2.0 |
 | 3 | Tax Part B (Indirect Tax); Penalties master table | Done, v0.3.0 |
 | 4 | AFR: all four frameworks | Done, v0.4.0 |
-| 5 | Law: corporate laws and lifecycle guides | Pending |
+| 5 | Law: corporate laws and lifecycle guides | Done, v0.5.0 |
 | 6 | Audit; Firm Practice | Pending |
 | 7 | AFM; Cost; Other subjects | Pending |
 | 8 | Quick Reference, Due Date Calendar, What's New, Deadlines; full QA; banned item sweep; final Verify list | Pending |
@@ -49,9 +49,18 @@ Current phase: Phase 4 complete. Phase 5 in progress (running Phases 2 to 8 cont
 
 - AFR: 13 articles across the framework guide, full NFRS, NFRS for SMEs, NAS for MEs and NAS for NPOs. Sources: ICAN AFR study material (applicability limits, NFRS 17 notice), ASB Nepal.
 
-## Next: Phase 5
+## Phase 5: complete (v0.5.0, 2 December 2026, 16 Mangsir 2083)
 
-Law: corporate laws and lifecycle how to guides.
+- Law, corporate laws: 12 articles (Companies Act; contracts, arbitration and insolvency; Labour Act; SSF and Bonus; Industrial Enterprises Act; FITTA and foreign exchange; AML/CFT; Securities Act and SEBON; NCA Act and ICAN; BAFIA, NRB and Insurance; procurement, Audit Act and electricity; Cooperatives Act).
+- Law, lifecycle: 6 guides (choosing and registering an entity; registrations after incorporation; foreign investment steps; annual and event compliance; conversion, mergers and IPO; closing down).
+- Penalty Master Table: 46 provisions across 10 Acts (added Labour Act, Industrial Enterprises Act, AML, Securities Act, SSF). New calc type perUnitCapped. scripts/penalty-table.mjs regenerates the article from penalties.js.
+- rates.js labour: minimum wage from 1 Shrawan 2082 (19,550 = 12,170 basic + 7,380 DA).
+- Fixed a broken penalty link in the records and e-invoicing article.
+- Sources: ICAN Corporate Laws study material (cross check), Law Commission Labour Act text, DOI and NRB notices as reported by law firms (Niti Partners, Pradhan, Pioneer), FIU TTR guidelines July 2025, news on the minimum wage and the 2081 cooperative amendment.
+
+## Next: Phase 6
+
+Audit standards and practice; Firm Practice templates and guides.
 
 ## Pending for later phases
 
@@ -94,3 +103,17 @@ Law: corporate laws and lifecycle how to guides.
 20. NAS for MEs and NAS for NPOs detailed requirements (statements required, deferred tax, revaluation, grant conditions): confirm against the ASB texts.
 21. NRB impairment carve out and ECL guideline effective year for banks; NFRS 18 decision by ASB Nepal and ICAN.
 22. Treatment of a not for profit entity that crosses the public accountability limits.
+23. FITTA: Rs 2 crore minimum and the 4 Phalgun 2082 notice (102 automatic route sectors, IT exemption from the minimum, removal of the 50 crore cap) from secondary sources; confirm in the Gazette.
+24. FITT Rules 2077 tranche percentages for bringing in investment; NRB recording deadline (7 days or 6 months).
+25. NRB bylaw amendment Poush 2082: repatriation approval by class A banks.
+26. Companies Act: audit committee test (paid up or authorised capital); event filing deadlines (director change, memorandum amendment); Section 136Ka window currently open or not; status of the Poush 2083 OCR fine waiver instrument.
+27. SSF late deposit interest: 10 percent a year or flat.
+28. Bonus Act applicability threshold (workers or capital).
+29. Cooperatives Act 2081 amendment: Authority, 15 percent dividend cap, two terms, Rs 5 lakh deposit guarantee (news sources only).
+30. Public procurement thresholds after the 2083 ordinance and 15th amendment of the Rules.
+31. Electricity Act generation licence term (35 years) and current amendment status.
+32. ICAN Rule 53 audit ceilings (current figures and measure) and CPE hours under the 2082 guidelines.
+33. IPO eligibility (profit record, minimum paid up by sector) and premium issue rules after conversion.
+34. BAFIA minimum capital figures (Monetary Policy 2072/73) still current.
+35. AML: regulator fine section number and five year record retention.
+36. Industrial Enterprises Act thresholds after the 2081 business environment Act.

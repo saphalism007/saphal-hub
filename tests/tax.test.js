@@ -66,3 +66,9 @@ test('Penalty engine', () => {
   assert.equal(monthsLate(new Date(2026, 9, 17), new Date(2026, 10, 18)), 2);
   assert.equal(monthsLate(new Date(2026, 9, 17), new Date(2026, 10, 17)), 1);
 });
+
+test('per unit fine with cap (Labour Act contracts)', () => {
+  const p = penaltyById('lab-dept-no-contract');
+  assert.equal(penaltyAmount(p, { amount: 12 }).amount, 120000);
+  assert.equal(penaltyAmount(p, { amount: 80 }).amount, 500000);
+});

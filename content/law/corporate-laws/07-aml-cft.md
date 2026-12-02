@@ -24,7 +24,7 @@ penalties: [aml-regulator-fi, aml-regulator-other]
 - The Act applies to "reporting entities": banks and financial institutions, insurers, securities businesses, cooperatives and money changers, and designated non financial businesses and professions (DNFBPs).
 - Accountants are DNFBPs when they prepare for or carry out certain transactions for a client: buying or selling real estate, managing client money or assets, managing bank or securities accounts, organising contributions for companies, or creating and managing companies and trusts. ICAN is the regulator for members in those activities. Pure audit work is not on the list.
 - A reporting entity identifies and verifies each customer and the beneficial owner, assesses ML and TF risk, and applies enhanced due diligence to higher risk customers and politically exposed persons.
-- Records are kept for at least five years. A suspicious transaction report (STR) goes to the Financial Information Unit (FIU) at NRB within three days, through goAML.
+- Records are kept for at least five years. A suspicious transaction report (STR) goes to the Financial Information Unit (FIU) at NRB within three days, through goAML. Threshold transaction reports (TTR) go within 15 days.
 - Tipping off a customer that a report was made is an offence.
 
 ## What a CA firm must do when it is a reporting entity
@@ -39,6 +39,17 @@ penalties: [aml-regulator-fi, aml-regulator-other]
 | Reporting | STR within three days of forming the suspicion; threshold reports where a threshold applies |
 | Records | Keep CDD documents and transaction records for five years after the relationship ends |
 | Compliance officer | Name one person responsible, train staff, keep a training log |
+
+## Threshold transaction reports
+
+Under the FIU's TTR guidelines (July 2025) the main thresholds are:
+
+| Transaction | Threshold |
+|---|---|
+| Cash deposit or withdrawal at a bank or financial institution | Rs 10 lakh or more |
+| Cross border transfer | Rs 10 lakh or more |
+| Foreign exchange transaction | Rs 5 lakh or more |
+| Real estate transaction | Rs 1 crore or more |
 
 ## Regulator sanctions
 

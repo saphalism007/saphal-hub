@@ -157,7 +157,10 @@ export const RATES = {
     pfRate: 0.10,
     // Employer 20% = 10% provident fund + 8.33% gratuity + 1.67%. Employee 11% = 10% + 1%. Old age scheme 28.33%; other schemes 2.67%.
     ssf: { employer: 0.20, employee: 0.11, total: 0.31 },
+    // Minimum wage from 1 Shrawan 2082 (17 Jul 2025): basic 12,170 + dearness allowance 7,380 = 19,550 a month. Labour Act s.106, revised every two years.
     minimumBasic: 12170,
+    minimumDearness: 7380,
+    minimumMonthly: 19550,
     homeLeave: { workDaysPerLeaveDay: 20, maxAccumulate: 90 },
     sickLeave: { perYear: 12, maxAccumulate: 45 },
   },

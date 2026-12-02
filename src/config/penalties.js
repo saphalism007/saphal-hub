@@ -20,6 +20,7 @@ const LAB = 'Labour Act 2074';
 const IEA = 'Industrial Enterprises Act 2076';
 const AML = 'Asset (Money) Laundering Prevention Act 2064';
 const SEC = 'Securities Act 2063';
+const SSF = 'Contribution Based Social Security Act 2074';
 
 export const PENALTIES = [
   // Income tax
@@ -63,14 +64,14 @@ export const PENALTIES = [
   // Companies Act
   { id: 'ca-81-late-filing', act: CA, section: '81(2)', title: 'Late filing of returns with OCR', basis: 'By paid up capital: up to 25 lakh 1,000, 1,500, 2,500, then 5,000 a year; up to 1 crore 2,000, 3,000, 5,000, then 10,000; above 1 crore 5,000, 7,000, 10,000, then 20,000', calc: { type: 'ocrLate' }, amountLabel: 'Paid up capital' },
 
-  // Labour Act 2074, sections 163 to 165, as summarised in the ICAN Sixth Edition (Aug 2026). Checked 2 Dec 2026.
-  { id: 'lab-office-underpayment', act: LAB, section: '164', title: 'Paying below minimum wage or deducting pay unlawfully', basis: 'Labour Office orders the shortfall plus damages of twice the shortfall (three times in all)', calc: { type: 'percent', rate: 3 }, amountLabel: 'Shortfall in pay' },
-  { id: 'lab-office-ssf-gratuity', act: LAB, section: '164', title: 'Gratuity, provident fund or SSF contribution not paid', basis: 'Labour Office orders the amount plus damages of twice the amount (three times in all)', calc: { type: 'percent', rate: 3 }, amountLabel: 'Amount not paid or contributed' },
+  // Labour Act 2074, Section 163 (Department and Labour Office powers) and Section 164 (Labour Court), as summarised in the ICAN Sixth Edition (Aug 2026). Checked 2 Dec 2026.
+  { id: 'lab-office-underpayment', act: LAB, section: '163', title: 'Paying below minimum wage or deducting pay unlawfully', basis: 'Labour Office orders the shortfall plus damages of twice the shortfall (three times in all)', calc: { type: 'percent', rate: 3 }, amountLabel: 'Shortfall in pay' },
+  { id: 'lab-office-ssf-gratuity', act: LAB, section: '163', title: 'Gratuity, provident fund or SSF contribution not paid', basis: 'Labour Office orders the amount plus damages of twice the amount (three times in all)', calc: { type: 'percent', rate: 3 }, amountLabel: 'Amount not paid or contributed' },
   { id: 'lab-dept-no-contract', act: LAB, section: '163', title: 'Employing without appointment letter or contract', basis: '10,000 per worker, up to 5,00,000', calc: { type: 'perUnitCapped', per: 10000, cap: 500000 }, amountLabel: 'Number of workers' },
   { id: 'lab-dept-foreign-worker', act: LAB, section: '163', title: 'Foreign worker without work permit', basis: 'Up to 2,00,000 by number of workers, then 5,000 per person per month while it continues', calc: { type: 'fixed', amount: 200000 } },
   { id: 'lab-dept-labour-supply', act: LAB, section: '163', title: 'Unlicensed labour supply or hiring from one', basis: 'Up to 2,00,000', calc: { type: 'fixed', amount: 200000 } },
   { id: 'lab-dept-discrimination', act: LAB, section: '163', title: 'Discrimination in hiring or employment', basis: 'Up to 1,00,000 and an order for equal treatment', calc: { type: 'fixed', amount: 100000 } },
-  { id: 'lab-office-apprentice', act: LAB, section: '164', title: 'Apprentice or trainee used in breach of the Act', basis: '10,000 per person and an order to regularise', calc: { type: 'perUnitCapped', per: 10000, cap: Infinity }, amountLabel: 'Number of apprentices or trainees' },
+  { id: 'lab-office-apprentice', act: LAB, section: '163', title: 'Apprentice or trainee used in breach of the Act', basis: '10,000 per person and an order to regularise', calc: { type: 'perUnitCapped', per: 10000, cap: Infinity }, amountLabel: 'Number of apprentices or trainees' },
 
   // Industrial Enterprises Act 2076, Section 30 (ICAN Sixth Edition). Amounts are for a large industry; see the article for other sizes.
   { id: 'iea-30-unregistered', act: IEA, section: '30', title: 'Operating an industry without registration', basis: 'Micro 5,000; cottage and small 25,000; medium 50,000; large 1,00,000; and closure', calc: { type: 'fixed', amount: 100000 } },
@@ -84,6 +85,9 @@ export const PENALTIES = [
   { id: 'sec-101-insider', act: SEC, section: '101', title: 'Insider trading', basis: 'Fine equal to the amount involved, imprisonment up to 1 year, or both', calc: { type: 'percent', rate: 1 }, amountLabel: 'Amount involved' },
   { id: 'sec-101-records', act: SEC, section: '101', title: 'Required books, reports or notices not kept or filed, or false', basis: 'SEBON fine of 50,000 to 2,00,000', calc: { type: 'fixed', amount: 200000 } },
   { id: 'sec-101-general', act: SEC, section: '101', title: 'Other breach of the Act, rules, bye laws or SEBON directions', basis: 'SEBON fine of 25,000 to 75,000', calc: { type: 'fixed', amount: 75000 } },
+
+  // SSF: secondary source (law firm summary of the Act and SSF procedure), checked 2 Dec 2026. Rate basis unclear, so Verify.
+  { id: 'ssf-late-deposit', act: SSF, section: 'Contribution deposit', title: 'SSF contribution deposited late', basis: 'Interest at 10% a year on the amount due, for the delay', calc: { type: 'annual', rate: 0.10 }, amountLabel: 'Contribution due', verify: true },
 ];
 
 export const penaltyById = (id) => PENALTIES.find((p) => p.id === id);

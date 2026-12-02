@@ -2,6 +2,22 @@
 
 All notable changes to Saphal CA Intelligence Lab. Newest first. Dates in AD with BS.
 
+## v0.5.0, 2 December 2026 (16 Mangsir 2083)
+
+Summary: Phase 5. The Law module is written: twelve articles on the corporate, business and economic laws a Nepal practitioner meets, and six step by step lifecycle guides from registration to closure. Labour, industry, AML, securities and SSF fines join the Penalty Master Table and calculator. Recent changes are marked: the 2081 business environment amendments, the 2082 FDI notice, the minimum wage from Shrawan 2082 and the 2081 cooperative amendment.
+
+### Added
+- Penalty Master Table now covers 46 provisions across 10 Acts, including Labour Act 2074, Industrial Enterprises Act 2076, Asset (Money) Laundering Prevention Act 2064, Securities Act 2063 and SSF late deposit.
+- Per worker fines with a cap in the Penalty calculator.
+
+### Fixed
+- A penalty link in the records and e-invoicing article pointed to a provision that did not exist.
+
+### Content updated
+- Corporate laws: Companies Act 2063; contracts, arbitration and insolvency; Labour Act 2074; SSF and Bonus Act; Industrial Enterprises Act 2076; FITTA 2075 and foreign exchange; AML/CFT; Securities Act and SEBON; NCA Act and ICAN rules; BAFIA, NRB and Insurance Act 2079; public procurement, Audit Act and electricity; Cooperatives Act 2074.
+- Lifecycle: choosing and registering an entity; PAN, VAT, ward, industry and SSF; foreign investment step by step; annual and event compliance; conversion, mergers and IPO; closing down.
+- Minimum wage from 1 Shrawan 2082 (Rs 19,550 a month) recorded in rates.
+
 ## v0.4.0, 2 December 2026 (16 Mangsir 2083)
 
 Summary: Phase 4. Advanced Financial Reporting now covers all four Nepal frameworks, with a decision guide built on ASB Nepal's public accountability and size limits, a comparison table, the full NFRS in grouped articles, and separate guides for NFRS for SMEs, NAS for Micro Entities and NAS for NPOs.

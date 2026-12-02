@@ -50,7 +50,7 @@ Practical use: when you review a client's significant contracts during an audit,
 | Compliance | Within 45 days of the award; otherwise the District Court enforces on a petition within 30 days |
 | Foreign award | Enforced through the High Court where Nepal is party to the New York Convention, on application within 90 days, subject to reciprocity |
 
-The grounds for setting aside are narrow: incapacity, invalid agreement, lack of notice, matters beyond the reference, an improperly constituted tribunal, a dispute not arbitrable under Nepal law, or conflict with public policy.
+The 2081 business environment amendment added fast track enforcement of awards within 15 days and limited the stays courts may grant. The grounds for setting aside are narrow: incapacity, invalid agreement, lack of notice, matters beyond the reference, an improperly constituted tribunal, a dispute not arbitrable under Nepal law, or conflict with public policy.
 
 ## Insolvency of a company
 
