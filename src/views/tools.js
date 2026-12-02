@@ -8,16 +8,16 @@ import {
 import { pageHead } from './_parts.js';
 
 const TOOLS = [
-  { id: 'salary-tds', icon: 'Receipt', title: 'Salary TDS, FY 2083/84', blurb: 'Individual and couple, SSF and non SSF, monthly and annual.', phase: 2 },
-  { id: 'advance-tax', icon: 'Calculator', title: 'Advance tax, Section 94', blurb: 'Installments with interest on shortfall.', phase: 2 },
+  { id: 'salary-tds', icon: 'Receipt', title: 'Salary TDS, FY 2083/84', blurb: 'Individual and couple, SSF and non SSF, monthly and annual.', ready: true },
+  { id: 'advance-tax', icon: 'Calculator', title: 'Advance tax, Section 94', blurb: 'Installments with interest on shortfall.', ready: true },
   { id: 'penalty', icon: 'Gavel', title: 'Penalty and interest', blurb: 'Pick any provision, enter amount and dates.', phase: 3 },
-  { id: 'vat-tds', icon: 'Percent', title: 'VAT and TDS', blurb: 'VAT inclusive and exclusive, every TDS type.', phase: 2 },
-  { id: 'gratuity', icon: 'PiggyBank', title: 'Gratuity and leave encashment', blurb: 'Labour Act 2074, SSF and NAS 19.', phase: 2 },
-  { id: 'depreciation', icon: 'Layers', title: 'Depreciation by pool', blurb: 'Schedule 2 of the Income Tax Act 2058.', phase: 2 },
-  { id: 'ocr-fee', icon: 'Building2', title: 'Company registration and OCR fees', blurb: 'By authorised capital.', phase: 2 },
+  { id: 'vat-tds', icon: 'Percent', title: 'VAT and TDS', blurb: 'VAT inclusive and exclusive, every TDS type.', ready: true },
+  { id: 'gratuity', icon: 'PiggyBank', title: 'Gratuity and leave encashment', blurb: 'Labour Act 2074, SSF and NAS 19.', ready: true },
+  { id: 'depreciation', icon: 'Layers', title: 'Depreciation by pool', blurb: 'Schedule 2 of the Income Tax Act 2058.', ready: true },
+  { id: 'ocr-fee', icon: 'Building2', title: 'Company registration and OCR fees', blurb: 'By authorised capital.', ready: true },
   { id: 'date', icon: 'ArrowLeftRight', title: 'BS and AD date converter', blurb: 'Checked against Hamro Patro.', ready: true },
   { id: 'calendar', icon: 'CalendarDays', title: 'Nepali calendar', blurb: 'BS months with AD dates, any year from 2000 to 2099.', ready: true },
-  { id: 'finance', icon: 'TrendingUp', title: 'AFM and Cost calculators', blurb: 'NPV, IRR, WACC, EOQ, break even.', phase: 2 },
+  { id: 'finance', icon: 'TrendingUp', title: 'AFM and Cost calculators', blurb: 'NPV, IRR, WACC, EOQ, break even.', ready: true },
 ];
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -28,7 +28,22 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const projectedNote = (y) => isVerifiedYear(y) ? '' :
   `<div class="callout callout-verify"><p class="callout-title">Projected year</p><p class="small">BS ${y} has not been checked month by month against Hamro Patro (checked range: ${VERIFIED_FROM} to ${VERIFIED_UNTIL}). Confirm on <a href="https://www.hamropatro.com/calendar/${y}/1/" target="_blank" rel="noopener">Hamro Patro</a> before relying on it.</p></div>`;
 
-export function render({ params }) {
+// Calculators live in src/tools/<id>.js and load only when opened.
+const LOADERS = {
+  'salary-tds': () => import('../tools/salary-tds.js'),
+  'advance-tax': () => import('../tools/advance-tax.js'),
+  penalty: () => import('../tools/penalty.js'),
+  'vat-tds': () => import('../tools/vat-tds.js'),
+  gratuity: () => import('../tools/gratuity.js'),
+  depreciation: () => import('../tools/depreciation.js'),
+  'ocr-fee': () => import('../tools/ocr-fee.js'),
+  finance: () => import('../tools/finance.js'),
+};
+
+export async function render({ params }) {
+  if (LOADERS[params.tool]) {
+    try { return (await LOADERS[params.tool]()).render(); } catch (e) { if (!/Failed to fetch|Unknown variable|does not provide|Cannot find/.test(String(e))) throw e; }
+  }
   if (params.tool === 'date') return dateTool();
   if (params.tool === 'calendar') return calendarTool();
   if (params.tool) {

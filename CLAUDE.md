@@ -6,7 +6,8 @@ Every session follows these rules without being reminded.
 
 ## 1. Working rules
 
-- Work in phases (see PROGRESS.md). At the end of a phase: bump version, update CHANGELOG.md and PROGRESS.md, commit locally, STOP and report with the local URL. Never start the next phase without the owner's go ahead.
+- Work in phases (see PROGRESS.md). At the end of a phase: bump version, update CHANGELOG.md and PROGRESS.md, commit locally.
+- Standing instruction (2 Dec 2026, 16 Mangsir 2083): run Phases 2 to 8 continuously without asking, moving to the next phase as soon as one is committed. Stop only after Phase 8. Phase 9 (deploy) still waits for the owner to say "deploy".
 - Build locally. Commit after every meaningful step. Do NOT push to GitHub or deploy until the owner says "deploy".
 - Dev server: `npm run dev` (Vite with `--host`, port 5173). The owner tests on iPhone and iPad over home Wi Fi at `http://<Mac LAN IP>:5173`.
 - Deploy target (only on "deploy"): repo `saphal-ca-intelligence-lab` on the owner's GitHub account (saphalism007), GitHub Pages through a GitHub Actions workflow. v1.0.0 is released at first deployment.

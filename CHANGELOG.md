@@ -2,6 +2,19 @@
 
 All notable changes to Saphal CA Intelligence Lab. Newest first. Dates in AD with BS.
 
+## v0.2.0, 2 December 2026 (16 Mangsir 2083)
+
+Summary: Phase 2. The calculators now run on researched FY 2083/84 rates held in one sourced file, and Direct Tax is written in full against the Finance Act 2083 (gazetted 30 Asar 2083), with superseded rules shown beside the current ones.
+
+### Added
+- Rates file with a source and check date for every figure: Schedule 1 slabs, reductions and credits, capital gains, entity rates, TDS, advance tax, VAT, depreciation pools, Labour Act and SSF, OCR fees and late filing fines.
+- Calculators: Salary TDS FY 2083/84, Advance tax with section 118 interest, VAT and TDS, Gratuity and leave encashment, Depreciation by pool, Company registration and OCR fees.
+- Unit tests for the tax engine, checked against IRD's own example (tax of 12,45,000 on 60 lakh).
+
+### Content updated
+- Direct Tax articles: Finance Act 2083 changes, rates and slabs, employment income and salary TDS, business income and deductions, depreciation, capital gains and investment income, retirement payments, TDS, advance tax, exemptions and incentives, special provisions, alongside the earlier articles on scheme, residence, losses, change in control, transfer pricing, returns and appeals, records and e-invoicing.
+- Losses and change in control articles now record that Section 47Ka was repealed by Finance Act 2083.
+
 ## v0.1.0, 2 December 2026 (16 Mangsir 2083)
 
 Summary: Phase 1. We studied Saphal Book, the firm website and the ICAN CAP III study materials, and agreed the standing rules for the project. We built the app foundation: the shell, Home, navigation for all nine modules, the design system in the firm's navy and gold, the Markdown content pipeline, offline search, bookmarks, notes and highlights, and versioning. On the owner's instruction, Nepali dates are now checked against Hamro Patro, and an offline BS calendar was added. That check found and corrected errors in the inherited BS table from 2084 onward, including the start of Ashadh 2084, which falls in FY 2083/84.

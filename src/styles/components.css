@@ -272,3 +272,24 @@ tr:last-child td { border-bottom: 0; }
 .cal-cell.sat .bs { color: var(--bad); }
 .cal-cell.today { border-color: var(--gold-500); box-shadow: inset 0 0 0 1px var(--gold-500); background: var(--accent-soft); }
 @media (max-width: 480px) { .cal-cell { padding: 4px 5px; } .cal-cell .ad { font-size: 10px; } .cal-controls { grid-template-columns: 1fr 1.4fr; } .cal-controls .btn { grid-column: span 2; } }
+
+/* ---------- Calculators ---------- */
+.calc { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1100px) { .calc { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); } .calc-inputs { position: sticky; top: calc(var(--topbar-h) + var(--safe-t) + var(--s-4)); } }
+.calc-inputs .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+.checkline { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; font-size: var(--text-sm); cursor: pointer; }
+.checkline input { width: 20px; height: 20px; accent-color: var(--navy-700); }
+.headline { display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: var(--s-4); }
+.hl-item { padding: var(--s-3) var(--s-4); border: var(--hair); border-radius: var(--radius); background: var(--surface); }
+.hl-item .k { font-size: var(--text-xs); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+.hl-item .v { font-size: var(--text-xl); font-weight: 600; margin-top: 2px; }
+.hl-item.main { border-color: var(--gold-500); background: var(--accent-soft); }
+table.working td.num, table.working th.num { text-align: right; white-space: nowrap; }
+table.working tr.total td { font-weight: 600; border-top: 1.5px solid var(--line-strong); }
+table.working tr.sub th { background: transparent; color: var(--ink-3); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; padding-top: var(--s-4); }
+table.working td.indent { padding-left: var(--s-5); }
+.calc-output > * + * { margin-top: var(--s-4); }
+.source-note { line-height: 1.6; }
+@media print { .calc { display: block !important; } .calc-inputs { position: static !important; margin-bottom: 12px; } .calc-inputs .btn, .calc-inputs .segmented { display: none; } }
+fieldset.pool-set { border: var(--hair); border-radius: var(--radius); padding: var(--s-3); margin: 0; display: grid; gap: var(--s-2); }
+fieldset.pool-set legend { font-size: var(--text-sm); font-weight: 600; padding: 0 6px; }

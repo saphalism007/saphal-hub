@@ -1,14 +1,14 @@
 # Progress
 
-Current version: v0.1.0
-Current phase: Phase 1 complete. Waiting for go ahead on Phase 2
+Current version: v0.2.0
+Current phase: Phase 2 complete. Phase 3 in progress (running Phases 2 to 8 continuously per owner instruction)
 
 ## Phases
 
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Study, CLAUDE.md, PROGRESS.md, app shell, Home, navigation, design system, Markdown pipeline, search, bookmarks, notes, versioning, module placeholders | Done, v0.1.0 |
-| 2 | Tools with researched rates; Tax Part A (Direct Tax) | Pending |
+| 2 | Tools with researched rates; Tax Part A (Direct Tax) | Done, v0.2.0 |
 | 3 | Tax Part B (Indirect Tax); Penalties master table | Pending |
 | 4 | AFR: all four frameworks | Pending |
 | 5 | Law: corporate laws and lifecycle guides | Pending |
@@ -31,9 +31,16 @@ Current phase: Phase 1 complete. Waiting for go ahead on Phase 2
 - BS table corrected against Hamro Patro; tests check every month of 2082 to 2086 and 1 Baisakh of 2070 to 2087.
 - Checked at 440, 1032 and 1470 px, light and dark. No console errors.
 
-## Next: Phase 2 (waiting for the owner's go ahead)
+## Phase 2: complete (v0.2.0, 2 December 2026, 16 Mangsir 2083)
 
-Tools with researched rates (src/config/rates.js), and Tax Part A, Direct Tax, in full. Research current law (Finance Act 2083, IRD) first; ICAN material is a cross check only.
+- Research from official sources: Finance Act 2083 Gazette text (Act No. 10 of 2083, 30 Asar 2083), IRD FY 2083/84 rate sheets for natural persons, entities and TDS, IRD information booklet, OCR revenue page, Labour Act 2074 (Law Commission text), SSF Operating Procedure 2075. ICAN Sixth Edition used as a cross check.
+- src/config/rates.js with source and date for every figure.
+- Tools: Salary TDS, Advance tax, VAT and TDS, Gratuity and leave, Depreciation, OCR fees (plus the earlier finance and date tools).
+- Direct Tax: 19 articles. Tests: 13 passing.
+
+## Next: Phase 3
+
+Indirect Tax (VAT, Excise, Customs, HST, local taxes), Penalties master table and the penalty calculator.
 
 ## Pending for later phases
 
@@ -55,3 +62,13 @@ Tools with researched rates (src/config/rates.js), and Tax Part A, Direct Tax, i
    Hamro Patro 1 Baisakh, 2070 to 2100: 2070 Apr14 2013, 2071 Apr14, 2072 Apr14, 2073 Apr13 2016, 2074 Apr14, 2075 Apr14, 2076 Apr14, 2077 Apr13 2020, 2078 Apr14, 2079 Apr14, 2080 Apr14, 2081 Apr13 2024, 2082 Apr14, 2083 Apr14, 2084 Apr14 2027, 2085 Apr13 2028, 2086 Apr14 2029, 2087 Apr14 2030, 2088 Apr16 2031, 2089 Apr15 2032, 2090 Apr15 2033, 2091 Apr15 2034, 2092 Apr16 2035, 2093 Apr15 2036, 2094 Apr15 2037, 2095 Apr15 2038, 2096 Apr16 2039, 2097 Apr14 2040, 2098 Apr14 2041, 2099 Apr14 2042, 2100 Apr14 2043.
    Hamro Patro month day 1 dates also fetched for 2088 to 2090, but 1 Baisakh 2087 (14 Apr 2030) to 1 Baisakh 2088 (16 Apr 2031) implies a 367 day year, so Hamro Patro's own data after 2087 looks provisional. The app marks BS 2087 onward as projected with a link to Hamro Patro.
    Still to check month by month: 2070 to 2081 (year starts already match) and 2087 onward once Hamro Patro settles.
+2. Medical tax credit ceiling: IRD rate sheet 2083/84 says 750, ICAN Sixth Edition says 1,500. App uses 750 (rates.js personal.medicalCredit). Read Rule 17.
+3. Schedule 1, 1(1)(Ka) first band: enacted text says employment income up to 10 lakh at 1%; IRD sheet says taxable income. Treatment of non employment income in the first band unclear.
+4. OCR fee above the top slab (private above 10 crore, public above 50 crore): read as top slab fee plus 3,000 per crore. OCR page has typos; confirm with OCR.
+5. Employee benefit valuation rates (vehicle 0.5%, housing 2%, Rule 4) in the salary article.
+6. Advance tax interest practice: 90% tolerance and months counted per installment (Income Tax Directive).
+7. Section 11 concessions: remote area rebate wording (10, 20, 30 percent of tax or reduced by 90, 80, 70); confirm sunset dates.
+8. Bank loan loss provision limit under Section 59; presumptive tax D-02 detail by business type.
+9. Non resident individual flat 25%.
+10. Pollution control and R&D limits (50% of adjusted taxable income) and carry forward to Pool D.
+11. VAT registration thresholds 50 lakh goods, 30 lakh services (no amendment found; confirm).
