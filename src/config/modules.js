@@ -57,6 +57,11 @@ export const MODULES = [
         ],
       },
       {
+        id: 'online-filing',
+        title: 'Online Filing Guides',
+        planned: ['e-TDS', 'VAT return', 'Income tax return', 'OCR annual filing', 'SSF'],
+      },
+      {
         id: 'international-tax',
         title: 'International Taxation',
         comingSoon: true,
@@ -184,6 +189,30 @@ export const MODULES = [
     ],
   },
   {
+    id: 'entities',
+    title: 'Compliance by Entity',
+    short: 'Entities',
+    icon: 'Building2',
+    accent: '#3f6b5a',
+    accentDark: '#8fc4ad',
+    blurb: 'What each kind of client must file, renew and deposit: proprietorship, partnership, private and public companies, listed companies, NGOs, INGOs and employers.',
+    sections: [
+      { id: 'by-entity', title: 'Compliance by Entity Type', planned: ['Sole proprietorship', 'Partnership firm', 'Private limited company', 'Public company, unlisted and listed', 'NGO and NPO', 'INGO', 'Every employer'] },
+    ],
+  },
+  {
+    id: 'coop',
+    title: 'Cooperatives',
+    short: 'Cooperatives',
+    icon: 'Handshake',
+    accent: '#4a772a',
+    accentDark: '#9cc97a',
+    blurb: 'Cooperatives Act 2074, regulation of savings and credit cooperatives, loan classification and provisioning, distribution of surplus, tax, accounts and audit.',
+    sections: [
+      { id: 'coop-hub', title: 'Cooperative Knowledge Hub', planned: ['Compliance calendar', 'Loan classification and provisioning', 'Distribution of net surplus and funds', 'Taxation of cooperatives', 'Accounts and audit'] },
+    ],
+  },
+  {
     id: 'penalties',
     title: 'Penalty and Interest Master Table',
     short: 'Penalties',
@@ -217,6 +246,7 @@ export const MODULES = [
           'Fee proposal and quotation',
         ],
       },
+      { id: 'books', title: 'Books, Closing and Cleanup', planned: ['Month end and year end closing', 'Rebuilding messy books'] },
       { id: 'guides', title: 'Practice Guides', phase: 6, planned: ['ICAN firm compliance and CPE', 'Hydropower sector guide', 'ICAI to ICAN bridge'] },
     ],
   },

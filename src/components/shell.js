@@ -34,6 +34,8 @@ export function renderShell(root) {
         ${sideLink('#/work', 'ListTodo', 'Work', '/work')}
         ${sideLink('#/deadlines', 'CalendarClock', 'Deadlines', '/deadlines')}
         ${sideLink('#/saved', 'Bookmark', 'Bookmarks and notes', '/saved')}
+        ${sideLink('#/links', 'Link', 'Important links', '/links')}
+        ${sideLink('#/services', 'BriefcaseBusiness', 'Our services', '/services')}
       </div>
       <div class="side-group">
         <div class="side-label">Modules</div>

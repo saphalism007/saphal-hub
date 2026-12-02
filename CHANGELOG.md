@@ -2,6 +2,24 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.4.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for the library to cover every kind of client and every routine filing, a cooperative hub, book closing and cleanup guidance, links to official sites, a services page to show clients, and a new colourful app icon. This release adds two new modules and two new sections, the important links and services pages, two new Work checklists and the SH app icon. Points that could not be confirmed from official text carry the Verify marker.
+
+### Added
+- Compliance by Entity module: a compliance matrix, and guides for sole proprietorships, partnership firms, private companies, unlisted and listed public companies, NGOs and NPOs, INGOs, and every employer.
+- Cooperatives module: compliance calendar, loan classification and provisioning with a worked example, surplus distribution and the reserve and other funds with a worked bifurcation, taxation, and accounts and audit.
+- Books, Closing and Cleanup section in Firm Practice: month end and year end closing, and a step by step guide to rebuilding messy books starting from the bank.
+- Online Filing Guides section in Tax: e-TDS, VAT return, income tax return, OCR filings and SSF contributions.
+- Important links page with official sites for tax, company, payroll, regulators, law and standards, with a filter.
+- Our services page from the firm website, with sectors, contact details, and Copy as message or Share for clients.
+- Work checklists: Month end book closing and Rebuild messy books, with client requirement lists.
+- Home quick links to Important links and Our services; both are also in the sidebar.
+
+### Changed
+- New app icon: SH initials in cream on a navy field inside a gold, green and cream ring, with the gold rule and green tick from the firm seal. The in app firm seal is unchanged. Reinstall from the Home Screen to see the new icon.
+- The Year end closing checklist links to the new closing guide.
+
 ## v1.3.0, 2 December 2026 (16 Mangsir 2083)
 
 Summary: The owner chose Google Drive for keeping iPhone, iPad and Mac in step. Sync stores one file in the hidden app data folder of the owner's own Google Drive, which only this app can open; there is still no server of ours. Each device signs in once. Changes go to Drive a few seconds after they are made, and each device picks up the others' work when it opens or comes back to the front, and every two minutes while open. The owner creates a free Google client ID once, with the steps shown in Settings.

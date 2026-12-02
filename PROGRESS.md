@@ -106,6 +106,11 @@ Current phase: Phase 9 complete. Live at https://saphalism007.github.io/saphal-h
 
 - Google Drive sync (drive.appdata scope, OAuth redirect flow, merge then upload). Tested with a simulated Drive; awaiting the owner's client ID for a real test.
 
+## v1.4.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: Compliance by Entity module (8 articles), Cooperatives module (5 articles), Books, Closing and Cleanup (2 articles), Online Filing Guides (5 articles), Important links page, Our services page, two Work checklists, SH app icon.
+Pending from the owner's request: penalty coverage for every remaining law, import and export compliance guide, costing guidance, more calculators. The Obsidian vault was not found on this Mac (no .obsidian folder under Documents or iCloud).
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
@@ -184,3 +189,8 @@ Current phase: Phase 9 complete. Live at https://saphalism007.github.io/saphal-h
 50. Partnership and private firm renewal periods; tax rate for a partnership firm as an entity.
 51. Electronic Transactions Act offence penalties; Privacy Act penalty of up to three years and Rs 30,000.
 52. NRB annual card limit for IT exporters (US$ 5,000 or 10,000); 5 percent final tax on foreign currency receipts by individuals; VAT on exported services.
+53. Entity guides (all of content/entities): renewal periods for firms with ward and department, DAO renewal for NGOs, SWC affiliation and the three year INGO agreement cycle, from secondary sources.
+54. Cooperative loan loss provisions 1, 25, 50 and 100 percent from news reports on the 2082 directive; confirm against the NCRA or Department of Cooperatives directive text.
+55. Cooperative promotion fund rate: 0.5 percent of the remaining surplus per Section 70 (one English translation shows 0.25 percent).
+56. Cooperative income tax rates (5, 7, 10 and 10, 15, 20 percent by area) and 6 percent final TDS on members' interest; confirm with the Finance Act 2083 schedule.
+57. Online filing guides: portal menu names and upload formats for e-TDS, the invoice level reporting limit in the VAT return, current ITR form list, OCR online login, SSF member claim portal.

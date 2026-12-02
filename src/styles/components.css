@@ -364,3 +364,18 @@ fieldset.pool-set legend { font-size: var(--text-sm); font-weight: 600; padding:
 .wk-tpl summary::-webkit-details-marker { display: none; }
 .wk-tpl ol { margin: var(--s-3) 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .dl-filters input[type="search"] { flex: 1 1 220px; }
+
+/* Important links and services */
+.lk-filter { margin-bottom: var(--s-3); max-width: 420px; }
+.lk-card { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; min-height: 44px; transition: border-color .15s; }
+.lk-card:hover { border-color: var(--line-strong); }
+.lk-name { font-weight: 600; color: var(--ink); }
+.lk-note { color: var(--ink-2); font-size: .92rem; }
+.lk-host { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); font-size: .85rem; margin-top: 4px; }
+.lk-host svg { width: 14px; height: 14px; }
+.sv-head { font-family: ui-serif, 'New York', Georgia, serif; font-size: 1.15rem; margin: 0; color: var(--ink); }
+.sv-list { margin: 0; padding-left: 1.1em; line-height: 1.6; color: var(--ink-2); }
+.sv-see { font-size: .88rem; color: var(--ink-3); }
+.sv-see a { color: var(--gold-600); }
+.card a svg { width: 16px; height: 16px; vertical-align: -3px; }
+@media (prefers-reduced-motion: reduce) { .lk-card { transition: none; } }

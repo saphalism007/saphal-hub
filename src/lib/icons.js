@@ -5,7 +5,7 @@ import {
   ChevronLeft, X, Printer, Share2, Copy, StickyNote, Highlighter, AArrowUp, AArrowDown, Clock, ShieldCheck,
   RefreshCw, Download, Upload, Trash2, CalendarDays, ExternalLink, FileText, Info, ArrowLeftRight, Percent,
   Receipt, PiggyBank, Building2, TrendingUp, Layers, CircleCheck, ListChecks, Menu, Sun, Moon, Monitor,
-  UserPlus, Plus, Pencil, Check, Users, ListTodo, CalendarPlus, Archive, Cloud, Bell, Merge,
+  UserPlus, Plus, Pencil, Check, Users, ListTodo, CalendarPlus, Archive, Cloud, Bell, Merge, Handshake, Link, Globe, Phone, Mail, BriefcaseBusiness,
 } from 'lucide';
 
 const ICONS = {
@@ -14,7 +14,7 @@ const ICONS = {
   ChevronLeft, X, Printer, Share2, Copy, StickyNote, Highlighter, AArrowUp, AArrowDown, Clock, ShieldCheck,
   RefreshCw, Download, Upload, Trash2, CalendarDays, ExternalLink, FileText, Info, ArrowLeftRight, Percent,
   Receipt, PiggyBank, Building2, TrendingUp, Layers, CircleCheck, ListChecks, Menu, Sun, Moon, Monitor,
-  UserPlus, Plus, Pencil, Check, Users, ListTodo, CalendarPlus, Archive, Cloud, Bell, Merge,
+  UserPlus, Plus, Pencil, Check, Users, ListTodo, CalendarPlus, Archive, Cloud, Bell, Merge, Handshake, Link, Globe, Phone, Mail, BriefcaseBusiness,
 };
 
 const cache = new Map();
