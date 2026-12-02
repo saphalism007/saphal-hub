@@ -38,9 +38,20 @@ Current phase: Phase 2 complete. Phase 3 in progress (running Phases 2 to 8 cont
 - Tools: Salary TDS, Advance tax, VAT and TDS, Gratuity and leave, Depreciation, OCR fees (plus the earlier finance and date tools).
 - Direct Tax: 19 articles. Tests: 13 passing.
 
-## Next: Phase 3
+## Phase 3: in progress (paused 2 December 2026 when the usage limit was reached)
 
-Indirect Tax (VAT, Excise, Customs, HST, local taxes), Penalties master table and the penalty calculator.
+Done so far: VAT withholding share in rates.js changed to 30% (Rule 6Ga, 28th amendment 2083 per ICAN update; older text 50%), marked Verify.
+
+Research notes gathered (VAT Act 2052, nepallaws.com text amended to 2078, plus ICAN 2083 update):
+- s18: monthly return within 25 days of month end; s18(4) new 2083: return may be amended within 7 days of filing.
+- s19: late payment additional fee 10% a year; s26 interest 15% a year; no interest on interest or fines.
+- s29(1): (a) 20,000 registration breach; (b) 1,000; (b1) 2,000 no tax board; (b2) 10,000; (c) 10,000 not issuing invoice, 1,000 not taking; (d) 100% of tax collected in breach of s15; (d1) 50% of assessed tax for trading without registration (ICAN says 100%, Verify); (e) 10,000 records, 20,000 refusing inspection; (g) 10,000; (g2) 5 lakh e-invoice software that can alter data, 1 lakh other s14Ka breaches (2083); (h) late return: higher of 1,000 per period or 0.05% of tax per day; (j) 2,000 per under-invoice; general fine raised from 1,000 to 10,000 each time (2083); 50,000 per instance for goods transport directive breach (2083).
+- s29(2): false invoices or evasion: up to twice the tax and up to 6 months imprisonment. s30: suspension up to 7 days after two offences.
+- Refunds: exporter (exports over 40%) within 30 days; others after 4 months, within 60 days; 15% interest on late refund.
+- Excise Act s10Ka late return: higher of 0.05% of duty per day or 1,000 per return. Rule 41(1) blocked credits now include purchases by electricity suppliers to end consumers.
+- Customs Act 2082 is new (ICAN text lines 13917 to 18370); late interest 0.042% per day.
+
+Next steps: Indirect Tax articles (VAT scheme, registration, invoice and CBMS, credit, returns and refunds, penalties, excise, customs 2082, HST, local taxes), Penalties master table (Income tax 117 to 120, VAT 19 and 29, excise, customs, Companies Act 81 OCR fines in rates.js), penalty calculator, then v0.3.0 and Phases 4 to 8.
 
 ## Pending for later phases
 

@@ -128,9 +128,12 @@ export const RATES = {
     // Finance Act 2083: 5% on ride sharing transport and freight (collected by the platform) and on electricity to final consumers.
     reduced: 0.05,
     registration: { goods: 5000000, services: 3000000, verify: true },
-    // Government bodies and listed public entities withhold 50% of the VAT on a VAT invoice.
-    withholdingShare: 0.50,
-    withholdingSource: 'VAT Rules 2053, Rule 6Ka',
+    // Government bodies and entities owned by government deposit part of the VAT on a contract or supply payment in the
+    // supplier's name. ICAN 2083 update shows 30% under Rule 6Ga (Rule 6C) after the 28th amendment 2083; earlier text and
+    // IRD's 2019 notice say 50%. Verify against the current Rules.
+    withholdingShare: 0.30,
+    withholdingVerify: true,
+    withholdingSource: 'VAT Rules 2053, Rule 6Ga, as amended 2083 (previously 50%)',
   },
 
   // Depreciation, Schedule 2. Checked 2 Dec 2026.

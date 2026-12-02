@@ -11,7 +11,7 @@ export function render() {
     ${field({ id: 'amount', label: 'Amount', value: '1,13,000' })}
     ${field({ id: 'given', label: 'The amount entered is', value: 'incl', options: [['incl', 'Inclusive of VAT'], ['excl', 'Exclusive of VAT'], ['novat', 'Not subject to VAT']] })}
     ${field({ id: 'tdsType', label: 'TDS type', value: 'service-vat', options: [['', 'No TDS'], ...T.items.map((i) => [i.id, `${i.label}, ${pct(i.rate * 100)}`])] })}
-    ${check('vatWh', `Payer withholds ${pct(V.withholdingShare * 100)} of the VAT (government body or listed entity)`)}
+    ${check('vatWh', `Government body deposits ${pct(V.withholdingShare * 100)} of the VAT in the supplier's name`)}
   `;
   return {
     title: 'VAT and TDS',
