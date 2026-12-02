@@ -96,6 +96,12 @@ function mount(root, a, query) {
 
   renderNotes(root, id);
 
+  // Template boxes get a copy button that copies the template text without its title.
+  prose.querySelectorAll('.callout-template').forEach((box, n) => {
+    box.dataset.tpl = String(n);
+    box.insertAdjacentHTML('beforeend', `<button class="btn btn-quiet tpl-copy no-print" type="button" data-act="copy-tpl" data-tpl="${n}">${icon('Copy')}<span>Copy template</span></button>`);
+  });
+
   // Reading progress and restore position.
   const rail = root.querySelector('.progress-rail');
   const saved = store.get().progress[id];
@@ -161,6 +167,11 @@ function mount(root, a, query) {
       const url = location.href.split('#')[0] + '#/a/' + id;
       if (navigator.share) { try { await navigator.share({ title: a.title, url }); } catch { /* cancelled */ } }
       else if (await copyText(url)) toast('Link copied');
+    } else if (act === 'copy-tpl') {
+      const box = prose.querySelector(`.callout-template[data-tpl="${btn.dataset.tpl}"]`);
+      const clone = box.cloneNode(true);
+      clone.querySelectorAll('.callout-title, .tpl-copy').forEach((el) => el.remove());
+      if (await copyText(clone.innerText.trim())) toast('Template copied');
     } else if (act === 'print') {
       window.print();
     } else if (act === 'add-note') {

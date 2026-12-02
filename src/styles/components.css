@@ -293,3 +293,4 @@ table.working td.indent { padding-left: var(--s-5); }
 @media print { .calc { display: block !important; } .calc-inputs { position: static !important; margin-bottom: 12px; } .calc-inputs .btn, .calc-inputs .segmented { display: none; } }
 fieldset.pool-set { border: var(--hair); border-radius: var(--radius); padding: var(--s-3); margin: 0; display: grid; gap: var(--s-2); }
 fieldset.pool-set legend { font-size: var(--text-sm); font-weight: 600; padding: 0 6px; }
+.callout-template .tpl-copy { margin-top: var(--s-2); }

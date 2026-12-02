@@ -44,8 +44,14 @@ function makeMd() {
 const md = makeMd();
 
 // :::tip Title  ...  :::   becomes a callout box. Kinds: tip, mistake, note, example, verify, template.
+// Inside :::template blocks every line break is kept, so letters keep their address and signature layout.
+function keepTemplateBreaks(src) {
+  return src.replace(/^:::template[^\n]*\n([\s\S]*?)^:::[ \t]*$/gm, (block, body) =>
+    block.replace(body, body.replace(/^(?!\|)(.*\S)[ \t]*$/gm, '$1  ')));
+}
+
 function preprocess(src) {
-  return src
+  return keepTemplateBreaks(src)
     .replace(/^:::(tip|mistake|note|example|verify|template)[ \t]*(.*)$/gm, (_, kind, title) =>
       `<div class="callout callout-${kind}"><p class="callout-title">${title || ''}</p>\n`)
     .replace(/^:::[ \t]*$/gm, '\n</div>')
@@ -74,7 +80,9 @@ function parseArticle(file) {
   const { data, content } = matter(raw);
   const id = idFor(file);
   const [module, section] = id.split('/');
-  const html = md.render(preprocess(content));
+  const html = md.render(preprocess(content))
+    // Checklist items written as "- [ ] text" render with a printable box.
+    .replace(/<li>\[ \] /g, '<li class="task"><span class="task-box" aria-hidden="true"></span>');
   const text = plain(html);
   const meta = {
     id,

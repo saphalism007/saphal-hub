@@ -2,6 +2,19 @@
 
 All notable changes to Saphal CA Intelligence Lab. Newest first. Dates in AD with BS.
 
+## v0.6.0, 2 December 2026 (16 Mangsir 2083)
+
+Summary: Phase 6. The Audit module covers the NSA Handbook 2024 set and the quality management standards that became mandatory from 1 Shrawan 2083, from acceptance to the audit report, with sector audits, ethics and ready checklists. Firm Practice now has nine templates written for Nepal practice and three practice guides.
+
+### Added
+- Copy template button on every template box, keeping the letter's line breaks.
+- Printable checkboxes for checklist items in articles.
+
+### Content updated
+- Audit: NSA framework and effective dates; acceptance, planning, risk and materiality; evidence and key areas; audit reports, modified opinions and Section 115 matters; NSQM 1, NSQM 2 and NSA 220 (Revised); ICAN Code of Ethics 2023; sector audits; internal audit, due diligence and forensic basics; practical checklists; group audits under NSA 600 (Revised).
+- Firm Practice templates: engagement letter, management representation letter, independence declaration and consent, appointment and previous auditor letters, client acceptance and KYC form, document request list, working paper index, board and AGM documents, fee proposal.
+- Firm Practice guides: running the firm under ICAN rules, hydropower sector guide, ICAI to ICAN bridge.
+
 ## v0.5.0, 2 December 2026 (16 Mangsir 2083)
 
 Summary: Phase 5. The Law module is written: twelve articles on the corporate, business and economic laws a Nepal practitioner meets, and six step by step lifecycle guides from registration to closure. Labour, industry, AML, securities and SSF fines join the Penalty Master Table and calculator. Recent changes are marked: the 2081 business environment amendments, the 2082 FDI notice, the minimum wage from Shrawan 2082 and the 2081 cooperative amendment.

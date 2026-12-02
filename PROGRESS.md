@@ -1,7 +1,7 @@
 # Progress
 
-Current version: v0.5.0
-Current phase: Phase 5 complete. Phase 6 in progress (running Phases 2 to 8 continuously per owner instruction)
+Current version: v0.6.0
+Current phase: Phase 6 complete. Phase 7 in progress (running Phases 2 to 8 continuously per owner instruction)
 
 ## Phases
 
@@ -12,7 +12,7 @@ Current phase: Phase 5 complete. Phase 6 in progress (running Phases 2 to 8 cont
 | 3 | Tax Part B (Indirect Tax); Penalties master table | Done, v0.3.0 |
 | 4 | AFR: all four frameworks | Done, v0.4.0 |
 | 5 | Law: corporate laws and lifecycle guides | Done, v0.5.0 |
-| 6 | Audit; Firm Practice | Pending |
+| 6 | Audit; Firm Practice | Done, v0.6.0 |
 | 7 | AFM; Cost; Other subjects | Pending |
 | 8 | Quick Reference, Due Date Calendar, What's New, Deadlines; full QA; banned item sweep; final Verify list | Pending |
 | 9 | Deploy (only on "deploy") | Pending |
@@ -58,9 +58,16 @@ Current phase: Phase 5 complete. Phase 6 in progress (running Phases 2 to 8 cont
 - Fixed a broken penalty link in the records and e-invoicing article.
 - Sources: ICAN Corporate Laws study material (cross check), Law Commission Labour Act text, DOI and NRB notices as reported by law firms (Niti Partners, Pradhan, Pioneer), FIU TTR guidelines July 2025, news on the minimum wage and the 2081 cooperative amendment.
 
-## Next: Phase 6
+## Phase 6: complete (v0.6.0, 2 December 2026, 16 Mangsir 2083)
 
-Audit standards and practice; Firm Practice templates and guides.
+- Audit: 10 articles (NSA framework and effective dates incl. NSQM 1 and 2, NSA 220 and 600 Revised and NSRS 4400 mandatory from 1 Shrawan 2083; acceptance, planning, risk and materiality; evidence and key areas; reports and modified opinions with Companies Act Section 115; quality management; ICAN Code of Ethics 2023; sector audits; internal audit, due diligence and forensic; practical checklists; group audits).
+- Firm Practice: 9 templates (engagement letter, representation letter, independence and consent, appointment and previous auditor letters, acceptance and KYC form, document request list, working paper index, board and AGM documents, fee proposal) and 3 guides (ICAN firm compliance and CPE, hydropower, ICAI to ICAN bridge).
+- Template boxes have a Copy template button; line breaks inside templates are kept. Checklist items ("- [ ]") render with printable boxes.
+- Sources: ICAN Advanced Audit and Assurance study material (NSA Handbook 2024 effective date tables, Code of Ethics 2023 effective 1 Shrawan 2080), Companies Act Section 115.
+
+## Next: Phase 7
+
+AFM, Cost and Management Accounting, Other subjects.
 
 ## Pending for later phases
 
@@ -117,3 +124,6 @@ Audit standards and practice; Firm Practice templates and guides.
 34. BAFIA minimum capital figures (Monetary Policy 2072/73) still current.
 35. AML: regulator fine section number and five year record retention.
 36. Industrial Enterprises Act thresholds after the 2081 business environment Act.
+37. ICAN Code of Ethics 2023: PIE fee dependence (15 percent, two years) and partner rotation and cooling off periods as adopted in Nepal.
+38. Hydropower: whether Nepal IPPs apply the service concession model; current COD deadline for the Section 11(3Gha) holiday.
+39. Companies Act Section 67 AGM notice period for public and private companies.
