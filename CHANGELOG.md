@@ -2,6 +2,15 @@
 
 All notable changes to Saphal CA Intelligence Lab. Newest first. Dates in AD with BS.
 
+## v0.7.0, 2 December 2026 (16 Mangsir 2083)
+
+Summary: Phase 7. Advanced Financial Management and Cost and Management Accounting are written in full with worked examples and a formula sheet each, and the Other Subjects module covers strategy, IT audit and data analytics, and Nepal's economy and policy tools. The hydropower project finance model shows how tenor and cost per MW decide bankability.
+
+### Content updated
+- AFM: capital budgeting, cost of capital and capital structure, valuation, dividend policy and working capital, derivatives and FX risk, mergers and restructuring, portfolio management, project finance with a hydropower case, formula sheet.
+- Cost: costing methods, standard costing and variances, marginal costing and CVP, budgeting, ABC and modern techniques, transfer pricing, performance measurement, decision making, formula sheet.
+- Other subjects: strategic analysis and choice, implementation and governance, IT general and application controls, data analytics in audit, Nepal macroeconomic indicators with monetary and fiscal policy.
+
 ## v0.6.0, 2 December 2026 (16 Mangsir 2083)
 
 Summary: Phase 6. The Audit module covers the NSA Handbook 2024 set and the quality management standards that became mandatory from 1 Shrawan 2083, from acceptance to the audit report, with sector audits, ethics and ready checklists. Firm Practice now has nine templates written for Nepal practice and three practice guides.

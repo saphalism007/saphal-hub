@@ -1,7 +1,7 @@
 # Progress
 
-Current version: v0.6.0
-Current phase: Phase 6 complete. Phase 7 in progress (running Phases 2 to 8 continuously per owner instruction)
+Current version: v0.7.0
+Current phase: Phase 7 complete. Phase 8 in progress (running Phases 2 to 8 continuously per owner instruction)
 
 ## Phases
 
@@ -13,7 +13,7 @@ Current phase: Phase 6 complete. Phase 7 in progress (running Phases 2 to 8 cont
 | 4 | AFR: all four frameworks | Done, v0.4.0 |
 | 5 | Law: corporate laws and lifecycle guides | Done, v0.5.0 |
 | 6 | Audit; Firm Practice | Done, v0.6.0 |
-| 7 | AFM; Cost; Other subjects | Pending |
+| 7 | AFM; Cost; Other subjects | Done, v0.7.0 |
 | 8 | Quick Reference, Due Date Calendar, What's New, Deadlines; full QA; banned item sweep; final Verify list | Pending |
 | 9 | Deploy (only on "deploy") | Pending |
 
@@ -65,9 +65,16 @@ Current phase: Phase 6 complete. Phase 7 in progress (running Phases 2 to 8 cont
 - Template boxes have a Copy template button; line breaks inside templates are kept. Checklist items ("- [ ]") render with printable boxes.
 - Sources: ICAN Advanced Audit and Assurance study material (NSA Handbook 2024 effective date tables, Code of Ethics 2023 effective 1 Shrawan 2080), Companies Act Section 115.
 
-## Next: Phase 7
+## Phase 7: complete (v0.7.0, 2 December 2026, 16 Mangsir 2083)
 
-AFM, Cost and Management Accounting, Other subjects.
+- AFM: 9 articles (capital budgeting; cost of capital and capital structure; valuation; dividend policy and working capital; derivatives, interest rate and FX risk; M&A and restructuring; portfolio management; project finance with a hydropower model; formula sheet).
+- Cost and Management Accounting: 9 articles (costing methods; standard costing and all variances; marginal costing and CVP; budgeting; ABC and modern techniques; transfer pricing; performance measurement; decision making; formula sheet).
+- Other subjects: strategy (2), IT audit (2), economics (1).
+- All worked examples recomputed; no KaTeX errors in the build.
+
+## Next: Phase 8
+
+Quick Reference, Due Date Calendar, What's New, Deadlines tracker, QA at 440, 1032, 1376 and 1470 px, banned item sweep, final Verify list.
 
 ## Pending for later phases
 
@@ -127,3 +134,4 @@ AFM, Cost and Management Accounting, Other subjects.
 37. ICAN Code of Ethics 2023: PIE fee dependence (15 percent, two years) and partner rotation and cooling off periods as adopted in Nepal.
 38. Hydropower: whether Nepal IPPs apply the service concession model; current COD deadline for the Section 11(3Gha) holiday.
 39. Companies Act Section 67 AGM notice period for public and private companies.
+40. NRB forward contract availability and hedging products for Nepal importers (AFM derivatives article).
