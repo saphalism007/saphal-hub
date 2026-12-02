@@ -1,7 +1,7 @@
 # Progress
 
-Current version: v0.8.1
-Current phase: Phase 8 complete. Phases 2 to 8 are done. Phase 9 (deploy) waits for the owner to say "deploy".
+Current version: v1.0.0
+Current phase: Phase 9 complete. Live at https://saphalism007.github.io/saphal-ca-intelligence-lab/
 
 ## Phases
 
@@ -15,7 +15,7 @@ Current phase: Phase 8 complete. Phases 2 to 8 are done. Phase 9 (deploy) waits 
 | 6 | Audit; Firm Practice | Done, v0.6.0 |
 | 7 | AFM; Cost; Other subjects | Done, v0.7.0 |
 | 8 | Quick Reference, Due Date Calendar, What's New, Deadlines; full QA; banned item sweep; final Verify list | Done, v0.8.0 |
-| 9 | Deploy (only on "deploy") | Pending |
+| 9 | Deploy (only on "deploy") | Done, v1.0.0 |
 
 ## Phase 1: complete (v0.1.0, 2 December 2026, 16 Mangsir 2083)
 
@@ -83,13 +83,20 @@ Current phase: Phase 8 complete. Phases 2 to 8 are done. Phase 9 (deploy) waits 
 
 - v0.8.1: QA finished at 1032 and 1470 px; fixed the hidden attribute override (toast, tool fields); Verify items 41 and 42 resolved.
 
-## Next: Phase 9 (deploy)
+## Phase 9: complete (v1.0.0, 2 December 2026, 16 Mangsir 2083)
 
-Waits for the owner to say "deploy". Then: create repo saphal-ca-intelligence-lab, GitHub Pages workflow, release v1.0.0.
+- Owner said "deploy". Repo saphal-ca-intelligence-lab on GitHub (saphalism007), GitHub Pages through .github/workflows/deploy.yml.
+- Live site: https://saphalism007.github.io/saphal-ca-intelligence-lab/
+- Git history checked before the first push: no ICAN material, extracts or secrets.
+
+## Next
+
+- Install on iPhone, iPad and Mac from the live site and test offline mode.
+- Settle the remaining Verify items as official texts become available.
 
 ## Pending for later phases
 
-- README screenshots (at deployment).
+- README screenshots.
 - Real device QA on iPhone and iPad over Wi Fi (owner).
 - PWA install and offline test on the devices (after deployment, HTTPS).
 

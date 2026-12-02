@@ -2,6 +2,14 @@
 
 All notable changes to Saphal CA Intelligence Lab. Newest first. Dates in AD with BS.
 
+## v1.0.0, 2 December 2026 (16 Mangsir 2083)
+
+Summary: First public release. The owner said "deploy", so the library and toolkit built in Phases 1 to 8 are published on GitHub Pages at https://saphalism007.github.io/saphal-ca-intelligence-lab/, built and checked by a GitHub Actions workflow on every push. The ICAN study material and local extracts stay off the repository.
+
+### Added
+- GitHub Actions workflow that runs the style check, the unit tests and the build, then publishes to GitHub Pages.
+- Live site address in the README.
+
 ## v0.8.1, 2 December 2026 (16 Mangsir 2083)
 
 Summary: Phase 8 follow up. Finished the layout checks at 1032 and 1470 px, fixed toasts and tool fields that never hid, and settled two of the three new Verify items against the ICAN Sixth Edition texts.
