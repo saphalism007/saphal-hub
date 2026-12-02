@@ -14,7 +14,7 @@ const TABS = [
   { href: '#/', label: 'Home', icon: 'House', match: (p) => p === '/' },
   { href: '#/library', label: 'Library', icon: 'Library', match: (p) => /^\/(library|m\/|a\/|saved)/.test(p) },
   { href: '#/tools', label: 'Tools', icon: 'Wrench', match: (p) => p.startsWith('/tools') },
-  { href: '#/deadlines', label: 'Deadlines', icon: 'CalendarClock', match: (p) => p.startsWith('/deadlines') },
+  { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines)/.test(p) },
   { href: '#/search', label: 'Search', icon: 'Search', match: (p) => p.startsWith('/search') },
 ];
 
@@ -31,6 +31,7 @@ export function renderShell(root) {
         ${sideLink('#/', 'House', 'Home', '/')}
         ${sideLink('#/library', 'Library', 'Library', '/library')}
         ${sideLink('#/tools', 'Wrench', 'Tools', '/tools')}
+        ${sideLink('#/work', 'ListTodo', 'Work', '/work')}
         ${sideLink('#/deadlines', 'CalendarClock', 'Deadlines', '/deadlines')}
         ${sideLink('#/saved', 'Bookmark', 'Bookmarks and notes', '/saved')}
       </div>

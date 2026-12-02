@@ -16,12 +16,13 @@ const TOOLS = [
   { id: 'gratuity', icon: 'PiggyBank', title: 'Gratuity and leave encashment', blurb: 'Labour Act 2074, SSF and NAS 19.', ready: true },
   { id: 'depreciation', icon: 'Layers', title: 'Depreciation by pool', blurb: 'Schedule 2 of the Income Tax Act 2058.', ready: true },
   { id: 'ocr-fee', icon: 'Building2', title: 'Company registration and OCR fees', blurb: 'By authorised capital.', ready: true },
-  { id: 'date', icon: 'ArrowLeftRight', title: 'BS and AD date converter', blurb: 'Checked against Hamro Patro.', ready: true },
+  { id: 'date', icon: 'ArrowLeftRight', title: 'BS and AD date converter', blurb: 'Either way, with the weekday, days between two dates and the date after any number of days.', ready: true },
   { id: 'calendar', icon: 'CalendarDays', title: 'Nepali calendar', blurb: 'BS months with AD dates, any year from 2000 to 2099.', ready: true },
   { id: 'finance', icon: 'TrendingUp', title: 'AFM and Cost calculators', blurb: 'NPV, IRR, WACC, EOQ, break even.', ready: true },
 ];
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const WEEKDAYS_NP = ['आइतबार', 'सोमबार', 'मंगलबार', 'बुधबार', 'बिहीबार', 'शुक्रबार', 'शनिबार'];
 const WD_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -84,10 +85,22 @@ function describe(ad, bs) {
   return `<dl class="kv" style="margin-top:var(--s-4)">
     <dt>BS</dt><dd><strong>${esc(formatBs(bs))}</strong> (${MONTHS_NP[bs.m - 1]})</dd>
     <dt>AD</dt><dd><strong>${esc(formatAd(ad))}</strong></dd>
-    <dt>Day</dt><dd>${WEEKDAYS[ad.getDay()]}</dd>
+    <dt>Day</dt><dd>${WEEKDAYS[ad.getDay()]} (${WEEKDAYS_NP[ad.getDay()]})</dd>
     <dt>Fiscal year</dt><dd>FY ${fiscalYear(bs)}</dd>
     <dt>From today</dt><dd>${rel}</dd>
   </dl>${projectedNote(bs.y)}`;
+}
+
+function pairPicker(k, bs) {
+  return `<div class="stack" data-pair="${k}" style="gap:var(--s-2)">
+    <div class="segmented" role="group"><button type="button" data-mode="bs" aria-pressed="true">BS</button><button type="button" data-mode="ad" aria-pressed="false">AD</button></div>
+    <div class="pair-bs" style="display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:var(--s-2)">
+      <select id="${k}-y" class="input" aria-label="BS year">${yearOptions(bs.y)}</select>
+      <select id="${k}-m" class="input" aria-label="BS month">${monthOptions(bs.m)}</select>
+      <select id="${k}-d" class="input" aria-label="BS day">${dayOptions(bs.y, bs.m, bs.d)}</select>
+    </div>
+    <div class="pair-ad" hidden><input id="${k}-ad" class="input" type="date" value="${iso(new Date())}" aria-label="AD date" /></div>
+  </div>`;
 }
 
 function dateTool() {
@@ -112,6 +125,22 @@ function dateTool() {
       <div class="btn-row" style="margin-top:var(--s-4)"><button class="btn" data-copy="bs">${icon('Copy')}Copy result</button><a class="btn" href="#/tools/calendar">${icon('CalendarDays')}Open calendar</a></div>
     </section>
   </div>
+  <section class="card card-pad section">
+    <h2 class="section-title" style="margin-bottom:var(--s-2)">Days between two dates, and the date after a number of days</h2>
+    <p class="small muted" style="margin-bottom:var(--s-3)">Useful for limitation periods: appeals, objections, notice periods and filing windows. Pick each date in BS or AD.</p>
+    <div class="grid-2">
+      <div class="stack">
+        <div class="field"><span class="label">From</span>${pairPicker('f', bs)}</div>
+        <div class="field"><span class="label">To</span>${pairPicker('t', bs)}</div>
+        <div id="span-out"></div>
+      </div>
+      <div class="stack">
+        <div class="field"><label for="add-n">Number of days after the From date</label><input id="add-n" class="input" inputmode="numeric" value="35" /></div>
+        <label class="checkline"><input type="checkbox" id="add-sub" /> <span>Count backwards (days before)</span></label>
+        <div id="add-out"></div>
+      </div>
+    </div>
+  </section>
   <p class="xsmall muted" style="margin-top:var(--s-4)">Range: BS 2000 to 2099 (AD 1943 to 2043). Checked month by month against Hamro Patro for BS ${VERIFIED_FROM} to ${VERIFIED_UNTIL}.</p>`;
 
   return {
@@ -146,7 +175,44 @@ function dateTool() {
         const c = e.target.closest('[data-copy]')?.dataset.copy;
         if (c && (await copyText(c === 'ad' ? adText : bsText))) toast('Copied');
       });
-      fromAd(); fromBs(false);
+      // Days between and add days.
+      const readPair = (k) => {
+        const mode = root.querySelector(`[data-pair="${k}"] [data-mode][aria-pressed="true"]`).dataset.mode;
+        if (mode === 'ad') { const v = $(`#${k}-ad`).value; return v ? new Date(v + 'T00:00:00') : null; }
+        const y = +$(`#${k}-y`).value, m = +$(`#${k}-m`).value;
+        const max = daysInBsMonth(y, m);
+        const dSel = $(`#${k}-d`);
+        if (dSel.options.length !== max) dSel.innerHTML = dayOptions(y, m, Math.min(+dSel.value || 1, max));
+        return bsToAd(y, m, +dSel.value);
+      };
+      const label = (ad) => `${formatBs(adToBs(ad))} BS, ${formatAd(ad)} AD, ${WEEKDAYS[ad.getDay()]}`;
+      const span = () => {
+        try {
+          const a = readPair('f'), b = readPair('t');
+          if (!a || !b) return;
+          const n = Math.round((b - a) / 86400000);
+          const abs = Math.abs(n);
+          $('#span-out').innerHTML = `<dl class="kv"><dt>From</dt><dd>${esc(label(a))}</dd><dt>To</dt><dd>${esc(label(b))}</dd>
+            <dt>Days between</dt><dd><strong>${abs} day${abs === 1 ? '' : 's'}</strong>${n < 0 ? ' (To is before From)' : ''}</dd>
+            <dt>Counting both dates</dt><dd>${abs + 1} days</dd><dt>Weeks</dt><dd>${Math.floor(abs / 7)} weeks and ${abs % 7} day${abs % 7 === 1 ? '' : 's'}</dd></dl>`;
+          const k = parseInt(String($('#add-n').value).replace(/[^0-9]/g, ''), 10) || 0;
+          const sign = $('#add-sub').checked ? -1 : 1;
+          const r = new Date(a.getFullYear(), a.getMonth(), a.getDate() + sign * k);
+          $('#add-out').innerHTML = `<dl class="kv"><dt>${sign < 0 ? `${k} days before` : `${k} days after`}</dt><dd><strong>${esc(formatBs(adToBs(r)))} BS</strong></dd><dt>AD</dt><dd>${esc(formatAd(r))}</dd><dt>Day</dt><dd>${WEEKDAYS[r.getDay()]} (${WEEKDAYS_NP[r.getDay()]})${r.getDay() === 6 ? '. Saturday is a holiday; check whether the period runs to the next working day.' : ''}</dd></dl>`;
+        } catch (e) { $('#span-out').innerHTML = `<p class="small" style="color:var(--bad)">${esc(e.message)}</p>`; }
+      };
+      root.querySelectorAll('[data-pair]').forEach((box) => {
+        box.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-mode]'); if (!b) return;
+          box.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          box.querySelector('.pair-bs').hidden = b.dataset.mode !== 'bs';
+          box.querySelector('.pair-ad').hidden = b.dataset.mode !== 'ad';
+          span();
+        });
+        box.addEventListener('change', span); box.addEventListener('input', span);
+      });
+      $('#add-n').addEventListener('input', span); $('#add-sub').addEventListener('change', span);
+      fromAd(); fromBs(false); span();
     },
   };
 }

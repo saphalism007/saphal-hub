@@ -185,6 +185,7 @@ export function render() {
           if (c && confirm(`Delete ${c.name} and its deadline ticks from this device?`)) {
             store.update((st2) => {
               st2.clients = st2.clients.filter((x) => x.id !== c.id);
+              store.forget(c.id);
               st2.deadlines = (st2.deadlines || []).filter((d) => d.clientId !== c.id);
               for (const k of Object.keys(st2.deadlineDone || {})) if (k.startsWith(`${c.id}|`)) delete st2.deadlineDone[k];
             });
@@ -194,7 +195,7 @@ export function render() {
           }
         } else if (a === 'del-custom') {
           if (confirm('Delete this item?')) {
-            store.update((st2) => { st2.deadlines = st2.deadlines.filter((d) => d.id !== el.dataset.id); delete (st2.deadlineDone || {})[`custom|${el.dataset.id}`]; });
+            store.update((st2) => { store.forget(el.dataset.id); st2.deadlines = st2.deadlines.filter((d) => d.id !== el.dataset.id); delete (st2.deadlineDone || {})[`custom|${el.dataset.id}`]; });
             formSlot.innerHTML = ''; redraw(); toast('Item deleted');
           }
         } else if (a === 'fy-prev' || a === 'fy-next' || a === 'fy-now') {
@@ -226,7 +227,7 @@ export function render() {
         const fd = new FormData(form);
         const id = form.dataset.id;
         if (form.dataset.form === 'client') {
-          const c = { name: String(fd.get('name')).trim(), pan: String(fd.get('pan') || '').trim(), type: fd.get('type'), ticks: fd.getAll('tick'), startBs: readBs(form, 'start'), notes: String(fd.get('notes') || '').trim() };
+          const c = { name: String(fd.get('name')).trim(), pan: String(fd.get('pan') || '').trim(), type: fd.get('type'), ticks: fd.getAll('tick'), startBs: readBs(form, 'start'), notes: String(fd.get('notes') || '').trim(), updatedAt: Date.now() };
           if (!c.name) return;
           store.update((st2) => {
             st2.clients ||= [];
@@ -236,7 +237,7 @@ export function render() {
           });
           toast(id ? 'Client saved' : 'Client added');
         } else {
-          const item = { title: String(fd.get('title')).trim(), clientId: fd.get('clientId') || '', due: readBs(form, 'due'), notes: String(fd.get('notes') || '').trim() };
+          const item = { title: String(fd.get('title')).trim(), clientId: fd.get('clientId') || '', due: readBs(form, 'due'), notes: String(fd.get('notes') || '').trim(), updatedAt: Date.now() };
           if (!item.title || !item.due) return;
           store.update((st2) => {
             st2.deadlines ||= [];

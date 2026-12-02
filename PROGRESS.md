@@ -95,6 +95,13 @@ Current phase: Phase 9 complete. Live at https://saphalism007.github.io/saphal-h
 - Payroll tool (SSF and non SSF) checked against the owner's sample workbook.
 - Seven new articles in tax and law; What's New pages.
 
+## v1.2.0, 2 December 2026 (16 Mangsir 2083)
+
+- Repo and live URL renamed to saphal-hub (old address no longer serves the app).
+- Work Hub: Today, tasks, clients, checklists, calendar reminders, backup merge, app badge.
+- Date tool: Nepali weekday, days between, days after.
+- Pending decision: automatic sync across devices needs a storage service the owner signs in to (see owner question).
+
 ## Next
 
 - Install on iPhone, iPad and Mac from the live site and test offline mode.

@@ -8,6 +8,7 @@ import { adToBs, formatBs, formatAd, fiscalYear, MONTHS_EN } from '../lib/nepali
 import { articleList, moduleGrid, articleItem } from './_parts.js';
 import { VERSION_LINE } from '../components/shell.js';
 import { nextDeadlines, daysLeft } from '../lib/deadlines.js';
+import { todayView } from '../lib/work.js';
 
 const QUICK = [
   { href: '#/tools/salary-tds', icon: 'Receipt', label: 'Salary TDS' },
@@ -28,6 +29,9 @@ export function render() {
   const now = new Date();
   const bs = adToBs(now);
   const upcoming = nextDeadlines(s, 6, now);
+  const tv = todayView(s.tasks, now);
+  const due = [...tv.overdue, ...tv.today];
+  const clientOf = (id) => s.clients.find((c) => c.id === id)?.name;
   const whatsNew = articlesIn('reference', 'whats-new').slice(0, 4);
 
   const html = `
@@ -39,7 +43,14 @@ export function render() {
     <button class="btn" type="button" data-action="open-search">${icon('Search')}Search the library</button>
   </section>
 
-  <div class="grid-2">
+  <section class="section" style="margin-top:0">
+    <div class="section-head"><h2 class="section-title">Today's work</h2><a href="#/work">Open Work</a></div>
+    ${due.length
+      ? `<ul class="card list dl-list home-dl">${due.slice(0, 6).map((t) => `<li class="dl-row is-${tv.overdue.includes(t) ? 'overdue' : 'soon'}"><a class="grow" href="#/work?v=today" style="color:inherit;text-decoration:none"><div class="t">${esc(t.title)}</div><div class="s">${esc([clientOf(t.clientId), t.assignee].filter(Boolean).join('. ') || 'Own work')}</div></a><div class="dl-when">${tv.overdue.includes(t) ? 'Overdue' : t.time || 'Today'}</div></li>`).join('')}</ul>${due.length > 6 ? `<p class="small muted">and ${due.length - 6} more.</p>` : ''}`
+      : `<div class="card card-pad"><p class="small muted">${s.tasks.length ? 'Nothing due today.' : 'Your daily task list lives in Work: add tasks for yourself or a client and they appear here on the day.'} <a href="#/work">Open Work</a></p></div>`}
+  </section>
+
+  <div class="grid-2 section">
     <section>
       <div class="section-head"><h2 class="section-title">Upcoming deadlines</h2><a href="#/deadlines">All deadlines</a></div>
       ${upcoming.length

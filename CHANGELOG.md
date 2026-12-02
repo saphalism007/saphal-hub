@@ -2,6 +2,24 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.2.0, 2 December 2026 (16 Mangsir 2083)
+
+Summary: The owner asked for a work hub to run client work day to day, with reminders, checklists, client requirements and backup to iCloud or Google Drive that works across iPhone, iPad and Mac, and for the date converter to show days. The repository and live address are renamed to saphal-hub. Work is a new tab: a Today list, tasks with steps and repeats, client profiles with what is awaited from each client and a work log, and twelve practice checklists. Reminders go to the device Calendar with alerts, which iCloud carries to every Apple device. Backups are saved through the share sheet to iCloud Drive or Google Drive, and loading one on another device combines both devices' work. Everything still stays on the user's own devices; there is no server.
+
+### Added
+- Work tab (replaces Deadlines in the phone tab bar; Deadlines stays in the sidebar and inside Work): Today list with quick add, overdue, today, next 7 days, statutory deadlines due within a week, waiting on clients and done today.
+- Tasks: client, due date shown in BS and AD, time, status, priority, assignee, notes, checklist steps, and repeats every day, week, BS month, three BS months or BS year.
+- Client profiles: contact details with call and email links, compliances, open tasks, next deadlines, documents awaited (copy as a message to the client), work log.
+- Twelve checklists: VAT, TDS, SSF, payroll, advance tax, income tax return, statutory audit, OCR annual compliance, year end closing, new company, PAN and VAT registration, closing down.
+- Add to Calendar for one task or everything due in the next 60 days, with alerts the day before and on the day.
+- Backup: Save backup through the share sheet to iCloud Drive or Google Drive; Load and combine merges another device's backup, keeping the newer edit and carrying deletions; reminder on Today when the last backup is a week old.
+- App icon badge with the count of overdue and today's tasks (installed app, notifications allowed).
+- Team names for assigning work.
+- Date converter: weekday in Nepali, days between two dates (BS or AD), and the date a number of days before or after.
+### Changed
+- Repository and live address renamed to saphal-hub.
+- Home shows today's work above the deadlines.
+
 ## v1.1.0, 2 December 2026 (16 Mangsir 2083)
 
 Summary: The app is renamed Saphal Hub everywhere in the interface, manifest and documents; the repository and live address keep the old slug so installed copies keep working. A payroll tool now runs a full year for one employee under SSF or under the older provident fund and gratuity scheme, matched to the owner's sample workbook to the rupee. Seven new articles cover payroll, non residents and treaties, digital services tax, cheque dishonour, partnership firms, electronic transactions and privacy, freelancers and IT exporters, plus What's New pages for the Finance Act 2083. Every reply now ends with the version and links so the owner can match the version shown in the app.

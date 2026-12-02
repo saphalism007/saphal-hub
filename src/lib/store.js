@@ -8,10 +8,13 @@ const DEFAULTS = () => ({
   highlights: {},       // articleId: [{ id, text, prefix, at }]
   recent: [],           // [{ id, at }], newest first, max 30
   progress: {},         // articleId: { pct, y, at }
-  settings: { theme: 'system', textScale: 1 },
+  settings: { theme: 'system', textScale: 1, team: [] },
   clients: [],          // { id, name, pan, type, ticks, startBs, notes }
   deadlines: [],        // custom deadline items: { id, clientId, title, due (BS ISO), notes }
   deadlineDone: {},     // deadline key: time ticked done
+  tasks: [],            // Work Hub: { id, clientId, title, notes, due 'YYYY-MM-DD', time, priority, status, assignee, repeat, checklist, createdAt, updatedAt, doneAt }
+  tombstones: {},       // id: time deleted, so a merged backup does not bring a deleted record back
+  lastBackupAt: null,
   lastSeenVersion: null,
 });
 
@@ -21,13 +24,17 @@ const listeners = new Set();
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { ...DEFAULTS(), ...JSON.parse(raw) } : DEFAULTS();
+    if (!raw) return DEFAULTS();
+    const d = JSON.parse(raw);
+    return { ...DEFAULTS(), ...d, settings: { ...DEFAULTS().settings, ...(d.settings || {}) } };
   } catch { return DEFAULTS(); }
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage full or blocked */ }
   listeners.forEach((fn) => fn(state));
 }
+
+import { mergeState } from './work.js';
 
 export const store = {
   get: () => state,
@@ -56,6 +63,7 @@ export const store = {
   },
   deleteNote(id, noteId) {
     state.notes[id] = (state.notes[id] || []).filter((n) => n.id !== noteId);
+    state.tombstones[noteId] = Date.now();
     if (!state.notes[id].length) delete state.notes[id];
     save();
   },
@@ -77,5 +85,16 @@ export const store = {
     state = { ...DEFAULTS(), ...data };
     save();
   },
+  /** Combine a backup from another device with the data here; newer edits win. */
+  mergeJson(text) {
+    const parsed = JSON.parse(text);
+    const data = parsed.data || parsed;
+    if (typeof data !== 'object' || !('bookmarks' in data)) throw new Error('This file is not a Saphal Hub backup.');
+    state = { ...DEFAULTS(), ...mergeState(state, { ...DEFAULTS(), ...data }) };
+    save();
+  },
+  /** Record a deletion so merging an older backup does not restore it. */
+  forget(id) { state.tombstones[id] = Date.now(); },
+  markBackup() { state.lastBackupAt = Date.now(); save(); },
   clear() { state = { ...DEFAULTS(), lastSeenVersion: state.lastSeenVersion }; save(); },
 };

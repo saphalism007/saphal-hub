@@ -1,6 +1,6 @@
 // Hash router. Hash routes work on GitHub Pages and offline with no server rewrites.
 // Routes:  #/  #/library  #/m/<module>  #/a/<module>/<section>/<slug>  #/tools  #/tools/<id>
-//          #/deadlines  #/search  #/saved  #/settings  #/versions
+//          #/work  #/work/client/<id>  #/deadlines  #/search  #/saved  #/settings  #/versions
 
 const routes = [];
 let current = null;

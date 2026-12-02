@@ -20,6 +20,8 @@ route('/a/:id*', () => import('./views/article.js'));
 route('/tools', () => import('./views/tools.js'));
 route('/tools/:tool', () => import('./views/tools.js'));
 route('/deadlines', () => import('./views/deadlines.js'));
+route('/work', () => import('./views/work.js'));
+route('/work/client/:id', () => import('./views/work.js'));
 route('/search', () => import('./views/search.js'));
 route('/saved', () => import('./views/saved.js'));
 route('/settings', () => import('./views/settings.js'));
@@ -73,6 +75,20 @@ store.subscribe((s) => {
 });
 
 maybeShowWhatsNew();
+
+// App icon badge: overdue and today's tasks (installed app, notifications allowed).
+const badge = () => {
+  if (!navigator.setAppBadge) return;
+  import('./lib/work.js').then(({ todayView }) => {
+    const tv = todayView(store.get().tasks);
+    const n = tv.overdue.length + tv.today.length;
+    (n ? navigator.setAppBadge(n) : navigator.clearAppBadge?.())?.catch?.(() => {});
+  });
+};
+store.subscribe(badge);
+window.addEventListener('saphal-badge', badge);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) badge(); });
+badge();
 
 // Service worker: production only. Shows a quiet banner when a new version is ready.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
