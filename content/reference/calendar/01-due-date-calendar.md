@@ -44,19 +44,19 @@ The month of the transaction is on the left; the due date is in the following mo
 | Baisakh 2084 | 25 Jestha (8 June) | 25 Jestha (8 June) | 15 Jestha (29 May) | 25 Jestha (8 June) |
 | Jestha 2084 | 25 Ashadh (9 July) | 25 Ashadh (9 July) | 15 Ashadh (29 June) | 25 Ashadh (9 July) |
 
-TDS and VAT: within 25 days of the month end. SSF: within 15 days. Excise: within 25 days {{verify}}. VAT filers approved for four monthly periods file within 25 days of the end of each period.
+TDS and VAT: within 25 days of the month end. SSF: within 15 days. Excise (self removal): by the 25th of the following month. VAT filers approved for four monthly periods file within 25 days of the end of each period.
 
 ## Annual and one off dates, FY 2083/84
 
 | BS date | AD date | Day | What is due | Law |
 |---|---|---|---|---|
-| 29 Bhadra 2083 | 14 September 2026 | Monday | ICAN membership and certificate of practice renewal (within 60 days of the FY start) | ICAN; see the firm compliance guide |
+| 29 Bhadra 2083 | 14 September 2026 | Monday | ICAN membership and certificate of practice renewal (within 60 days of the FY start) | ICAN; see the firm compliance guide {{verify}} |
 | 31 Bhadra 2083 | 16 September 2026 | Wednesday | Audit report signed (firm target), FY 2082/83 | Firm target, not a statutory date |
 | 31 Ashwin 2083 | 17 October 2026 | Saturday | Income tax return, FY 2082/83 | Income Tax Act 2058, section 96 |
 | 31 Ashwin 2083 | 17 October 2026 | Saturday | Excise licence renewal under the Finance Act 2083 amnesty, with the 2082/83 fee | Finance Act 2083, section 43 |
 | 30 Poush 2083 | 14 January 2027 | Thursday | Advance tax instalment, 1st, 40%, FY 2083/84 | Income Tax Act 2058, section 94 |
 | 30 Poush 2083 | 14 January 2027 | Thursday | AGM, FY 2082/83 | Companies Act 2063, section 76 |
-| 30 Poush 2083 | 14 January 2027 | Thursday | OCR annual return and audited accounts, FY 2082/83 | Companies Act 2063, section 80 {{verify}} |
+| 30 Poush 2083 | 14 January 2027 | Thursday | OCR annual return and audited accounts, FY 2082/83 | Companies Act 2063, section 80(2) |
 | 30 Poush 2083 | 14 January 2027 | Thursday | Finance Act 2083 amnesty schemes close (income tax, VAT, excise, OCR arrears) | Finance Act 2083, sections 40 to 48 |
 | 30 Chaitra 2083 | 13 April 2027 | Tuesday | Advance tax instalment, 2nd, 70%, FY 2083/84 | Income Tax Act 2058, section 94 |
 | 15 Jestha 2084 | 29 May 2027 | Saturday | Budget for FY 2084/85 presented to Parliament | Constitution of Nepal, Article 119(3) |

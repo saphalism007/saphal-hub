@@ -186,7 +186,7 @@ for (const c of COMPLIANCES) {
 }
 const shrawan1 = bsToAd(fy, 4, 1);
 const ican = adToBs(new Date(shrawan1.getTime() + 59 * 86400000));
-add(ican, 'ICAN membership and certificate of practice renewal (within 60 days of the FY start)', 'ICAN; see the firm compliance guide');
+add(ican, 'ICAN membership and certificate of practice renewal (within 60 days of the FY start)', 'ICAN; see the firm compliance guide {{verify}}');
 add({ y: fy, m: 6, d: daysInBsMonth(fy, 6) }, 'Excise licence renewal under the Finance Act 2083 amnesty, with the 2082/83 fee', 'Finance Act 2083, section 43');
 add({ y: fy, m: 9, d: daysInBsMonth(fy, 9) }, 'Finance Act 2083 amnesty schemes close (income tax, VAT, excise, OCR arrears)', 'Finance Act 2083, sections 40 to 48');
 add({ y: fy + 1, m: 2, d: 15 }, `Budget for FY ${fyl(fy + 1)} presented to Parliament`, 'Constitution of Nepal, Article 119(3)');
@@ -239,7 +239,7 @@ The month of the transaction is on the left; the due date is in the following mo
 |---|${monthly.map(() => '---').join('|')}|
 ${monthlyRows.join('\n')}
 
-TDS and VAT: within 25 days of the month end. SSF: within 15 days. Excise: within 25 days {{verify}}. VAT filers approved for four monthly periods file within 25 days of the end of each period.
+TDS and VAT: within 25 days of the month end. SSF: within 15 days. Excise (self removal): by the 25th of the following month. VAT filers approved for four monthly periods file within 25 days of the end of each period.
 
 ## Annual and one off dates, FY ${fyl(fy)}
 

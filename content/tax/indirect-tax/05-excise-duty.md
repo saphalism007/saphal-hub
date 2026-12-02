@@ -23,7 +23,7 @@ sources:
 - Producers, importers and sellers of excisable goods need a licence and must renew it each year; a licence can be renewed for three years in advance (Section 9).
 - Tobacco and liquor carry excise stickers, now including digital stickers (Section 2(Ka1), 2083).
 - Finance Act 2083 widened the definitions: tobacco and nicotine products now expressly include e-cigarettes, vapes, nicotine pouches and hookah flavours; liquor means any drink with more than 0.5 percent alcohol by volume. {{updated}}
-- The monthly excise return is due within 25 days of month end (Section 10Ka). {{verify}}
+- Under the self removal system, duty collected is deposited and the monthly return filed by the 25th of the following month. Under physical control, duty is paid when goods are issued; on imports, at customs.
 
 ## Fines, Section 16(4)
 

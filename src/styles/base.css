@@ -1,6 +1,8 @@
 /* Base and layout: the app shell, sidebar, top bar and phone tab bar. */
 
 *, *::before, *::after { box-sizing: border-box; }
+/* The hidden attribute always wins over component display rules (toast, tool fields). */
+[hidden] { display: none !important; }
 
 html {
   -webkit-text-size-adjust: 100%;

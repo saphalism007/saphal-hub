@@ -41,9 +41,8 @@ export const COMPLIANCES = [
     short: 'Excise',
     kind: 'monthly',
     day: 25,
-    law: 'Excise Duty Act 2058, section 10Ka: within 25 days of the end of the month',
+    law: 'Excise Duty Act 2058 and Rules 2059: duty collected under self removal is deposited, with the monthly return, by the 25th of the following month',
     article: 'tax/indirect-tax/05-excise-duty',
-    verify: true,
   },
   {
     id: 'advance',
@@ -87,9 +86,8 @@ export const COMPLIANCES = [
     short: 'OCR return',
     kind: 'annual',
     month: 9, // Poush
-    law: 'Companies Act 2063, section 80: with the audited accounts after the AGM. Public companies file within 30 days of the AGM; the tracker shows Poush end.',
+    law: 'Companies Act 2063, section 80(2): audited accounts to OCR within six months of the year end (Poush end). A public company also files its AGM return within 30 days of the AGM.',
     article: 'law/lifecycle/04-annual-and-event-compliance',
-    verify: true,
   },
 ];
 

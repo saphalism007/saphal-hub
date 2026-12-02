@@ -2,6 +2,17 @@
 
 All notable changes to Saphal CA Intelligence Lab. Newest first. Dates in AD with BS.
 
+## v0.8.1, 2 December 2026 (16 Mangsir 2083)
+
+Summary: Phase 8 follow up. Finished the layout checks at 1032 and 1470 px, fixed toasts and tool fields that never hid, and settled two of the three new Verify items against the ICAN Sixth Edition texts.
+
+### Fixed
+- Toast messages now disappear after two seconds, and the penalty and finance tools now hide fields that do not apply. A component display rule had been overriding the hidden attribute since v0.1.0.
+### Content updated
+- Excise: deposit and monthly return by the 25th of the following month under self removal. The unconfirmed section 10Ka citation was removed and the Verify flag cleared.
+- OCR filing: audited accounts within six months of the year end under Companies Act section 80(2), and the AGM return within 30 days of the AGM for public companies. Verify flag cleared.
+- Due Date Calendar regenerated; the ICAN renewal row is marked Verify.
+
 ## v0.8.0, 2 December 2026 (16 Mangsir 2083)
 
 Summary: Phase 8, the last content and feature phase before deployment. The Deadlines tracker is live: add clients, tick the compliances that apply, and every due date for the fiscal year appears in BS with the AD date, marked overdue, due within 7 days, upcoming or done. The Quick Reference and the Due Date Calendar are generated from the same rate table and calendar the tools use, and What's New lists this year's changes in tax, auditing and business law.

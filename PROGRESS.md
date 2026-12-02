@@ -1,6 +1,6 @@
 # Progress
 
-Current version: v0.8.0
+Current version: v0.8.1
 Current phase: Phase 8 complete. Phases 2 to 8 are done. Phase 9 (deploy) waits for the owner to say "deploy".
 
 ## Phases
@@ -81,6 +81,8 @@ Current phase: Phase 8 complete. Phases 2 to 8 are done. Phase 9 (deploy) waits 
 - Fixed: year end placeholders now read 32 Ashadh 2084 (Ashadh 2084 has 32 days per Hamro Patro); SSF due date in the annual compliance guide aligned to 15 days.
 - Tests: 18 passing (3 new for the deadline engine). Style check passed. Checked at 440, 1032, 1376 and 1470 px, light and dark. No console errors.
 
+- v0.8.1: QA finished at 1032 and 1470 px; fixed the hidden attribute override (toast, tool fields); Verify items 41 and 42 resolved.
+
 ## Next: Phase 9 (deploy)
 
 Waits for the owner to say "deploy". Then: create repo saphal-ca-intelligence-lab, GitHub Pages workflow, release v1.0.0.
@@ -144,6 +146,6 @@ Waits for the owner to say "deploy". Then: create repo saphal-ca-intelligence-la
 38. Hydropower: whether Nepal IPPs apply the service concession model; current COD deadline for the Section 11(3Gha) holiday.
 39. Companies Act Section 67 AGM notice period for public and private companies.
 40. NRB forward contract availability and hedging products for Nepal importers (AFM derivatives article).
-41. Excise return due date: 25 days after month end under Excise Duty Act section 10Ka (used by the Deadlines tracker and calendar).
-42. OCR annual return timing under Companies Act section 80 for private companies (tracker shows Poush end; public companies within 30 days of the AGM).
+41. Resolved 2 Dec 2026: excise deposit and return by the 25th of the following month under self removal (ICAN Advanced Taxation Sixth Edition; Act text on Scribd agrees). The section number 10Ka could not be confirmed and is no longer cited. Official IRD PDF returned 404.
+42. Resolved 2 Dec 2026: section 80(2), every company files audited accounts with OCR within six months of the year end; public companies also file the AGM return within 30 days of the AGM (ICAN Corporate Laws text; Commenda and Narayani Law summaries agree). OCR English PDF returned 404.
 43. ICAN membership and COP renewal: "within 60 days of the FY start" versus "by end of Bhadra" in the firm guide; the calendar shows 60 days.
