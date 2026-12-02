@@ -27,8 +27,8 @@ test('Advance tax interest with 90 percent tolerance', () => {
   assert.equal(r.rows[1].shortfall, 0); // 680,000 vs 700,000: 97%, within tolerance
   assert.equal(r.rows[1].within, true);
   const s = advanceTaxInterest({ estimate: 1000000, paid: [0, 700000, 300000], months: [3, 3, 3] });
-  assert.equal(s.rows[0].shortfall, 400000);
-  assert.equal(Math.round(s.rows[0].interest), 15000);
+  assert.equal(s.rows[0].shortfall, 360000); // 90% of 4,00,000 less nil paid
+  assert.equal(Math.round(s.rows[0].interest), 13500);
   assert.equal(s.rows[1].interest, 0);
 });
 
@@ -51,4 +51,18 @@ test('Depreciation pool with timing rule and repairs', () => {
   assert.equal(r.dep, 300000);
   assert.equal(Math.round(r.repAllowed), 84000);
   assert.equal(Math.round(r.closing), 900000 + 100000 + 16000);
+});
+
+import { penaltyAmount, monthsLate } from '../src/tools/_tax.js';
+import { penaltyById } from '../src/config/penalties.js';
+
+test('Penalty engine', () => {
+  assert.equal(penaltyAmount(penaltyById('vat-29-late-return'), { amount: 300000, days: 40 }).amount, 6000);
+  assert.equal(penaltyAmount(penaltyById('vat-29-late-return'), { amount: 10000, days: 5 }).amount, 1000);
+  assert.equal(penaltyAmount(penaltyById('vat-26-interest'), { amount: 300000, months: 2 }).amount, 7500);
+  assert.equal(penaltyAmount(penaltyById('it-117-late-return'), { amount: 5000000, months: 5 }).amount, 5000);
+  assert.equal(penaltyAmount(penaltyById('it-117-late-return'), { amount: 500000, months: 5 }).amount, 500);
+  assert.equal(penaltyAmount(penaltyById('ca-81-late-filing'), { amount: 1000000, months: 4 }).amount, 1500);
+  assert.equal(monthsLate(new Date(2026, 9, 17), new Date(2026, 10, 18)), 2);
+  assert.equal(monthsLate(new Date(2026, 9, 17), new Date(2026, 10, 17)), 1);
 });

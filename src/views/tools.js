@@ -10,7 +10,7 @@ import { pageHead } from './_parts.js';
 const TOOLS = [
   { id: 'salary-tds', icon: 'Receipt', title: 'Salary TDS, FY 2083/84', blurb: 'Individual and couple, SSF and non SSF, monthly and annual.', ready: true },
   { id: 'advance-tax', icon: 'Calculator', title: 'Advance tax, Section 94', blurb: 'Installments with interest on shortfall.', ready: true },
-  { id: 'penalty', icon: 'Gavel', title: 'Penalty and interest', blurb: 'Pick any provision, enter amount and dates.', phase: 3 },
+  { id: 'penalty', icon: 'Gavel', title: 'Penalty and interest', blurb: 'Pick any provision, enter amount and dates.', ready: true },
   { id: 'vat-tds', icon: 'Percent', title: 'VAT and TDS', blurb: 'VAT inclusive and exclusive, every TDS type.', ready: true },
   { id: 'gratuity', icon: 'PiggyBank', title: 'Gratuity and leave encashment', blurb: 'Labour Act 2074, SSF and NAS 19.', ready: true },
   { id: 'depreciation', icon: 'Layers', title: 'Depreciation by pool', blurb: 'Schedule 2 of the Income Tax Act 2058.', ready: true },

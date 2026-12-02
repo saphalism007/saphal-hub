@@ -1,4 +1,5 @@
 import 'katex/dist/katex.min.css';
+import { penaltyById } from '../config/penalties.js';
 import { moduleById, sectionOf } from '../config/modules.js';
 import { SITE } from '../config/site.js';
 import { getMeta, loadArticle, neighbours } from '../lib/content.js';
@@ -62,7 +63,7 @@ export async function render({ params, query }) {
 
       <footer class="article-foot">
         ${a.related.length ? `<section><h2>Related articles</h2><ul class="sources">${a.related.map((r) => getMeta(r)).filter(Boolean).map((r) => `<li><a href="#/a/${r.id}">${esc(r.title)}</a></li>`).join('')}</ul></section>` : ''}
-        ${a.penalties.length ? `<section><h2>Related penalties</h2><p class="small muted">Linked to the Penalty Master Table from Phase 3.</p></section>` : ''}
+        ${a.penalties.length ? `<section><h2>Related penalties</h2><ul class="sources">${a.penalties.map((id) => penaltyById(id)).filter(Boolean).map((p) => `<li><a href="#/tools/penalty?id=${p.id}">${esc(p.act)}, section ${esc(p.section)}: ${esc(p.title)}</a></li>`).join('')}</ul></section>` : ''}
         ${a.sources.length ? `<section><h2>Official sources</h2><ul class="sources">${a.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></section>` : ''}
         <section id="notes-section" class="no-print"><h2>Your notes</h2><div id="notes"></div></section>
         <p class="disclaimer">${esc(SITE.disclaimer)}</p>

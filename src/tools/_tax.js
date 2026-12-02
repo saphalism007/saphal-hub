@@ -39,10 +39,11 @@ export function advanceTaxInterest({ estimate, paid = [0, 0, 0], months = [0, 0,
   const rows = inst.map((it, i) => {
     cumPaid += paid[i] || 0;
     const required = estimate * it.cumulative;
-    const shortfallRaw = Math.max(0, required - cumPaid);
-    // Shortfall ignored when at least 90 percent of the cumulative amount due was paid.
-    const within = cumPaid >= required * RATES.advanceTax.tolerance;
-    const shortfall = within ? 0 : shortfallRaw;
+    // Income Tax Manual 2077: the shortfall is measured against 90 percent of the cumulative amount due,
+    // so no interest arises when at least 90 percent was paid.
+    const floor = required * RATES.advanceTax.tolerance;
+    const within = cumPaid >= floor;
+    const shortfall = within ? 0 : floor - cumPaid;
     const m = months[i] || 0;
     const interest = shortfall * rate * (m / 12);
     return { by: it.by, cumulative: it.cumulative, required, cumPaid, shortfall, within, months: m, interest };
@@ -64,4 +65,61 @@ export function ocrFee(capital, type = 'private') {
   const perCrore = type === 'public' ? O.publicAbovePerCrore : O.privateAbovePerCrore;
   const crores = Math.ceil((capital - top.upto) / 10000000);
   return { fee: top.fee + crores * perCrore, slab: top, extra: crores * perCrore, crores, perCrore };
+}
+
+/** Whole months of delay, counting a part of a month as a month. Dates are JS Date objects (AD). */
+export function monthsLate(due, actual) {
+  if (actual <= due) return 0;
+  let m = (actual.getFullYear() - due.getFullYear()) * 12 + (actual.getMonth() - due.getMonth());
+  if (actual.getDate() > due.getDate()) m += 1;
+  return Math.max(1, m);
+}
+
+export const daysLate = (due, actual) => Math.max(0, Math.round((actual - due) / 86400000));
+
+/**
+ * Amount of a penalty from the master table. p: entry from penalties.js.
+ * Returns { amount, steps: [text] }.
+ */
+export function penaltyAmount(p, { amount = 0, months = 0, days = 0 } = {}) {
+  const c = p.calc;
+  switch (c.type) {
+    case 'annual': {
+      const v = amount * c.rate * (months / 12);
+      return { amount: v, steps: [`${amount} x ${c.rate * 100}% x ${months}/12`] };
+    }
+    case 'perDayOrMin': {
+      const daily = amount * c.pctPerDay * days;
+      return { amount: Math.max(daily, days > 0 ? c.minimum : 0), steps: [`${c.pctPerDay * 100}% x ${amount} x ${days} days = ${daily}`, `Minimum ${c.minimum}`] };
+    }
+    case 'perDay': {
+      const v = amount * c.pctPerDay * days;
+      return { amount: v, steps: [`${amount} x ${c.pctPerDay * 100}% x ${days} days`] };
+    }
+    case 'percent': return { amount: amount * c.rate, steps: [`${amount} x ${c.rate * 100}%`] };
+    case 'fixed': return { amount: c.amount, steps: ['Fixed fine per instance'] };
+    case 'higherOf': {
+      const v = amount * c.pct;
+      return { amount: Math.max(v, c.minimum), steps: [`${c.pct * 100}% x ${amount} = ${v}`, `Minimum ${c.minimum}`] };
+    }
+    case 'itLateReturn': {
+      if (months <= 0) return { amount: 0, steps: ['Not late'] };
+      const years = Math.ceil(months / 12);
+      const turnoverFee = amount * 0.001 * years;
+      const monthly = Math.min(months * 100, years * 1200);
+      return { amount: Math.max(turnoverFee, monthly), steps: [`0.1% x ${amount} x ${years} year(s) = ${turnoverFee}`, `100 x ${months} months, capped at 1,200 a year = ${monthly}`] };
+    }
+    case 'ocrLate': {
+      const bands = RATES.ocr.lateFiling.bands;
+      const b = bands.find((x) => amount <= x.upto) || bands[bands.length - 1];
+      let v = 0;
+      if (months <= 0) v = 0;
+      else if (months <= 3) v = b.steps[0];
+      else if (months <= 6) v = b.steps[1];
+      else if (months <= 12) v = b.steps[2];
+      else v = b.steps[2] + b.steps[3] * Math.ceil((months - 12) / 12);
+      return { amount: v, steps: [`Paid up capital band up to ${b.upto === Infinity ? 'above 1 crore' : b.upto}`, `${months} months late`] };
+    }
+    default: return { amount: 0, steps: [] };
+  }
 }

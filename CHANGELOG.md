@@ -2,6 +2,22 @@
 
 All notable changes to Saphal CA Intelligence Lab. Newest first. Dates in AD with BS.
 
+## v0.3.0, 2 December 2026 (16 Mangsir 2083)
+
+Summary: Phase 3. Indirect Tax is written in full for FY 2083/84, including the new Customs Act 2082 and the Finance Act 2083 amnesty schemes, and the Penalty Master Table and Penalty calculator are live. The advance tax interest method now follows the Income Tax Manual 2077.
+
+### Added
+- Penalty Master Table: 31 provisions across the Income Tax, VAT, Excise, Customs and Companies Acts, held in one data file with the basis of each.
+- Penalty and interest calculator: choose a provision, enter the amount and dates; months count a part month as a month; dates shown in AD and BS.
+- Related penalties on articles now link straight into the calculator.
+
+### Changed
+- Advance tax interest: shortfall measured against 90 percent of each cumulative installment, at most 3 months each (Income Tax Manual 2077).
+- VAT and TDS tool: government VAT deposit on contracts shown at 30 percent (Rule 6Ga as amended 2083), marked Verify.
+
+### Content updated
+- Indirect Tax: VAT scheme and registration (5 percent rate for ride sharing and electricity), invoices and CBMS, credit, returns and refunds, VAT fines and offences, excise duty, Customs Act 2082, Health Service Tax and local taxes, Finance Act 2083 amnesties with the Poush 2083 deadline.
+
 ## v0.2.0, 2 December 2026 (16 Mangsir 2083)
 
 Summary: Phase 2. The calculators now run on researched FY 2083/84 rates held in one sourced file, and Direct Tax is written in full against the Finance Act 2083 (gazetted 30 Asar 2083), with superseded rules shown beside the current ones.

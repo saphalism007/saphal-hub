@@ -39,7 +39,7 @@ Turnover tax payers under the presumptive regime pay in two installments, Poush 
 
 $$\text{Interest} = \text{Shortfall} \times 15\% \times \frac{\text{months}}{12}$$
 
-Practice under the Income Tax Directive: a shortfall is ignored where at least 90 percent of the cumulative amount due was paid, and each installment's shortfall is counted for the period until the next installment date, the last one until the payment or return date. A part of a month counts as a full month. {{verify}}
+Method in the Income Tax Manual 2077: compare the installments paid, plus TDS counted for each installment, with 90 percent of the cumulative amount due (36, 63 and 90 percent of the tax). The shortfall is the difference, and interest runs for the months until it is made good, at most 3 months per installment. A part of a month counts as a full month. Interest stops at the return due date, or on an amended assessment at the date of the first notice.
 
 Section 119 adds a separate interest charge where the estimate is below 90 percent of the final assessed tax.
 
@@ -49,10 +49,10 @@ A company estimates tax of 12,00,000 for FY 2083/84 and has TDS credit of 2,00,0
 
 | Installment | Due to date | Paid to date | Shortfall | Months | Interest |
 |---|---|---|---|---|---|
-| Poush, 40% | 4,00,000 | 0 | 4,00,000 | 3 | 15,000 |
+| Poush, 40% (90% of it: 3,60,000) | 4,00,000 | 0 | 3,60,000 | 3 | 13,500 |
 | Chaitra, 70% | 7,00,000 | 7,00,000 | 0 | 3 | 0 |
 | Ashadh, 100% | 10,00,000 | 10,00,000 | 0 | 3 | 0 |
-| Total | | | | | 15,000 |
+| Total | | | | | 13,500 |
 
 The Advance tax tool computes this and lets you change the months counted.
 

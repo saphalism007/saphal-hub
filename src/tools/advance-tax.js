@@ -12,7 +12,7 @@ export function render() {
     ${field({ id: 'amount', label: 'Estimated amount', value: '12,00,000' })}
     ${field({ id: 'corp', label: 'Entity tax rate', type: 'number', value: String(RATES.corporate.general * 100), step: '0.5', suffix: 'percent', hint: 'Used only for the entity option.' })}
     ${field({ id: 'tds', label: 'Tax already withheld at source for the year', value: '' })}
-    ${A.instalments.map((it, i) => `<div class="row2">${field({ id: `p${i}`, label: `Paid by end of ${it.by}`, value: '' })}${field({ id: `m${i}`, label: 'Months of delay counted', type: 'number', value: '3', min: 0, max: 12, hint: i === 2 ? 'Up to the date of payment or the return.' : 'To the next instalment date.' })}</div>`).join('')}
+    ${A.instalments.map((it, i) => `<div class="row2">${field({ id: `p${i}`, label: `Paid by end of ${it.by}`, value: '' })}${field({ id: `m${i}`, label: 'Months of delay counted', type: 'number', value: '3', min: 0, max: 3, hint: i === 2 ? 'Up to the date of payment or the return.' : 'To the next instalment date.' })}</div>`).join('')}
   `;
   return {
     title: 'Advance tax',
@@ -20,7 +20,7 @@ export function render() {
       title: 'Advance tax, section 94',
       lede: `Cumulative instalments of ${A.instalments.map((i) => `${pct(i.cumulative * 100)} by ${i.by}`).join(', ')}. Interest at ${pct(A.interestRate * 100)} a year on shortfalls under section 118.`,
       inputs,
-      sourceNote: `${esc(A.source)}. A shortfall is ignored when at least ${pct(A.tolerance * 100)} of the cumulative amount due was paid. Advance tax is not required when the estimate for the year is below ${npr(A.thresholdNoAdvance)}. Checked ${RATES.checked}.`,
+      sourceNote: `${esc(A.source)}. Per the Income Tax Manual 2077, the shortfall is measured against ${pct(A.tolerance * 100)} of the cumulative amount due and interest runs for at most 3 months per installment. Advance tax is not required when the estimate for the year is below ${npr(A.thresholdNoAdvance)}. Checked ${RATES.checked}.`,
     }),
     mount: (root) => wire(root, compute),
   };
