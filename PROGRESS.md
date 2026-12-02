@@ -1,7 +1,7 @@
 # Progress
 
-Current version: v0.3.0
-Current phase: Phase 3 complete. Phase 4 in progress (running Phases 2 to 8 continuously per owner instruction)
+Current version: v0.4.0
+Current phase: Phase 4 complete. Phase 5 in progress (running Phases 2 to 8 continuously per owner instruction)
 
 ## Phases
 
@@ -10,7 +10,7 @@ Current phase: Phase 3 complete. Phase 4 in progress (running Phases 2 to 8 cont
 | 1 | Study, CLAUDE.md, PROGRESS.md, app shell, Home, navigation, design system, Markdown pipeline, search, bookmarks, notes, versioning, module placeholders | Done, v0.1.0 |
 | 2 | Tools with researched rates; Tax Part A (Direct Tax) | Done, v0.2.0 |
 | 3 | Tax Part B (Indirect Tax); Penalties master table | Done, v0.3.0 |
-| 4 | AFR: all four frameworks | Pending |
+| 4 | AFR: all four frameworks | Done, v0.4.0 |
 | 5 | Law: corporate laws and lifecycle guides | Pending |
 | 6 | Audit; Firm Practice | Pending |
 | 7 | AFM; Cost; Other subjects | Pending |
@@ -45,9 +45,13 @@ Current phase: Phase 3 complete. Phase 4 in progress (running Phases 2 to 8 cont
 - Advance tax interest follows the Income Tax Manual 2077 method (90% floor, up to 3 months).
 - Sources: ICAN Sixth Edition 2083 update, VAT Act consolidated text (nepallaws.com, amended to 2078), Customs Act 2082 as reproduced by ICAN.
 
-## Next: Phase 4
+## Phase 4: complete (v0.4.0, 2 December 2026, 16 Mangsir 2083)
 
-AFR: all four frameworks (full NFRS, NFRS for SMEs, NAS for Micro Entities, NAS for NPOs), decision guide and comparison.
+- AFR: 13 articles across the framework guide, full NFRS, NFRS for SMEs, NAS for MEs and NAS for NPOs. Sources: ICAN AFR study material (applicability limits, NFRS 17 notice), ASB Nepal.
+
+## Next: Phase 5
+
+Law: corporate laws and lifecycle how to guides.
 
 ## Pending for later phases
 
@@ -87,3 +91,6 @@ AFR: all four frameworks (full NFRS, NFRS for SMEs, NAS for Micro Entities, NAS 
 17. Companies Act 81(2) late filing: amounts read as the band reached, not cumulative.
 18. VAT input credit time limit of one year; compulsory registration lines under Section 10Ka.
 19. VAT on electricity: household 50 unit exemption and 13% for non final consumers (IRD booklet).
+20. NAS for MEs and NAS for NPOs detailed requirements (statements required, deferred tax, revaluation, grant conditions): confirm against the ASB texts.
+21. NRB impairment carve out and ECL guideline effective year for banks; NFRS 18 decision by ASB Nepal and ICAN.
+22. Treatment of a not for profit entity that crosses the public accountability limits.

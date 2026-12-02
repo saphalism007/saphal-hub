@@ -1,7 +1,7 @@
 {
   "name": "saphal-ca-intelligence-lab",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Saphal CA Intelligence Lab, by Saphal & Associates, Chartered Accountants",
   "type": "module",
   "scripts": {

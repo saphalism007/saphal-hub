@@ -2,6 +2,15 @@
 
 All notable changes to Saphal CA Intelligence Lab. Newest first. Dates in AD with BS.
 
+## v0.4.0, 2 December 2026 (16 Mangsir 2083)
+
+Summary: Phase 4. Advanced Financial Reporting now covers all four Nepal frameworks, with a decision guide built on ASB Nepal's public accountability and size limits, a comparison table, the full NFRS in grouped articles, and separate guides for NFRS for SMEs, NAS for Micro Entities and NAS for NPOs.
+
+### Content updated
+- Framework guide: which framework applies (two year tests, economic significance limits), comparison of the four frameworks.
+- Full NFRS: Conceptual Framework and presentation; PPE, inventories, intangibles, investment property, borrowing costs, impairment, held for sale; NFRS 15 and NFRS 16; financial instruments and ECL; group accounts; income taxes, employee benefits, provisions and other standards; insurers (NFRS 17 from FY 2082/83) and banks; first time adoption and Nepal specific points.
+- NFRS for SMEs, NAS for MEs and NAS for NPOs guides.
+
 ## v0.3.0, 2 December 2026 (16 Mangsir 2083)
 
 Summary: Phase 3. Indirect Tax is written in full for FY 2083/84, including the new Customs Act 2082 and the Finance Act 2083 amnesty schemes, and the Penalty Master Table and Penalty calculator are live. The advance tax interest method now follows the Income Tax Manual 2077.
