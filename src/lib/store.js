@@ -93,6 +93,8 @@ export const store = {
     state = { ...DEFAULTS(), ...mergeState(state, { ...DEFAULTS(), ...data }) };
     save();
   },
+  /** Merge another device's data object (from Drive sync) into this device. */
+  mergeData(data) { state = { ...DEFAULTS(), ...mergeState(state, { ...DEFAULTS(), ...data }) }; save(); },
   /** Record a deletion so merging an older backup does not restore it. */
   forget(id) { state.tombstones[id] = Date.now(); },
   markBackup() { state.lastBackupAt = Date.now(); save(); },

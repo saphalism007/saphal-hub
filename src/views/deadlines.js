@@ -210,7 +210,7 @@ export function render() {
         if (f) { ui[f] = e.target.value; redraw(); return; }
         const key = e.target.dataset.done;
         if (key) {
-          store.update((st2) => { st2.deadlineDone ||= {}; if (e.target.checked) st2.deadlineDone[key] = Date.now(); else delete st2.deadlineDone[key]; });
+          store.update((st2) => { st2.deadlineDone ||= {}; if (e.target.checked) st2.deadlineDone[key] = Date.now(); else { delete st2.deadlineDone[key]; store.forget(`dd|${key}`); } });
           redraw();
           return;
         }

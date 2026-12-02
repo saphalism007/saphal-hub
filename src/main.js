@@ -11,6 +11,10 @@ import { route, startRouter } from './router.js';
 import { store } from './lib/store.js';
 import { moduleById } from './config/modules.js';
 import { getMeta } from './lib/content.js';
+import { handleRedirect, startAutoSync } from './lib/gdrive.js';
+
+// Google sign in returns here with a token in the address; take it before the router reads the hash.
+handleRedirect();
 
 // Each view is its own chunk, loaded on first visit.
 route('/', () => import('./views/home.js'));
@@ -75,6 +79,7 @@ store.subscribe((s) => {
 });
 
 maybeShowWhatsNew();
+startAutoSync();
 
 // App icon badge: overdue and today's tasks (installed app, notifications allowed).
 const badge = () => {

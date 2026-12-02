@@ -2,6 +2,17 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.3.0, 2 December 2026 (16 Mangsir 2083)
+
+Summary: The owner chose Google Drive for keeping iPhone, iPad and Mac in step. Sync stores one file in the hidden app data folder of the owner's own Google Drive, which only this app can open; there is still no server of ours. Each device signs in once. Changes go to Drive a few seconds after they are made, and each device picks up the others' work when it opens or comes back to the front, and every two minutes while open. The owner creates a free Google client ID once, with the steps shown in Settings.
+
+### Added
+- Sync with Google Drive in Settings: save the client ID, connect, status with the account and last sync time, Sync now, Disconnect. Step by step setup for the client ID.
+- Automatic sync after each change, on returning to the app, every two minutes while open, and when the connection comes back. An expired one hour pass is renewed silently once per launch.
+- Unticking a statutory deadline now carries across devices.
+### Fixed
+- Settings no longer leaves its tap handler running after you leave the page.
+
 ## v1.2.0, 2 December 2026 (16 Mangsir 2083)
 
 Summary: The owner asked for a work hub to run client work day to day, with reminders, checklists, client requirements and backup to iCloud or Google Drive that works across iPhone, iPad and Mac, and for the date converter to show days. The repository and live address are renamed to saphal-hub. Work is a new tab: a Today list, tasks with steps and repeats, client profiles with what is awaited from each client and a work log, and twelve practice checklists. Reminders go to the device Calendar with alerts, which iCloud carries to every Apple device. Backups are saved through the share sheet to iCloud Drive or Google Drive, and loading one on another device combines both devices' work. Everything still stays on the user's own devices; there is no server.

@@ -57,3 +57,12 @@ test('merging backups keeps newer edits and honours deletions', () => {
   assert.deepEqual(m.bookmarks.sort(), ['a', 'b']);
   assert.deepEqual(m.settings.team.sort(), ['Ram', 'Sita']);
 });
+
+test('an unticked deadline stays unticked after merging an older backup', () => {
+  const mine = { deadlineDone: {}, tombstones: { 'dd|c1|tds|4': 20 } };
+  const theirs = { deadlineDone: { 'c1|tds|4': 10, 'c1|vat|4': 5 }, tombstones: {} };
+  const m = mergeState(mine, theirs);
+  assert.deepEqual(Object.keys(m.deadlineDone), ['c1|vat|4']);
+  const later = mergeState(m, { deadlineDone: { 'c1|tds|4': 30 }, tombstones: {} });
+  assert.ok(later.deadlineDone['c1|tds|4']);
+});

@@ -141,7 +141,12 @@ export function mergeState(mine, theirs) {
   out.clients = mergeById(mine.clients, theirs.clients, tomb).sort((a, b) => a.name.localeCompare(b.name));
   out.tasks = mergeById(mine.tasks, theirs.tasks, tomb);
   out.deadlines = mergeById(mine.deadlines, theirs.deadlines, tomb);
-  out.deadlineDone = { ...(theirs.deadlineDone || {}), ...(mine.deadlineDone || {}) };
+  // A ticked deadline stays ticked unless it was unticked later on either device (tombstone 'dd|key').
+  out.deadlineDone = {};
+  for (const [k, v] of Object.entries({ ...(theirs.deadlineDone || {}), ...(mine.deadlineDone || {}) })) {
+    const latest = Math.max(v, theirs.deadlineDone?.[k] || 0, mine.deadlineDone?.[k] || 0);
+    if (!(tomb[`dd|${k}`] >= latest)) out.deadlineDone[k] = latest;
+  }
   out.bookmarks = [...new Set([...(mine.bookmarks || []), ...(theirs.bookmarks || [])])];
   out.notes = { ...(theirs.notes || {}) };
   for (const [k, list] of Object.entries(mine.notes || {})) out.notes[k] = mergeById(list, out.notes[k] || [], tomb).sort((a, b) => b.at - a.at);

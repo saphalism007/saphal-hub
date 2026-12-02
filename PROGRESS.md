@@ -100,9 +100,15 @@ Current phase: Phase 9 complete. Live at https://saphalism007.github.io/saphal-h
 - Repo and live URL renamed to saphal-hub (old address no longer serves the app).
 - Work Hub: Today, tasks, clients, checklists, calendar reminders, backup merge, app badge.
 - Date tool: Nepali weekday, days between, days after.
-- Pending decision: automatic sync across devices needs a storage service the owner signs in to (see owner question).
+- Owner chose Google Drive sync (v1.3.0).
+
+## v1.3.0, 2 December 2026 (16 Mangsir 2083)
+
+- Google Drive sync (drive.appdata scope, OAuth redirect flow, merge then upload). Tested with a simulated Drive; awaiting the owner's client ID for a real test.
 
 ## Next
+
+- Owner: create the Google client ID (steps in Settings) and connect each device.
 
 - Install on iPhone, iPad and Mac from the live site and test offline mode.
 - Settle the remaining Verify items as official texts become available.

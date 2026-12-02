@@ -13,6 +13,7 @@ Every session follows these rules without being reminded.
   `Version vX.Y.Z | Live: https://saphalism007.github.io/saphal-hub/ | GitHub: https://github.com/saphalism007/saphal-hub`
 - The git token in the Mac keychain lacks the `workflow` scope: edit `.github/workflows/` on github.com, not by push.
 - Dev server: `npm run dev` (Vite with `--host`, port 5173). The owner tests on iPhone and iPad over home Wi Fi at `http://<Mac LAN IP>:5173`.
+- Data stays on the owner's devices. Optional sync goes only to the owner's own Google Drive app data folder (src/lib/gdrive.js); the Google client ID is not secret and may be put in src/config/site.js as googleClientId.
 - Deploy target: repo `saphal-hub` on the owner's GitHub account (saphalism007), GitHub Pages through `.github/workflows/deploy.yml`.
 
 ## 2. Versioning protocol (automatic, every session)
