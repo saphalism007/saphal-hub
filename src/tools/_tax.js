@@ -98,6 +98,10 @@ export function penaltyAmount(p, { amount = 0, months = 0, days = 0 } = {}) {
     }
     case 'percent': return { amount: amount * c.rate, steps: [`${amount} x ${c.rate * 100}%`] };
     case 'fixed': return { amount: c.amount, steps: ['Fixed fine per instance'] };
+    case 'perUnitCapped': {
+      const v = Math.min(amount * c.per, c.cap);
+      return { amount: v, steps: [`${amount} x ${c.per} = ${amount * c.per}`, ...(Number.isFinite(c.cap) ? [`Capped at ${c.cap}`] : [])] };
+    }
     case 'higherOf': {
       const v = amount * c.pct;
       return { amount: Math.max(v, c.minimum), steps: [`${c.pct * 100}% x ${amount} = ${v}`, `Minimum ${c.minimum}`] };
