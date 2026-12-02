@@ -25,7 +25,7 @@ Extract of the minutes of the meeting of the Board of Directors of [Company name
 Present: [names]
 
 Resolved that:
-1. The financial statements for the year ended [31 Ashadh 2084], comprising [list of statements and notes], be approved and signed by [two directors] and the chief executive on behalf of the board.
+1. The financial statements for the year ended [32 Ashadh 2084], comprising [list of statements and notes], be approved and signed by [two directors] and the chief executive on behalf of the board.
 2. The directors' report for the year be approved.
 3. The [annual general meeting] be held on [date] at [time] at [place], and the company secretary or [name] be authorised to issue the notice.
 4. The board recommends [a cash dividend of [ ] percent / bonus shares of [ ] percent / no dividend] for approval by the general meeting.

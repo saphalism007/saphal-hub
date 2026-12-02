@@ -5,6 +5,7 @@ import {
   ChevronLeft, X, Printer, Share2, Copy, StickyNote, Highlighter, AArrowUp, AArrowDown, Clock, ShieldCheck,
   RefreshCw, Download, Upload, Trash2, CalendarDays, ExternalLink, FileText, Info, ArrowLeftRight, Percent,
   Receipt, PiggyBank, Building2, TrendingUp, Layers, CircleCheck, ListChecks, Menu, Sun, Moon, Monitor,
+  UserPlus, Plus, Pencil, Check,
 } from 'lucide';
 
 const ICONS = {
@@ -13,6 +14,7 @@ const ICONS = {
   ChevronLeft, X, Printer, Share2, Copy, StickyNote, Highlighter, AArrowUp, AArrowDown, Clock, ShieldCheck,
   RefreshCw, Download, Upload, Trash2, CalendarDays, ExternalLink, FileText, Info, ArrowLeftRight, Percent,
   Receipt, PiggyBank, Building2, TrendingUp, Layers, CircleCheck, ListChecks, Menu, Sun, Moon, Monitor,
+  UserPlus, Plus, Pencil, Check,
 };
 
 const cache = new Map();

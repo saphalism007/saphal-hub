@@ -9,8 +9,9 @@ const DEFAULTS = () => ({
   recent: [],           // [{ id, at }], newest first, max 30
   progress: {},         // articleId: { pct, y, at }
   settings: { theme: 'system', textScale: 1 },
-  clients: [],          // Phase 8
-  deadlines: [],        // Phase 8
+  clients: [],          // { id, name, pan, type, ticks, startBs, notes }
+  deadlines: [],        // custom deadline items: { id, clientId, title, due (BS ISO), notes }
+  deadlineDone: {},     // deadline key: time ticked done
   lastSeenVersion: null,
 });
 

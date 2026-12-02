@@ -1,7 +1,7 @@
 # Progress
 
-Current version: v0.7.0
-Current phase: Phase 7 complete. Phase 8 in progress (running Phases 2 to 8 continuously per owner instruction)
+Current version: v0.8.0
+Current phase: Phase 8 complete. Phases 2 to 8 are done. Phase 9 (deploy) waits for the owner to say "deploy".
 
 ## Phases
 
@@ -14,7 +14,7 @@ Current phase: Phase 7 complete. Phase 8 in progress (running Phases 2 to 8 cont
 | 5 | Law: corporate laws and lifecycle guides | Done, v0.5.0 |
 | 6 | Audit; Firm Practice | Done, v0.6.0 |
 | 7 | AFM; Cost; Other subjects | Done, v0.7.0 |
-| 8 | Quick Reference, Due Date Calendar, What's New, Deadlines; full QA; banned item sweep; final Verify list | Pending |
+| 8 | Quick Reference, Due Date Calendar, What's New, Deadlines; full QA; banned item sweep; final Verify list | Done, v0.8.0 |
 | 9 | Deploy (only on "deploy") | Pending |
 
 ## Phase 1: complete (v0.1.0, 2 December 2026, 16 Mangsir 2083)
@@ -72,14 +72,23 @@ Current phase: Phase 7 complete. Phase 8 in progress (running Phases 2 to 8 cont
 - Other subjects: strategy (2), IT audit (2), economics (1).
 - All worked examples recomputed; no KaTeX errors in the build.
 
-## Next: Phase 8
+## Phase 8: complete (v0.8.0, 2 December 2026, 16 Mangsir 2083)
 
-Quick Reference, Due Date Calendar, What's New, Deadlines tracker, QA at 440, 1032, 1376 and 1470 px, banned item sweep, final Verify list.
+- Deadlines tracker: add, edit and delete clients; tick TDS, VAT, SSF, excise, advance tax, income tax return, audit (firm target), AGM and OCR return; add your own items. Due dates are generated from src/config/compliance.js and the BS engine for any FY, with statuses overdue, within 7 days, upcoming and done, filters by status, client and compliance, and a per client start date. Stored on the device (clients, deadlines, deadlineDone) and included in Settings export.
+- Home shows the next open deadlines across all clients, overdue first.
+- scripts/reference-pages.mjs writes the Quick Reference (rates and thresholds from rates.js) and the Due Date Calendar for the FY (dates computed by the BS engine, with weekday). Rerun it after any rate change or at the start of each FY.
+- What's New: Finance Act 2083, auditing standards from 1 Shrawan 2083, business law updates for 2082 and 2083.
+- Fixed: year end placeholders now read 32 Ashadh 2084 (Ashadh 2084 has 32 days per Hamro Patro); SSF due date in the annual compliance guide aligned to 15 days.
+- Tests: 18 passing (3 new for the deadline engine). Style check passed. Checked at 440, 1032, 1376 and 1470 px, light and dark. No console errors.
+
+## Next: Phase 9 (deploy)
+
+Waits for the owner to say "deploy". Then: create repo saphal-ca-intelligence-lab, GitHub Pages workflow, release v1.0.0.
 
 ## Pending for later phases
 
 - README screenshots (at deployment).
-- 1376 px width and real device QA (Phase 8).
+- Real device QA on iPhone and iPad over Wi Fi (owner).
 - PWA install and offline test on the devices (after deployment, HTTPS).
 
 ## Owner instructions recorded this session
@@ -135,3 +144,6 @@ Quick Reference, Due Date Calendar, What's New, Deadlines tracker, QA at 440, 10
 38. Hydropower: whether Nepal IPPs apply the service concession model; current COD deadline for the Section 11(3Gha) holiday.
 39. Companies Act Section 67 AGM notice period for public and private companies.
 40. NRB forward contract availability and hedging products for Nepal importers (AFM derivatives article).
+41. Excise return due date: 25 days after month end under Excise Duty Act section 10Ka (used by the Deadlines tracker and calendar).
+42. OCR annual return timing under Companies Act section 80 for private companies (tracker shows Poush end; public companies within 30 days of the AGM).
+43. ICAN membership and COP renewal: "within 60 days of the FY start" versus "by end of Bhadra" in the firm guide; the calendar shows 60 days.

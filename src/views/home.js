@@ -7,6 +7,7 @@ import { esc } from '../lib/dom.js';
 import { adToBs, formatBs, formatAd, fiscalYear, MONTHS_EN } from '../lib/nepali-date.js';
 import { articleList, moduleGrid, articleItem } from './_parts.js';
 import { VERSION_LINE } from '../components/shell.js';
+import { nextDeadlines, daysLeft } from '../lib/deadlines.js';
 
 const QUICK = [
   { href: '#/tools/salary-tds', icon: 'Receipt', label: 'Salary TDS' },
@@ -26,7 +27,7 @@ export function render() {
   const s = store.get();
   const now = new Date();
   const bs = adToBs(now);
-  const upcoming = (s.deadlines || []).filter((d) => !d.done).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 5);
+  const upcoming = nextDeadlines(s, 6, now);
   const whatsNew = articlesIn('reference', 'whats-new').slice(0, 4);
 
   const html = `
@@ -42,8 +43,12 @@ export function render() {
     <section>
       <div class="section-head"><h2 class="section-title">Upcoming deadlines</h2><a href="#/deadlines">All deadlines</a></div>
       ${upcoming.length
-        ? `<div class="card"><div class="list">${upcoming.map((d) => `<div class="list-item"><span class="grow"><span class="t">${esc(d.title)}</span><span class="s">${esc(d.client || '')} ${esc(d.due)}</span></span></div>`).join('')}</div></div>`
-        : `<div class="card card-pad"><p class="small muted">The compliance tracker arrives in Phase 8. You will add clients, tick the compliances that apply, and the due dates for FY ${esc(fiscalYear(bs))} will appear here in BS with AD equivalents.</p></div>`}
+        ? `<ul class="card list dl-list home-dl">${upcoming.map((d) => {
+            const n = daysLeft(d.dueAd, now);
+            const when = n < 0 ? `${-n} day${n === -1 ? '' : 's'} overdue` : n === 0 ? 'Due today' : `${n} day${n === 1 ? '' : 's'} left`;
+            return `<li class="dl-row is-${d.status}"><div class="grow"><div class="t">${esc(d.title)}</div><div class="s">${d.client ? `${esc(d.client)}. ` : ''}${esc(formatBs(d.dueBs))} (${esc(formatAd(d.dueAd))})</div></div><div class="dl-when">${esc(when)}</div></li>`;
+          }).join('')}</ul>`
+        : `<div class="card card-pad stack"><p class="small muted">Add clients in Deadlines and tick the compliances that apply. The next due dates for FY ${esc(fiscalYear(bs))} then appear here in BS with AD dates.</p><div class="btn-row"><a class="btn" href="#/deadlines">${icon('CalendarClock')}Open Deadlines</a></div></div>`}
     </section>
     <section>
       <div class="section-head"><h2 class="section-title">Quick tools</h2><a href="#/tools">All tools</a></div>

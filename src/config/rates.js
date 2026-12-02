@@ -1,5 +1,5 @@
 // Every rate used by a tool lives here, with its source and the date it was checked.
-// FY 2083/84 (income year from 1 Shrawan 2083 to 31 Ashadh 2084, 17 July 2026 to 16 July 2027).
+// FY 2083/84 (income year from 1 Shrawan 2083 to 32 Ashadh 2084, 17 July 2026 to 16 July 2027; Ashadh 2084 has 32 days).
 // verify: true means the figure is not yet confirmed against the official text and is listed in PROGRESS.md.
 
 const FA2083 = 'Income Tax Act 2058 as amended by Finance Act 2083, Schedule 1';

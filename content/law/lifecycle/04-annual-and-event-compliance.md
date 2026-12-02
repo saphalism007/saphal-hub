@@ -32,7 +32,7 @@ related: [tax/direct-tax/14-advance-tax, tax/direct-tax/15-returns-and-assessmen
 |---|---|---|
 | TDS deposit and e-TDS return | 25th of the following month | ITA Section 90 |
 | VAT return and payment (monthly filers) | 25th of the following month | VAT Act Section 19 |
-| SSF contribution | As the SSF procedure sets, generally within the following month {{verify}} | Contribution Based Social Security Act |
+| SSF contribution | Within 15 days of the end of the month | Contribution Based Social Security Act |
 | Excise return (excise licensees) | 25th of the following month | Excise Duty Act |
 
 VAT registrants approved for four monthly filing file by the 25th of the month after each four month period.

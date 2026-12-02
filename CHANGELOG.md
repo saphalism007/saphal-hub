@@ -2,6 +2,25 @@
 
 All notable changes to Saphal CA Intelligence Lab. Newest first. Dates in AD with BS.
 
+## v0.8.0, 2 December 2026 (16 Mangsir 2083)
+
+Summary: Phase 8, the last content and feature phase before deployment. The Deadlines tracker is live: add clients, tick the compliances that apply, and every due date for the fiscal year appears in BS with the AD date, marked overdue, due within 7 days, upcoming or done. The Quick Reference and the Due Date Calendar are generated from the same rate table and calendar the tools use, and What's New lists this year's changes in tax, auditing and business law.
+
+### Added
+- Deadlines tracker with clients, compliance ticks, your own items, status filters, fiscal year switcher and a start date per client.
+- Upcoming deadlines on Home, overdue first.
+- Generator script for the Quick Reference and Due Date Calendar pages.
+- Unit tests for the deadline engine.
+### Changed
+- Settings export and import now carry deadline ticks as well as clients and custom items.
+### Fixed
+- Year end in templates and the rate table comment corrected to 32 Ashadh 2084.
+- SSF deposit date in the annual compliance guide set to within 15 days of month end, matching the SSF article.
+### Content updated
+- Quick Reference: rates and thresholds at a glance for FY 2083/84.
+- Statutory due date calendar for FY 2083/84 with AD dates and weekdays.
+- What's New: Finance Act 2083; auditing standards effective from 1 Shrawan 2083; business law updates for 2082 and 2083.
+
 ## v0.7.0, 2 December 2026 (16 Mangsir 2083)
 
 Summary: Phase 7. Advanced Financial Management and Cost and Management Accounting are written in full with worked examples and a formula sheet each, and the Other Subjects module covers strategy, IT audit and data analytics, and Nepal's economy and policy tools. The hydropower project finance model shows how tenor and cost per MW decide bankability.

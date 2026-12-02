@@ -294,3 +294,47 @@ table.working td.indent { padding-left: var(--s-5); }
 fieldset.pool-set { border: var(--hair); border-radius: var(--radius); padding: var(--s-3); margin: 0; display: grid; gap: var(--s-2); }
 fieldset.pool-set legend { font-size: var(--text-sm); font-weight: 600; padding: 0 6px; }
 .callout-template .tpl-copy { margin-top: var(--s-2); }
+
+/* ---------- Deadlines tracker ---------- */
+.dl-actions { margin-bottom: var(--s-4); }
+.dl-form { margin-bottom: var(--s-5); scroll-margin-top: var(--s-6); }
+.dl-form .row2 { display: grid; grid-template-columns: 1fr; gap: var(--s-3); }
+@media (min-width: 640px) { .dl-form .row2 { grid-template-columns: 1fr 1fr; } }
+.dl-ticks { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; column-gap: var(--s-4); }
+@media (min-width: 640px) { .dl-ticks { grid-template-columns: 1fr 1fr; } }
+.dl-ticks legend { margin-bottom: var(--s-1); }
+.bs-pick { display: grid; grid-template-columns: 4.5em 1fr 5.5em; gap: var(--s-1); }
+.dl-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); margin-bottom: var(--s-3); }
+.dl-stat {
+  display: grid; gap: 2px; text-align: left; padding: var(--s-2) var(--s-3); min-height: 64px;
+  border: var(--hair); border-left: 3px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.dl-stat .v { font-size: var(--text-lg); font-weight: 600; line-height: 1.2; }
+.dl-stat .k { font-size: var(--text-xs); color: var(--ink-3); }
+.dl-stat[aria-pressed="true"] { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.dl-stat.is-overdue { border-left-color: var(--bad); }
+.dl-stat.is-soon { border-left-color: var(--warn); }
+.dl-stat.is-done { border-left-color: var(--good); }
+.dl-filters { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin-bottom: var(--s-4); }
+.dl-filters select.input { width: auto; flex: 1 1 150px; }
+.dl-fy { display: flex; align-items: center; gap: 2px; font-weight: 600; font-size: var(--text-sm); flex: 1 1 100%; }
+@media (min-width: 720px) { .dl-fy { flex: none; margin-right: var(--s-2); } }
+.dl-group + .dl-group { margin-top: var(--s-4); }
+.dl-month { font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); margin: 0 0 var(--s-2); }
+.dl-list { padding: 0; margin: 0; }
+.dl-row { display: flex; align-items: center; gap: var(--s-2); min-height: 56px; padding: var(--s-1) var(--s-2) var(--s-1) 0; border-top: var(--hair); border-left: 3px solid transparent; }
+.dl-row:first-child { border-top: 0; }
+.dl-row .grow { flex: 1; min-width: 0; }
+.dl-row .t { font-weight: 500; line-height: 1.35; }
+.dl-row .s { font-size: var(--text-sm); color: var(--ink-3); }
+.dl-row.is-overdue { border-left-color: var(--bad); }
+.dl-row.is-soon { border-left-color: var(--warn); }
+.dl-row.is-done .t { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+.dl-tick { display: grid; place-items: center; width: 44px; height: 44px; flex: none; cursor: pointer; }
+.dl-tick input { width: 20px; height: 20px; accent-color: var(--green-600); }
+.dl-when { font-size: var(--text-xs); color: var(--ink-3); white-space: nowrap; text-align: right; }
+.dl-row.is-overdue .dl-when { color: var(--bad); font-weight: 600; }
+.dl-row.is-soon .dl-when { color: var(--warn); font-weight: 600; }
+@media (max-width: 480px) { .dl-summary { grid-template-columns: repeat(2, 1fr); } .dl-when { max-width: 5.5em; white-space: normal; } }
+.home-dl .dl-row { padding-left: var(--s-3); }
