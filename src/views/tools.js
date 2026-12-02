@@ -1,0 +1,235 @@
+import { icon } from '../lib/icons.js';
+import { esc, copyText, toast } from '../lib/dom.js';
+import { SITE } from '../config/site.js';
+import {
+  adToBs, bsToAd, daysInBsMonth, fiscalYear, formatAd, formatBs, MONTHS_EN, MONTHS_NP,
+  BS_START, BS_END, isVerifiedYear, VERIFIED_FROM, VERIFIED_UNTIL,
+} from '../lib/nepali-date.js';
+import { pageHead } from './_parts.js';
+
+const TOOLS = [
+  { id: 'salary-tds', icon: 'Receipt', title: 'Salary TDS, FY 2083/84', blurb: 'Individual and couple, SSF and non SSF, monthly and annual.', phase: 2 },
+  { id: 'advance-tax', icon: 'Calculator', title: 'Advance tax, Section 94', blurb: 'Installments with interest on shortfall.', phase: 2 },
+  { id: 'penalty', icon: 'Gavel', title: 'Penalty and interest', blurb: 'Pick any provision, enter amount and dates.', phase: 3 },
+  { id: 'vat-tds', icon: 'Percent', title: 'VAT and TDS', blurb: 'VAT inclusive and exclusive, every TDS type.', phase: 2 },
+  { id: 'gratuity', icon: 'PiggyBank', title: 'Gratuity and leave encashment', blurb: 'Labour Act 2074, SSF and NAS 19.', phase: 2 },
+  { id: 'depreciation', icon: 'Layers', title: 'Depreciation by pool', blurb: 'Schedule 2 of the Income Tax Act 2058.', phase: 2 },
+  { id: 'ocr-fee', icon: 'Building2', title: 'Company registration and OCR fees', blurb: 'By authorised capital.', phase: 2 },
+  { id: 'date', icon: 'ArrowLeftRight', title: 'BS and AD date converter', blurb: 'Checked against Hamro Patro.', ready: true },
+  { id: 'calendar', icon: 'CalendarDays', title: 'Nepali calendar', blurb: 'BS months with AD dates, any year from 2000 to 2099.', ready: true },
+  { id: 'finance', icon: 'TrendingUp', title: 'AFM and Cost calculators', blurb: 'NPV, IRR, WACC, EOQ, break even.', phase: 2 },
+];
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const WD_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const projectedNote = (y) => isVerifiedYear(y) ? '' :
+  `<div class="callout callout-verify"><p class="callout-title">Projected year</p><p class="small">BS ${y} has not been checked month by month against Hamro Patro (checked range: ${VERIFIED_FROM} to ${VERIFIED_UNTIL}). Confirm on <a href="https://www.hamropatro.com/calendar/${y}/1/" target="_blank" rel="noopener">Hamro Patro</a> before relying on it.</p></div>`;
+
+export function render({ params }) {
+  if (params.tool === 'date') return dateTool();
+  if (params.tool === 'calendar') return calendarTool();
+  if (params.tool) {
+    const t = TOOLS.find((x) => x.id === params.tool);
+    if (!t) return import('./notfound.js').then((v) => v.render());
+    return {
+      title: t.title,
+      html: `${pageHead(t.title, esc(t.blurb), '<a href="#/tools">Tools</a>')}
+        <div class="card card-pad"><p class="small muted">This calculator is built in Phase ${t.phase}, with every rate researched from the official source and kept in one rates file with its source and date. It will show the working step by step, with Copy result and Print buttons.</p></div>`,
+    };
+  }
+  return {
+    title: 'Tools',
+    html: `${pageHead('Tools', 'Nepal calculators with step by step working. Every rate will be sourced and dated.')}
+      <div class="grid">${TOOLS.map((t) => `<a class="card mod-card" href="#/tools/${t.id}">
+        <div class="mod-card-head"><span class="mod-icon">${icon(t.icon)}</span><h3>${esc(t.title)}</h3></div>
+        <p>${esc(t.blurb)}</p>
+        <div class="meta">${t.ready ? 'Ready' : `Arrives in Phase ${t.phase}`}</div></a>`).join('')}</div>`,
+  };
+}
+
+// ---------- Date converter ----------
+
+function yearOptions(sel) {
+  let o = '';
+  for (let y = BS_START; y <= BS_END; y++) o += `<option value="${y}"${y === sel ? ' selected' : ''}>${y}</option>`;
+  return o;
+}
+const monthOptions = (sel) => MONTHS_EN.map((m, i) => `<option value="${i + 1}"${i + 1 === sel ? ' selected' : ''}>${i + 1}. ${m}</option>`).join('');
+const dayOptions = (y, m, sel) => Array.from({ length: daysInBsMonth(y, m) }, (_, i) => `<option${i + 1 === sel ? ' selected' : ''}>${i + 1}</option>`).join('');
+
+function describe(ad, bs) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const diff = Math.round((ad - today) / 86400000);
+  const rel = diff === 0 ? 'Today' : diff > 0 ? `${diff} day${diff === 1 ? '' : 's'} from today` : `${-diff} day${diff === -1 ? '' : 's'} ago`;
+  return `<dl class="kv" style="margin-top:var(--s-4)">
+    <dt>BS</dt><dd><strong>${esc(formatBs(bs))}</strong> (${MONTHS_NP[bs.m - 1]})</dd>
+    <dt>AD</dt><dd><strong>${esc(formatAd(ad))}</strong></dd>
+    <dt>Day</dt><dd>${WEEKDAYS[ad.getDay()]}</dd>
+    <dt>Fiscal year</dt><dd>FY ${fiscalYear(bs)}</dd>
+    <dt>From today</dt><dd>${rel}</dd>
+  </dl>${projectedNote(bs.y)}`;
+}
+
+function dateTool() {
+  const now = new Date();
+  const bs = adToBs(now);
+  const html = `${pageHead('BS and AD date converter', 'Convert either way. The calendar data is checked against Hamro Patro, the reference for Nepali dates.', '<a href="#/tools">Tools</a>')}
+  <div class="grid-2">
+    <section class="card card-pad">
+      <h2 class="section-title" style="margin-bottom:var(--s-3)">AD to BS</h2>
+      <div class="field"><label for="ad-in">AD date</label><input id="ad-in" class="input" type="date" value="${iso(now)}" min="1943-04-14" max="2043-04-13" /></div>
+      <div id="ad-out"></div>
+      <div class="btn-row" style="margin-top:var(--s-4)"><button class="btn" data-copy="ad">${icon('Copy')}Copy result</button></div>
+    </section>
+    <section class="card card-pad">
+      <h2 class="section-title" style="margin-bottom:var(--s-3)">BS to AD</h2>
+      <div style="display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:var(--s-2)">
+        <div class="field"><label for="bs-y">Year</label><select id="bs-y" class="input">${yearOptions(bs.y)}</select></div>
+        <div class="field"><label for="bs-m">Month</label><select id="bs-m" class="input">${monthOptions(bs.m)}</select></div>
+        <div class="field"><label for="bs-d">Day</label><select id="bs-d" class="input">${dayOptions(bs.y, bs.m, bs.d)}</select></div>
+      </div>
+      <div id="bs-out"></div>
+      <div class="btn-row" style="margin-top:var(--s-4)"><button class="btn" data-copy="bs">${icon('Copy')}Copy result</button><a class="btn" href="#/tools/calendar">${icon('CalendarDays')}Open calendar</a></div>
+    </section>
+  </div>
+  <p class="xsmall muted" style="margin-top:var(--s-4)">Range: BS 2000 to 2099 (AD 1943 to 2043). Checked month by month against Hamro Patro for BS ${VERIFIED_FROM} to ${VERIFIED_UNTIL}.</p>`;
+
+  return {
+    title: 'Date converter',
+    html,
+    mount(root) {
+      const $ = (s) => root.querySelector(s);
+      let adText = '', bsText = '';
+      const fromAd = () => {
+        const v = $('#ad-in').value;
+        if (!v) return;
+        try {
+          const ad = new Date(v + 'T00:00:00');
+          const b = adToBs(ad);
+          $('#ad-out').innerHTML = describe(ad, b);
+          adText = `${formatAd(ad)} AD = ${formatBs(b)} BS (${WEEKDAYS[ad.getDay()]})`;
+        } catch (e) { $('#ad-out').innerHTML = `<p class="small" style="color:var(--bad);margin-top:var(--s-3)">${esc(e.message)}</p>`; }
+      };
+      const fromBs = (refreshDays) => {
+        const y = +$('#bs-y').value, m = +$('#bs-m').value;
+        if (refreshDays) { const d = Math.min(+$('#bs-d').value, daysInBsMonth(y, m)); $('#bs-d').innerHTML = dayOptions(y, m, d); }
+        const d = +$('#bs-d').value;
+        const ad = bsToAd(y, m, d);
+        $('#bs-out').innerHTML = describe(ad, { y, m, d });
+        bsText = `${formatBs({ y, m, d })} BS = ${formatAd(ad)} AD (${WEEKDAYS[ad.getDay()]})`;
+      };
+      $('#ad-in').addEventListener('input', fromAd);
+      $('#bs-y').addEventListener('change', () => fromBs(true));
+      $('#bs-m').addEventListener('change', () => fromBs(true));
+      $('#bs-d').addEventListener('change', () => fromBs(false));
+      root.addEventListener('click', async (e) => {
+        const c = e.target.closest('[data-copy]')?.dataset.copy;
+        if (c && (await copyText(c === 'ad' ? adText : bsText))) toast('Copied');
+      });
+      fromAd(); fromBs(false);
+    },
+  };
+}
+
+// ---------- Calendar ----------
+
+function monthGrid(y, m) {
+  const first = bsToAd(y, m, 1);
+  const days = daysInBsMonth(y, m);
+  const todayIso = iso(new Date());
+  const lead = first.getDay();
+  let cells = '';
+  for (let i = 0; i < lead; i++) cells += '<div class="cal-cell empty" aria-hidden="true"></div>';
+  for (let d = 1; d <= days; d++) {
+    const ad = new Date(first.getFullYear(), first.getMonth(), first.getDate() + d - 1);
+    const isToday = iso(ad) === todayIso;
+    const sat = ad.getDay() === 6;
+    const adLabel = ad.getDate() === 1 || d === 1 ? `${ad.getDate()} ${MONTHS_SHORT[ad.getMonth()]}` : String(ad.getDate());
+    cells += `<div class="cal-cell${isToday ? ' today' : ''}${sat ? ' sat' : ''}" aria-label="${d} ${MONTHS_EN[m - 1]} ${y}, ${formatAd(ad)}${isToday ? ', today' : ''}">
+      <span class="bs">${d}</span><span class="ad">${adLabel}</span></div>`;
+  }
+  const last = bsToAd(y, m, days);
+  return { cells, first, last };
+}
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function calendarTool() {
+  const t = adToBs(new Date());
+  const html = `${pageHead('Nepali calendar', 'Bikram Sambat months with AD dates. Saturdays are marked; public holidays are not shown, so check Hamro Patro for those.', '<a href="#/tools">Tools</a>')}
+  <section class="card card-pad cal">
+    <div class="cal-head">
+      <button class="icon-btn" data-nav="-1" aria-label="Previous month">${icon('ChevronLeft')}</button>
+      <div class="cal-title" aria-live="polite"></div>
+      <button class="icon-btn" data-nav="1" aria-label="Next month">${icon('ChevronRight')}</button>
+    </div>
+    <div class="cal-controls">
+      <select class="input" id="cal-y" aria-label="Year">${yearOptions(t.y)}</select>
+      <select class="input" id="cal-m" aria-label="Month">${monthOptions(t.m)}</select>
+      <button class="btn" data-today>Today</button>
+    </div>
+    <div class="cal-grid cal-wd" aria-hidden="true">${WD_SHORT.map((w, i) => `<div class="${i === 6 ? 'sat' : ''}">${w}</div>`).join('')}</div>
+    <div class="cal-grid" id="cal-days" role="grid"></div>
+    <div id="cal-note"></div>
+    <div class="btn-row no-print" style="margin-top:var(--s-4)">
+      <a class="btn" id="cal-hp" target="_blank" rel="noopener">${icon('ExternalLink')}Open this month on Hamro Patro</a>
+      <button class="btn" data-print>${icon('Printer')}Print month</button>
+    </div>
+  </section>
+  <div class="print-foot">${esc(SITE.firmLong)}. Calendar data checked against Hamro Patro for BS ${VERIFIED_FROM} to ${VERIFIED_UNTIL}.</div>`;
+
+  return {
+    title: 'Nepali calendar',
+    html,
+    mount(root) {
+      let y = t.y, m = t.m;
+      const $ = (s) => root.querySelector(s);
+      const draw = () => {
+        const { cells, first, last } = monthGrid(y, m);
+        $('#cal-days').innerHTML = cells;
+        const adSpan = first.getMonth() === last.getMonth()
+          ? `${MONTHS_SHORT[first.getMonth()]} ${first.getFullYear()}`
+          : `${MONTHS_SHORT[first.getMonth()]}${first.getFullYear() !== last.getFullYear() ? ' ' + first.getFullYear() : ''} to ${MONTHS_SHORT[last.getMonth()]} ${last.getFullYear()}`;
+        $('.cal-title').innerHTML = `<div class="cal-bs">${MONTHS_EN[m - 1]} ${y} <span class="muted" style="font-weight:400">${MONTHS_NP[m - 1]}</span></div><div class="cal-ad">${adSpan}. FY ${fiscalYear({ y, m })}</div>`;
+        $('#cal-y').value = y; $('#cal-m').value = m;
+        $('#cal-note').innerHTML = projectedNote(y);
+        $('#cal-hp').href = `https://www.hamropatro.com/calendar/${y}/${m}/`;
+      };
+      const move = (delta) => {
+        m += delta;
+        if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+        y = Math.max(BS_START, Math.min(BS_END, y));
+        draw();
+      };
+      root.addEventListener('click', (e) => {
+        const n = e.target.closest('[data-nav]');
+        if (n) move(+n.dataset.nav);
+        if (e.target.closest('[data-today]')) { y = t.y; m = t.m; draw(); }
+        if (e.target.closest('[data-print]')) window.print();
+      });
+      $('#cal-y').addEventListener('change', (e) => { y = +e.target.value; draw(); });
+      $('#cal-m').addEventListener('change', (e) => { m = +e.target.value; draw(); });
+      // Swipe between months on touch screens.
+      let x0 = null;
+      const grid = $('#cal-days');
+      grid.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      grid.addEventListener('touchend', (e) => {
+        if (x0 == null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) move(dx < 0 ? 1 : -1);
+        x0 = null;
+      });
+      const onKey = (e) => {
+        if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+        if (e.key === 'ArrowLeft') move(-1);
+        if (e.key === 'ArrowRight') move(1);
+      };
+      document.addEventListener('keydown', onKey);
+      draw();
+      return () => document.removeEventListener('keydown', onKey);
+    },
+  };
+}
+export { reduced };

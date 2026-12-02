@@ -1,0 +1,87 @@
+import { MODULES, moduleById } from '../config/modules.js';
+import { SITE } from '../config/site.js';
+import { store } from '../lib/store.js';
+import { articlesIn } from '../lib/content.js';
+import { icon } from '../lib/icons.js';
+import { esc } from '../lib/dom.js';
+import { adToBs, formatBs, formatAd, fiscalYear, MONTHS_EN } from '../lib/nepali-date.js';
+import { articleList, moduleGrid, articleItem } from './_parts.js';
+import { VERSION_LINE } from '../components/shell.js';
+
+const QUICK = [
+  { href: '#/tools/salary-tds', icon: 'Receipt', label: 'Salary TDS' },
+  { href: '#/tools/vat-tds', icon: 'Percent', label: 'VAT and TDS' },
+  { href: '#/tools/advance-tax', icon: 'Calculator', label: 'Advance tax' },
+  { href: '#/tools/penalty', icon: 'Gavel', label: 'Penalty and interest' },
+  { href: '#/tools/date', icon: 'ArrowLeftRight', label: 'BS and AD dates' },
+  { href: '#/tools/calendar', icon: 'CalendarDays', label: 'Nepali calendar' },
+];
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+}
+
+export function render() {
+  const s = store.get();
+  const now = new Date();
+  const bs = adToBs(now);
+  const upcoming = (s.deadlines || []).filter((d) => !d.done).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 5);
+  const whatsNew = articlesIn('reference', 'whats-new').slice(0, 4);
+
+  const html = `
+  <section class="hello">
+    <div>
+      <div class="date">${esc(formatBs(bs))}, ${esc(formatAd(now))}. FY ${esc(fiscalYear(bs))}</div>
+      <h1>${greeting()}, CA Saphal</h1>
+    </div>
+    <button class="btn" type="button" data-action="open-search">${icon('Search')}Search the library</button>
+  </section>
+
+  <div class="grid-2">
+    <section>
+      <div class="section-head"><h2 class="section-title">Upcoming deadlines</h2><a href="#/deadlines">All deadlines</a></div>
+      ${upcoming.length
+        ? `<div class="card"><div class="list">${upcoming.map((d) => `<div class="list-item"><span class="grow"><span class="t">${esc(d.title)}</span><span class="s">${esc(d.client || '')} ${esc(d.due)}</span></span></div>`).join('')}</div></div>`
+        : `<div class="card card-pad"><p class="small muted">The compliance tracker arrives in Phase 8. You will add clients, tick the compliances that apply, and the due dates for FY ${esc(fiscalYear(bs))} will appear here in BS with AD equivalents.</p></div>`}
+    </section>
+    <section>
+      <div class="section-head"><h2 class="section-title">Quick tools</h2><a href="#/tools">All tools</a></div>
+      <div class="quick">${QUICK.map((q) => `<a href="${q.href}">${icon(q.icon)}${esc(q.label)}</a>`).join('')}</div>
+    </section>
+  </div>
+
+  <div class="grid-2 section">
+    <section>
+      <div class="section-head"><h2 class="section-title">Recently viewed</h2></div>
+      ${articleList(s.recent.slice(0, 5).map((r) => r.id), 'Articles you open will be listed here.')}
+    </section>
+    <section>
+      <div class="section-head"><h2 class="section-title">Bookmarks</h2><a href="#/saved">All saved</a></div>
+      ${articleList(s.bookmarks.slice(0, 5), 'Tap the bookmark on any article to keep it here.')}
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><h2 class="section-title">What’s new</h2><a href="#/m/reference">Quick Reference</a></div>
+    ${whatsNew.length
+      ? `<div class="card"><div class="list">${whatsNew.map((a) => articleItem(a)).join('')}</div></div>`
+      : `<div class="card card-pad"><p class="small muted">Finance Act 2083 changes, IRD notices, ICAN and ASB pronouncements, and SEBON, NRB and OCR updates will be listed here, newest first, as each module is researched.</p></div>`}
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2 class="section-title">Modules</h2><a href="#/library">Library</a></div>
+    ${moduleGrid()}
+  </section>
+
+  <section class="section">
+    <div class="card card-pad" style="display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;justify-content:space-between">
+      <div style="display:flex;gap:var(--s-3);align-items:center">
+        <img src="logo.svg" alt="" width="44" height="44" />
+        <div><div style="font-weight:600">${esc(SITE.appName)}</div><div class="small muted">${esc(VERSION_LINE)}</div></div>
+      </div>
+      <a class="btn" href="#/versions">${icon('History')}Version history</a>
+    </div>
+  </section>`;
+  return { title: 'Home', html };
+}

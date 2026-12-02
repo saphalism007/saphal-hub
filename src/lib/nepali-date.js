@@ -1,11 +1,16 @@
 // Bikram Sambat calendar engine, BS 2000 to 2099 (AD 1943-04-14 to 2043-04-13).
-// Month length table ported from Saphal Book (chartered_book/core/nepali_date.py),
-// where it is verified against known historical dates. FY 2083/84 dates are
-// additionally checked in tests/nepali-date.test.js. BS 2084 months fall in
-// FY 2083/84 and are on the PROGRESS.md Verify list against the official calendar.
+// Reference of truth: Hamro Patro (hamropatro.com). Base table ported from Saphal Book.
+// Checked against Hamro Patro on 2 Dec 2026:
+//   month by month: 2082 to 2086 (2084 to 2086 corrected from Hamro Patro)
+//   1 Baisakh of every year 2070 to 2087
+// VERIFIED_UNTIL marks the last year confirmed month by month. Years after it are
+// shown in the app as projected, with a note to confirm on Hamro Patro.
 
 export const BS_START = 2000;
 export const BS_END = 2099;
+export const VERIFIED_FROM = 2070;
+export const VERIFIED_UNTIL = 2086;
+export const isVerifiedYear = (y) => y >= VERIFIED_FROM && y <= VERIFIED_UNTIL;
 const REF_AD = Date.UTC(1943, 3, 14); // 1 Baisakh 2000
 const DAY = 86400000;
 
@@ -94,9 +99,9 @@ export const MONTH_DAYS = {
   2081: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
   2082: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
   2083: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
-  2084: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
-  2085: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
-  2086: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+  2084: [31, 31, 32, 31, 31, 30, 30, 30, 29, 30, 30, 30],
+  2085: [31, 32, 31, 32, 30, 31, 30, 30, 29, 30, 30, 30],
+  2086: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 30, 30],
   2087: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
   2088: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
   2089: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
