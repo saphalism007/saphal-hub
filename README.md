@@ -4,7 +4,7 @@ The practice library and toolkit for a Chartered Accountant in Nepal, by Saphal 
 
 Tax, financial reporting under all four Nepal frameworks, financial management, law, audit, cost, penalties and firm practice, with Nepal calculators, a compliance tracker and a Nepali calendar checked against Hamro Patro. It installs on iPhone, iPad and Mac, and works fully offline after the first visit. No login, no backend, no tracking.
 
-Live site: https://saphalism007.github.io/saphal-ca-intelligence-lab/
+Live site: https://saphalism007.github.io/saphal-hub/
 
 ## Running it locally
 

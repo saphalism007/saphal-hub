@@ -6,7 +6,7 @@ import contentPlugin from './scripts/content-plugin.js';
 const pkg = JSON.parse(fs.readFileSync('./package.json', 'utf8'));
 
 export default defineConfig({
-  // Relative base so the same build works on GitHub Pages under /saphal-ca-intelligence-lab/
+  // Relative base so the same build works on GitHub Pages under /saphal-hub/
   base: './',
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),

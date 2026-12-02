@@ -7,13 +7,13 @@ Every session follows these rules without being reminded.
 ## 1. Working rules
 
 - Work in phases (see PROGRESS.md). At the end of a phase: bump version, update CHANGELOG.md and PROGRESS.md, commit locally.
-- The app is named Saphal Hub (renamed from Saphal CA Intelligence Lab on 2 Dec 2026). The repo and live URL keep the old slug unless the owner asks to rename them. The localStorage key `scil.v1` must never change, or users lose their data.
+- The app is named Saphal Hub (renamed from Saphal CA Intelligence Lab on 2 Dec 2026). Repo and live URL renamed to saphal-hub on 2 Dec 2026 (old Pages address no longer serves the app). The localStorage key `scil.v1` must never change, or users lose their data.
 - Deployed 2 Dec 2026 (v1.0.0) on the owner's "deploy". Pushing to `main` publishes the live site through GitHub Actions. Commit after every meaningful step.
 - End of every chat (standing instruction, 2 Dec 2026): finish the reply with the current app version and the links, so the owner can match the version shown in the app:
-  `Version vX.Y.Z | Live: https://saphalism007.github.io/saphal-ca-intelligence-lab/ | GitHub: https://github.com/saphalism007/saphal-ca-intelligence-lab`
+  `Version vX.Y.Z | Live: https://saphalism007.github.io/saphal-hub/ | GitHub: https://github.com/saphalism007/saphal-hub`
 - The git token in the Mac keychain lacks the `workflow` scope: edit `.github/workflows/` on github.com, not by push.
 - Dev server: `npm run dev` (Vite with `--host`, port 5173). The owner tests on iPhone and iPad over home Wi Fi at `http://<Mac LAN IP>:5173`.
-- Deploy target: repo `saphal-ca-intelligence-lab` on the owner's GitHub account (saphalism007), GitHub Pages through `.github/workflows/deploy.yml`.
+- Deploy target: repo `saphal-hub` on the owner's GitHub account (saphalism007), GitHub Pages through `.github/workflows/deploy.yml`.
 
 ## 2. Versioning protocol (automatic, every session)
 

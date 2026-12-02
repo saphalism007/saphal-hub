@@ -1,7 +1,7 @@
 # Progress
 
 Current version: v1.0.0
-Current phase: Phase 9 complete. Live at https://saphalism007.github.io/saphal-ca-intelligence-lab/
+Current phase: Phase 9 complete. Live at https://saphalism007.github.io/saphal-hub/
 
 ## Phases
 
@@ -85,8 +85,8 @@ Current phase: Phase 9 complete. Live at https://saphalism007.github.io/saphal-c
 
 ## Phase 9: complete (v1.0.0, 2 December 2026, 16 Mangsir 2083)
 
-- Owner said "deploy". Repo saphal-ca-intelligence-lab on GitHub (saphalism007), GitHub Pages through .github/workflows/deploy.yml.
-- Live site: https://saphalism007.github.io/saphal-ca-intelligence-lab/
+- Owner said "deploy". Repo saphal-hub (renamed from saphal-ca-intelligence-lab) on GitHub (saphalism007), GitHub Pages through .github/workflows/deploy.yml.
+- Live site: https://saphalism007.github.io/saphal-hub/
 - Git history checked before the first push: no ICAN material, extracts or secrets.
 
 ## v1.1.0, 2 December 2026 (16 Mangsir 2083)
