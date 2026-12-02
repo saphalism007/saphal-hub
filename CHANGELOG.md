@@ -2,6 +2,21 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.1.0, 2 December 2026 (16 Mangsir 2083)
+
+Summary: The app is renamed Saphal Hub everywhere in the interface, manifest and documents; the repository and live address keep the old slug so installed copies keep working. A payroll tool now runs a full year for one employee under SSF or under the older provident fund and gratuity scheme, matched to the owner's sample workbook to the rupee. Eight new articles cover payroll, non residents and treaties, digital services tax, cheque dishonour, partnership firms, electronic transactions and privacy, freelancers and IT exporters, plus What's New pages for the Finance Act 2083. Every reply now ends with the version and links so the owner can match the version shown in the app.
+
+### Added
+- Payroll tool: salary structure, annual tax computation, 12 month salary sheet, deposit schedule for SSF, PF and gratuity, SST and TDS with BS and AD due dates, and checks that the months agree with the annual figures.
+- Articles: Payroll in practice, SSF and non SSF; Non residents, tax treaties and foreign tax credit; Digital services tax and VAT on foreign electronic services; Cheque dishonour; Partnership firms and sole proprietorships; Electronic transactions, cyber offences and privacy; Freelancers, IT exporters and social media earners.
+- What's New: Finance Act 2083, auditing standards 2083, business law updates.
+- Revenue codes 11111 (social security tax) and 11211 (remuneration tax) and the SSF contribution split in the rates file.
+### Changed
+- App name Saphal Hub in the title, manifest, header, backup file name and documents.
+- Female rebate in the salary tool is now 10 percent of tax other than the 1 percent social security tax (marked Verify).
+### Fixed
+- Hidden elements now stay hidden where component styles set a display value.
+
 ## v1.0.0, 2 December 2026 (16 Mangsir 2083)
 
 Summary: First public release. The owner said "deploy", so the library and toolkit built in Phases 1 to 8 are published on GitHub Pages at https://saphalism007.github.io/saphal-ca-intelligence-lab/, built and checked by a GitHub Actions workflow on every push. The ICAN study material and local extracts stay off the repository.

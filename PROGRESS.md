@@ -89,6 +89,12 @@ Current phase: Phase 9 complete. Live at https://saphalism007.github.io/saphal-c
 - Live site: https://saphalism007.github.io/saphal-ca-intelligence-lab/
 - Git history checked before the first push: no ICAN material, extracts or secrets.
 
+## v1.1.0, 2 December 2026 (16 Mangsir 2083)
+
+- Renamed to Saphal Hub; repo slug and live URL unchanged.
+- Payroll tool (SSF and non SSF) checked against the owner's sample workbook.
+- Eight new articles in tax and law; What's New pages.
+
 ## Next
 
 - Install on iPhone, iPad and Mac from the live site and test offline mode.
@@ -156,3 +162,12 @@ Current phase: Phase 9 complete. Live at https://saphalism007.github.io/saphal-c
 41. Resolved 2 Dec 2026: excise deposit and return by the 25th of the following month under self removal (ICAN Advanced Taxation Sixth Edition; Act text on Scribd agrees). The section number 10Ka could not be confirmed and is no longer cited. Official IRD PDF returned 404.
 42. Resolved 2 Dec 2026: section 80(2), every company files audited accounts with OCR within six months of the year end; public companies also file the AGM return within 30 days of the AGM (ICAN Corporate Laws text; Commenda and Narayani Law summaries agree). OCR English PDF returned 404.
 43. ICAN membership and COP renewal: "within 60 days of the FY start" versus "by end of Bhadra" in the firm guide; the calendar shows 60 days.
+44. Female rebate: 10 percent of tax excluding the 1 percent social security tax, as the owner's workbook does. Confirm against Schedule 1 and IRD practice.
+45. SSF mandatory enrolment for all registered employers from FY 2082/83: only secondary sources found.
+46. Owner's sample workbook uses dearness allowance 7,370; the minimum from 1 Shrawan 2082 is 7,380 (total 19,550). The app uses 7,380.
+47. Tax treaties: list of eleven comprehensive treaties and the November 2025 notice to seven pre 2058 treaty partners; treaty relief approval procedure.
+48. Digital services tax threshold Rs 30 lakh from Finance Act 2081, and whether the VAT registration threshold for non resident electronic services is the same.
+49. Cheque dishonour: 2082 amendment to the Banking Offence and Punishment Act, complaint window, penalties scaled by amount.
+50. Partnership and private firm renewal periods; tax rate for a partnership firm as an entity.
+51. Electronic Transactions Act offence penalties; Privacy Act penalty of up to three years and Rs 30,000.
+52. NRB annual card limit for IT exporters (US$ 5,000 or 10,000); 5 percent final tax on foreign currency receipts by individuals; VAT on exported services.
