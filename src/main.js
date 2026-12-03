@@ -12,6 +12,7 @@ import { moduleById } from './config/modules.js';
 import { getMeta } from './lib/content.js';
 import { handleRedirect, startAutoSync } from './lib/gdrive.js';
 import { addBsHints, watchBsHints } from './lib/bs-hint.js';
+import './lib/install.js';
 
 // Google sign in returns here with a token in the address; take it before the router reads the hash.
 handleRedirect();

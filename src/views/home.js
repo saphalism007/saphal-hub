@@ -83,6 +83,8 @@ export function render() {
     <button class="btn" type="button" data-action="open-search">${icon('Search')}Search the library</button>
   </section>
 
+  <div data-slot="install-home"></div>
+
   <nav class="hero-tools" aria-label="Everyday tools">${HERO.map((h) => `<a href="${h.href}">${icon(h.icon)}<span class="t">${esc(h.label)}</span><span class="s">${esc(h.sub)}</span></a>`).join('')}</nav>
 
   ${(() => { const al = renewalAlerts(s, now); return al.length ? `<a class="card card-pad callout-verify home-alert" href="#/firm?t=renewals"><strong>${icon('Bell')} Renewals need attention</strong>${al.map((r) => `<span class="small">${esc(r.title)}: ${esc(r.dueBs)}, ${r.left < 0 ? `${-r.left} days overdue` : r.left === 0 ? 'due today' : `${r.left} days left`}</span>`).join('')}</a>` : ''; })()}
@@ -138,11 +140,14 @@ export function render() {
   <section class="section">
     <div class="card card-pad" style="display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;justify-content:space-between">
       <div style="display:flex;gap:var(--s-3);align-items:center">
-        <img src="logo.svg" alt="" width="44" height="44" />
+        <img src="icons/app-icon.svg" alt="" width="44" height="44" style="border-radius:22%" />
         <div><div style="font-weight:600">${esc(SITE.appName)}</div><div class="small muted">${esc(VERSION_LINE)}</div></div>
       </div>
       <a class="btn" href="#/versions">${icon('History')}Version history</a>
     </div>
   </section>`;
-  return { title: 'Home', html };
+  return {
+    title: 'Home', html,
+    mount(root) { let off = () => {}; import('../components/install-card.js').then((m) => { off = m.mountInstall(root.querySelector('[data-slot="install-home"]'), { dismissible: true }); }); return () => off(); },
+  };
 }

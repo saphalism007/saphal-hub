@@ -2,6 +2,18 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.24.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: Saphal Hub can be installed on Android from Chrome, like Add to Home Screen on iPhone. An Install app button appears where Chrome offers it, with steps for every other device.
+
+### Added
+- Install card on Home (until installed, with Not now) and in Settings: an Install app button on Chrome for Android, Windows and Mac, and the steps for Safari on iPhone, iPad and Mac.
+- Android and Windows install steps in Settings.
+- App icon shortcuts: long press the icon on Android for Calculator, Date converter, Nepali calendar and Work.
+
+### Changed
+- The app card at the foot of Home uses the Saphal Hub app icon.
+
 ## v1.23.3, 3 December 2026 (17 Mangsir 2083)
 
 Summary: Background saving of articles for offline use now checks what is actually saved on the device and fetches only what is missing, every time the app opens online, instead of trusting a one time mark.

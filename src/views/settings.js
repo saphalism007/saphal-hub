@@ -111,10 +111,14 @@ export function render() {
 
     <section class="card card-pad stack">
       <h2 class="section-title">Install on your devices</h2>
+      <div data-slot="install"></div>
       <dl class="kv">
+        <dt>Android</dt><dd>Open in Chrome, tap the three dot menu at the top right, then Add to Home screen (or Install app), then Install.</dd>
         <dt>iPhone, iPad</dt><dd>Open in Safari, tap Share, then Add to Home Screen.</dd>
-        <dt>Mac</dt><dd>Open in Safari, choose File, then Add to Dock.</dd>
+        <dt>Mac</dt><dd>Open in Safari, choose File, then Add to Dock. In Chrome, click the install icon in the address bar.</dd>
+        <dt>Windows</dt><dd>Open in Chrome or Edge, then click the install icon in the address bar.</dd>
       </dl>
+      <p class="xsmall muted">On Android, long press the app icon for Calculator, Date converter, Nepali calendar and Work.</p>
       <p class="xsmall muted">After the first visit the whole library, including search, works offline.</p>
     </section>
 
@@ -190,7 +194,9 @@ export function render() {
         } catch (err) { toast(err.message || 'Could not read that file'); }
         e.target.value = '';
       });
-      return () => { ac.abort(); offDrive(); };
+      let offInstall = () => {};
+      import('../components/install-card.js').then((m) => { offInstall = m.mountInstall(root.querySelector('[data-slot="install"]')); });
+      return () => { ac.abort(); offDrive(); offInstall(); };
     },
   };
 }

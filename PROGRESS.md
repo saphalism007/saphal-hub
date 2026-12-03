@@ -228,6 +228,10 @@ Done: small precache (app shell only), runtime cache for articles and search ind
 
 Done: offline article saving checks the offline store and fills gaps on every online open.
 
+## v1.24.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: Android install (Chrome prompt button, steps per device, icon shortcuts). Verify: install on the owner's Android phone from Chrome.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

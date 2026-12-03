@@ -37,6 +37,13 @@ export default defineConfig({
         background_color: '#fdfbf6',
         theme_color: '#16273c',
         categories: ['business', 'finance', 'productivity', 'education'],
+        // Long press the app icon on Android (and right click on desktop) for these.
+        shortcuts: [
+          { name: 'Calculator', short_name: 'Calculator', url: './#/tools/calc?tab=calc', icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Date converter', short_name: 'Dates', url: './#/tools/date', icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Nepali calendar', short_name: 'Calendar', url: './#/tools/calendar', icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Work', short_name: 'Work', url: './#/work', icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
+        ],
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },

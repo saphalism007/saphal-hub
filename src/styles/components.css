@@ -647,3 +647,8 @@ dialog.dp { width: min(420px, calc(100% - 16px)); max-height: 94dvh; overflow-y:
 .hero-tools .t { font-weight: 650; font-size: var(--text-sm); line-height: 1.2; }
 .hero-tools .s { font-size: 11px; opacity: 0.78; line-height: 1.25; }
 @media (max-width: 380px) { .hero-tools .s { display: none; } .hero-tools a { min-height: 72px; } }
+
+/* ---------- Install card ---------- */
+.install-card { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; justify-content: space-between; }
+.install-card .grow { flex: 1 1 240px; }
+.card.install-card { margin-bottom: var(--s-4); border-left: 3px solid var(--gold-400); }
