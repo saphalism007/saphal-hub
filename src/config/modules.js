@@ -281,6 +281,21 @@ export const MODULES = [
     ],
   },
   {
+    id: 'global',
+    title: 'International Outsourcing',
+    short: 'Global',
+    icon: 'Globe',
+    accent: '#355f86',
+    accentDark: '#9cbfe0',
+    blurb: 'Serving overseas clients from Nepal: bookkeeping, payroll, management accounts and audit support for the US, UK, Australia and others. Finding work, pricing, contracts, delivery, data security, getting paid and tax in Nepal.',
+    sections: [
+      { id: 'start', title: 'Getting started', planned: ['The outsourcing market and service models', 'Skills, software and certifications'] },
+      { id: 'win', title: 'Finding and winning work', planned: ['Where the work comes from', 'Proposals, pricing and contracts'] },
+      { id: 'deliver', title: 'Doing the work', planned: ['US bookkeeping essentials', 'UK and Australia essentials', 'Delivery workflow and quality'] },
+      { id: 'run', title: 'Running the business', planned: ['Data security and confidentiality', 'Getting paid and tax in Nepal', 'Building a team'] },
+    ],
+  },
+  {
     id: 'firm',
     title: 'Firm Practice',
     short: 'Firm',
