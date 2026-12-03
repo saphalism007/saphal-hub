@@ -157,11 +157,11 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 }
 
 // Warm the most used screens while the device is idle, so the first tap on each opens without a wait.
-const warm = () => [
+const warmViews = () => [
   () => import('./views/library.js'), () => import('./views/tools.js'), () => import('./views/work.js'),
   () => import('./views/search.js'), () => import('./views/deadlines.js'), () => import('./views/article.js'),
   () => import('./views/features.js'), () => import('./views/checklists.js'), () => import('./views/foreign.js'),
 ].forEach((load, i) => setTimeout(() => load().catch(() => {}), 300 * i));
-if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 2500);
+if ('requestIdleCallback' in window) requestIdleCallback(warmViews, { timeout: 4000 }); else setTimeout(warmViews, 2500);
 
 export { getMeta };
