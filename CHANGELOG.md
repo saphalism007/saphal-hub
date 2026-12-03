@@ -2,6 +2,14 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.22.1, 3 December 2026 (17 Mangsir 2083)
+
+Summary: Update now could sit on "Updating" while the phone downloaded the full offline copy. It now waits at most a few seconds, then loads the new version straight from the live site.
+
+### Fixed
+- Update now finishes in seconds instead of waiting for the whole offline download.
+- Update now clears only Saphal Hub's own offline copy; other apps on the same github.io address are left alone.
+
 ## v1.22.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The screen you are on is now clearly highlighted everywhere, and an update button sits in the top bar on every screen.

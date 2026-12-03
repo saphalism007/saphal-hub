@@ -208,6 +208,10 @@ Done: reliable updates for the Home Screen app (check on resume and every 15 min
 
 Done: strong highlight of the current screen in sidebar, tab bar and top bar; update button in the top bar. Tests: 71.
 
+## v1.22.1, 3 December 2026 (17 Mangsir 2083)
+
+Done: Update now capped at a few seconds and limited to this app's own caches.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
