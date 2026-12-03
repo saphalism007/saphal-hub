@@ -144,6 +144,14 @@ export function mergeState(mine, theirs) {
   out.docs = mergeById(mine.docs, theirs.docs, tomb);
   out.bills = mergeById(mine.bills, theirs.bills, tomb);
   out.timelogs = mergeById(mine.timelogs, theirs.timelogs, tomb);
+  out.engagements = mergeById(mine.engagements, theirs.engagements, tomb);
+  out.routines = mergeById(mine.routines, theirs.routines, tomb);
+  // A routine tick stays unless unticked later on either device (tombstone 'rd|key').
+  out.routineDone = {};
+  for (const [k, v] of Object.entries({ ...(theirs.routineDone || {}), ...(mine.routineDone || {}) })) {
+    const latest = Math.max(v, theirs.routineDone?.[k] || 0, mine.routineDone?.[k] || 0);
+    if (!(tomb[`rd|${k}`] >= latest)) out.routineDone[k] = latest;
+  }
   // Profile: the newer copy wins as a whole; renewals marked done on either device are kept.
   const pm = mine.profile || {}; const pt = theirs.profile || {};
   out.profile = { ...((pt.updatedAt || 0) > (pm.updatedAt || 0) ? pt : pm), done: { ...(pt.done || {}), ...(pm.done || {}) } };

@@ -262,6 +262,23 @@ export const MODULES = [
     ],
   },
   {
+    id: 'desk',
+    title: "Accountant's Desk",
+    short: 'Desk',
+    icon: 'BriefcaseBusiness',
+    accent: '#2d5680',
+    accentDark: '#8fb3d9',
+    blurb: 'For the in house accountant or finance manager: setting up books in a business with no system, the first 90 days, daily to yearly work, controls, reporting to owners, industry accounting and skills.',
+    sections: [
+      { id: 'start', title: 'Starting in a new job', planned: ['The first 90 days in a business with no system', 'Taking over from the previous accountant'] },
+      { id: 'calendar', title: 'Daily, monthly and yearly work', planned: ["The accountant's work calendar"] },
+      { id: 'controls', title: 'Controls for a small business', planned: ['Cash, bank and petty cash', 'Purchases to payment and sales to collection', 'Inventory and fixed asset registers'] },
+      { id: 'reporting', title: 'Reporting to owners', planned: ['The monthly report pack', 'Budget and cash forecast'] },
+      { id: 'industry', title: 'Industry accounting', planned: ['Construction contractors', 'Manufacturing', 'Import based trading'] },
+      { id: 'skills', title: 'Skills and career', planned: ['Excel for accountants in Nepal', 'Interview questions for accountants'] },
+    ],
+  },
+  {
     id: 'firm',
     title: 'Firm Practice',
     short: 'Firm',

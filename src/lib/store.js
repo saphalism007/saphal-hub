@@ -18,6 +18,9 @@ const DEFAULTS = () => ({
   timelogs: [],         // Time: { id, clientId, start, minutes, note, billedIn, updatedAt }
   timer: null,          // running timer { clientId, note, start }
   bills: [],            // Fee notes: { id, clientId, no, date 'YYYY-MM-DD', items: [{ id, text, amount }], vat, tdsRate, paid, paidAt, notes, createdAt, updatedAt }
+  engagements: [],      // Portfolio tracker: { id 'clientId|fy|service', clientId, fy, service, status, note, updatedAt }
+  routines: [],         // { id, title, every 'day' | 'week' | 'month', order, updatedAt }
+  routineDone: {},      // 'routineId|period': time ticked
   tombstones: {},       // id: time deleted, so a merged backup does not bring a deleted record back
   lastBackupAt: null,
   lastSeenVersion: null,

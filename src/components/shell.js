@@ -13,7 +13,7 @@ const TABS = [
   { href: '#/', label: 'Home', icon: 'House', match: (p) => p === '/' },
   { href: '#/library', label: 'Library', icon: 'Library', match: (p) => /^\/(library|m\/|a\/|saved)/.test(p) },
   { href: '#/tools', label: 'Tools', icon: 'Wrench', match: (p) => /^\/(tools|journal|fines)/.test(p) },
-  { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines|notebook|bills|messages|comply|time|drafts)/.test(p) },
+  { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines|notebook|bills|messages|comply|time|drafts|portfolio|routine)/.test(p) },
   { href: '#/search', label: 'Search', icon: 'Search', match: (p) => p.startsWith('/search') },
 ];
 
@@ -34,6 +34,8 @@ export function renderShell(root) {
         ${sideLink('#/journal', 'BookText', 'Journal entries', '/journal')}
         ${sideLink('#/fines', 'Table', 'Penalties and fines', '/fines')}
         ${sideLink('#/work', 'ListTodo', 'Work', '/work')}
+        ${sideLink('#/portfolio', 'Briefcase', 'Client portfolio', '/portfolio')}
+        ${sideLink('#/routine', 'ListChecks', 'Routines', '/routine')}
         ${sideLink('#/notebook', 'NotebookPen', 'Diary and notebook', '/notebook')}
         ${sideLink('#/time', 'Clock', 'Time', '/time')}
         ${sideLink('#/bills', 'Receipt', 'Fee bills', '/bills')}

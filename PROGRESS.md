@@ -136,6 +136,11 @@ Done: private details sealed into the app (scripts/seal-private.mjs, src/config/
 To change the passcode or the details: edit the private profile file, run node scripts/seal-private.mjs "<new passcode>", release.
 Pending: international knowledge hub when the owner asks.
 
+## v1.9.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: client portfolio and engagement tracker (src/lib/portfolio.js, #/portfolio); routines (#/routine, block in Work, Today); store, merge and Drive sync for engagements, routines and routine ticks; Accountant's Desk module (content/desk, 11 articles). Tests: 49.
+Pending: more Desk industry guides (non profit, hotels, hydropower) and Tally or other software notes when the owner asks.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
@@ -237,3 +242,5 @@ Pending: international knowledge hub when the owner asks.
 72. Journal entries marked Verify: VAT share withheld by government bodies (30% after 2083, earlier 50%), bonus provision method under the Bonus Act, VAT on stock lost and free samples, share premium use, tax on bonus shares, cooperative surplus percentages and loan loss and interest suspense rules.
 73. VAT late charges: day or month counting for the section 19 additional fee and section 26 interest (computing article, example 3).
 74. OCR late filing steps under Companies Act section 81: whether the steps add up or replace each other.
+75. Accountant's Desk, cash controls: the Income Tax Act limit on deducting large cash payments (amount and section) in controls/01.
+76. Accountant's Desk, construction: section 26 long term contract detail (Rules 10 and 11) and the government VAT deposit share (see item 12).

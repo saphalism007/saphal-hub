@@ -2,6 +2,25 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.9.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for guidance on starting as accountant or finance manager in a business with no system, the daily to yearly work and compliances, an organised portfolio of clients with work tracking, and a daily task list, taking ideas from Khata Academy's topics without PDFs and without repeating what the app already has. The portfolio is built from the bills, time, tasks and deadlines already in the app, so nothing is entered twice.
+
+### Added
+- Client portfolio: every active client for the fiscal year with agreed fee, billed, received, outstanding, hours, billed per hour, open tasks, overdue items and the next deadline. Sort, filter by group, and download as CSV.
+- Engagement tracker: a board of clients by service (audit, income tax return, VAT, TDS, SSF, OCR, bookkeeping, advisory). Tap a cell to move it from not started to documents awaited, in progress, review, done and filed; each column shows how many are finished.
+- Routines: a daily, weekly and monthly checklist that resets each day, week or BS month, with a ready accountant's routine to start from. Today's routine shows at the top of Work, Today.
+- New library module, Accountant's Desk, with eleven articles.
+- Portfolio, tracker and routines sync through Google Drive and merge across devices like the rest of Work.
+
+### Content updated
+- Starting in a new job: the first 90 days in a business with no system; taking over from the previous accountant.
+- Daily, monthly and yearly work: the accountant's work calendar.
+- Controls: cash, bank and petty cash; purchases to payment and sales to collection; inventory and fixed asset registers.
+- Reporting to owners: the monthly report pack; budget and 13 week cash forecast.
+- Industry accounting: construction contractors (section 26 long term contracts, retention, mobilisation advance); manufacturing (cost sheet, overhead absorption, losses); import based trading (goods in transit, LC, landed cost).
+- Skills and career: Excel for accountants in Nepal (lakh number format, SUMIFS, XLOOKUP, matching lists); interview questions for accountants and finance managers.
+
 ## v1.8.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for private details as plain text in the app with no files to load and no images or PDFs stored, and for many more features and much more knowledge: tax and law guidance, rates in tables, the full penalty, fine, fee and interest table, an accounting hub with journal entry guidance, projection ideas, while keeping the app fast. Because the app and its code are public, the identity details are built in as encrypted text that opens with the owner's passcode on each device.

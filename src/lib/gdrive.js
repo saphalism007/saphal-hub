@@ -11,7 +11,7 @@ import { SITE } from '../config/site.js';
 const AUTH_KEY = 'scil.gd';            // { token, exp, connected, email, lastSync, lastError } kept apart from the backup
 const FILE_NAME = 'saphal-hub-sync.json';
 const SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
-const SYNCED = ['clients', 'tasks', 'docs', 'bills', 'timelogs', 'profile', 'deadlines', 'deadlineDone', 'bookmarks', 'notes', 'highlights', 'tombstones'];
+const SYNCED = ['clients', 'tasks', 'docs', 'bills', 'timelogs', 'engagements', 'routines', 'routineDone', 'profile', 'deadlines', 'deadlineDone', 'bookmarks', 'notes', 'highlights', 'tombstones'];
 
 const listeners = new Set();
 let auth = readAuth();

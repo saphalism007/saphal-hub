@@ -13,6 +13,8 @@ import { renewalAlerts } from '../lib/renewals.js';
 
 const QUICK = [
   { href: '#/firm', icon: 'Building2', label: 'My Firm' },
+  { href: '#/portfolio', icon: 'Briefcase', label: 'Client portfolio' },
+  { href: '#/routine', icon: 'ListChecks', label: 'Routines' },
   { href: '#/time', icon: 'Clock', label: 'Time' },
   { href: '#/drafts', icon: 'FileText', label: 'Drafts' },
   { href: '#/journal', icon: 'BookText', label: 'Journal entries' },

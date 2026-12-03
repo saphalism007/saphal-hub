@@ -16,6 +16,7 @@ import { getMeta } from '../lib/content.js';
 import { fyTree, fyStart as fyOf } from '../lib/fy.js';
 import { billTotals } from '../lib/bills.js';
 import { npr } from '../tools/_ui.js';
+import { routineBlock, toggleRoutine } from './routine.js';
 
 const ui = { v: 'today', status: 'open', client: '', who: '', q: '', cq: '', cg: 'group' };
 const VIEWS = [['today', 'Today'], ['tasks', 'Tasks'], ['clients', 'Clients'], ['templates', 'Checklists']];
@@ -154,6 +155,7 @@ function todayScreen(s, now) {
       <button class="btn btn-primary" type="submit">${icon('Plus')}Add</button>
     </form>
     ${backupDays == null || backupDays >= 7 ? `<div class="callout callout-note" style="margin-top:var(--s-3)"><p class="small">${backupDays == null ? 'No backup yet.' : `Last backup ${backupDays} days ago.`} Save one to iCloud Drive or Google Drive from <a href="#/settings">Settings</a> so your work is safe and can be loaded on your other devices.</p></div>` : ''}
+    ${sec('Routine', routineBlock(s), '<a href="#/routine">Edit routine</a>')}
     ${sec(`Overdue <span class="muted">(${tv.overdue.length})</span>`, taskList(s, tv.overdue, now))}
     ${sec(`Today <span class="muted">(${tv.today.length})</span>`, taskList(s, tv.today, now) || (tv.overdue.length ? '' : '<div class="card"><p class="empty">Nothing due today.</p></div>'))}
     ${sec('Statutory deadlines, overdue or within 7 days', dls.length ? `<ul class="card list dl-list">${dls.slice(0, 12).map((d) => {
@@ -451,6 +453,7 @@ function mount(root, clientId) {
       setTimeout(redraw, 160); // let the tick show before the row moves
       return;
     }
+    if (t.dataset.rt) { toggleRoutine(t.dataset.rt, t.checked); setTimeout(redraw, 160); return; }
     if (t.dataset.dlDone) { store.update((st) => { st.deadlineDone ||= {}; st.deadlineDone[t.dataset.dlDone] = Date.now(); }); setTimeout(redraw, 160); return; }
     if (t.dataset.req) { setClient((c) => { const r = c.reqs.find((x) => x.id === t.dataset.req); r.done = t.checked; r.doneAt = Date.now(); }); redraw(); return; }
     if (t.type === 'date' && t.id) { const lab = root.querySelector(`[data-bs-of="${t.id}"]`); if (lab) lab.textContent = t.value ? `${bsOf(t.value)} BS` : ''; }
