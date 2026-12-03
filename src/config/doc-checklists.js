@@ -431,6 +431,17 @@ export const DOC_LISTS = [
     tips: ['Check the conditions and waiting period for a refund in the VAT Act and Rules before applying.'],
   },
   {
+    id: 'ssf-claim', group: 'annual', title: 'SSF claim for an employee', office: 'Social Security Fund portal', article: 'tax/online-filing/05-ssf', verify: true,
+    docs: [
+      ['id', 'Employee SSF number and citizenship copy'],
+      ['form', 'Claim form for the benefit (medical, maternity, accident, retirement)'],
+      ['bills', 'Original bills, prescriptions or medical reports'],
+      ['emp', 'Employer letter confirming employment and contribution record'],
+      ['bank', 'Employee bank account details'],
+    ],
+    tips: ['Confirm the claim time limit and benefit ceilings on the SSF portal before submitting.'],
+  },
+  {
     id: 'renew', group: 'annual', title: 'Yearly renewals', office: 'Various', article: 'law/lifecycle/04-annual-and-event-compliance',
     docs: [
       ['ward', 'Ward registration renewal with business tax'],

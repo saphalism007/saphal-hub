@@ -2,6 +2,13 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.20.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: One more checklist within the remaining session limit.
+
+### Added
+- Document checklist: SSF claim for an employee (marked Verify).
+
 ## v1.19.1, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for every tap to feel instant and the app to open without lag.

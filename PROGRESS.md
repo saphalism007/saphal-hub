@@ -192,6 +192,10 @@ Done: VAT refund checklist. Tests: 68.
 
 Done: idle preloading of main screens; instant taps. Tests: 68.
 
+## v1.20.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: SSF claim checklist. Tests: 68.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
@@ -314,3 +318,4 @@ Done: idle preloading of main screens; instant taps. Tests: 68.
 93. Foreign staff: work permit procedure and documents, and whether Indian employees need a labour permit.
 94. Repatriation: bank versus NRB approval after the Poush 2082 bylaw change, for branch profit and closing balances; OCR procedure to cancel a foreign company's registration.
 95. VAT refund checklist: refund conditions and waiting period under the VAT Act and Rules.
+96. SSF claim checklist: claim forms, time limits and benefit ceilings.
