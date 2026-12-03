@@ -160,6 +160,10 @@ Pending: read the treaty texts from IRD and add each treaty's PE periods and roy
 
 Done: two document checklists for foreign clients (KYC onboarding, foreign staff work permit). Tests: 68.
 
+## v1.14.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: audit document request and repatriation checklists. Tests: 68.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

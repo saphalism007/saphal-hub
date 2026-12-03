@@ -2,6 +2,14 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.14.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for more small features within the remaining session limit. Two more document checklists were added.
+
+### Added
+- Document checklist: documents to request from a client for a statutory audit.
+- Document checklist: repatriating profit or dividend abroad (marked Verify).
+
 ## v1.13.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for a few small features within the remaining session limit. Two document checklists were added for foreign client work.
