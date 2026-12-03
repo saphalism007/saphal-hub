@@ -2,6 +2,14 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.17.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for more checklists and client guidance within the remaining session limit. Two client checklists were added.
+
+### Added
+- Document checklist: onboard a new Nepali client, with the papers to collect at the first meeting.
+- Document checklist: monthly documents from a bookkeeping client, to request by the 7th of each month.
+
 ## v1.16.1, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for smoother scrolling with proper scroll bars where needed.

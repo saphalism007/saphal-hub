@@ -176,6 +176,10 @@ Done: company tax return and personal PAN checklists. Tests: 68.
 
 Done: scroll bars and phone chip rows. Tests: 68.
 
+## v1.17.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: new client and monthly bookkeeping checklists. Tests: 68.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

@@ -375,6 +375,36 @@ export const DOC_LISTS = [
     tips: ['Employers can register PAN for staff in bulk through the portal.'],
   },
   {
+    id: 'new-client', group: 'open', title: 'Onboard a new Nepali client', office: 'Our firm, at the first meeting',
+    docs: [
+      ['reg', 'Registration certificate, MoA and AoA or firm certificate'],
+      ['pan', 'PAN and VAT certificates, and IRD portal access'],
+      ['ward', 'Current ward registration'],
+      ['kyc', 'Citizenship copies of owners and directors'],
+      ['prev', 'Last year\'s audited accounts, tax return and assessment orders'],
+      ['ledger', 'IRD ledger showing VAT, TDS and advance tax paid'],
+      ['ssf', 'SSF registration and staff list'],
+      ['bank', 'List of bank accounts and loans'],
+      ['soft', 'Accounting software access or books in hand'],
+      ['eng', 'Signed engagement letter with scope and fees'],
+    ],
+    tips: ['Run the Compliance finder at this meeting and add the client with the right deadlines.', 'Ask for written clearance from the previous auditor or accountant where ICAN rules require it.'],
+  },
+  {
+    id: 'month-end', group: 'annual', title: 'Monthly documents from a bookkeeping client', office: 'Client, by the 7th of each month',
+    docs: [
+      ['sales', 'Sales invoices or the e-billing export for the month'],
+      ['purch', 'Purchase invoices with supplier PAN and VAT shown'],
+      ['bank', 'Bank statements for every account'],
+      ['cash', 'Cash book or petty cash vouchers'],
+      ['pay', 'Attendance and salary changes for payroll'],
+      ['exp', 'Bills for expenses, with payment proof above 25,000 by bank'],
+      ['stock', 'Stock movements or month end stock figure'],
+      ['other', 'New loans, assets bought or sold, and contracts signed'],
+    ],
+    tips: ['A fixed date each month keeps VAT and TDS filings on time by the 25th.'],
+  },
+  {
     id: 'renew', group: 'annual', title: 'Yearly renewals', office: 'Various', article: 'law/lifecycle/04-annual-and-event-compliance',
     docs: [
       ['ward', 'Ward registration renewal with business tax'],
