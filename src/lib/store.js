@@ -21,6 +21,7 @@ const DEFAULTS = () => ({
   engagements: [],      // Portfolio tracker: { id 'clientId|fy|service', clientId, fy, service, status, note, updatedAt }
   routines: [],         // { id, title, every 'day' | 'week' | 'month', order, updatedAt }
   routineDone: {},      // 'routineId|period': time ticked
+  audits: [],           // Audit files: { id, clientId, name, fy, sectors, team, materiality, due, items: { procId: { st, by, wp, note, at } }, updatedAt }
   tombstones: {},       // id: time deleted, so a merged backup does not bring a deleted record back
   lastBackupAt: null,
   lastSeenVersion: null,

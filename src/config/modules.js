@@ -163,6 +163,8 @@ export const MODULES = [
     blurb: 'Nepal Standards on Auditing, ethics, quality management, reports, sector audits and checklists.',
     sections: [
       { id: 'engagement', title: 'Running an Audit', planned: ['Who needs an audit', 'Starting an audit, step by step'] },
+      { id: 'practice', title: 'Audit Practice: team, files, closing and growth', planned: ['Running an audit with a team, end to end', 'Assigning work and supervising the team', 'Working papers, referencing and review', 'Sampling that stands up', 'Closing the audit and the management letter', 'Growing an audit practice in Nepal'] },
+      { id: 'sectors', title: 'Sector Audits in Nepal', planned: ['Banks, financial institutions and microfinance', 'Insurance companies', 'Cooperatives', 'NGOs, INGOs and donor projects', 'Schools, colleges and hospitals', 'Public entities and listed companies', 'Hotels, travel, real estate and other sectors'] },
       {
         id: 'standards',
         title: 'Standards and Practice',

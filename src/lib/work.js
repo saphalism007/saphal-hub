@@ -146,6 +146,7 @@ export function mergeState(mine, theirs) {
   out.timelogs = mergeById(mine.timelogs, theirs.timelogs, tomb);
   out.engagements = mergeById(mine.engagements, theirs.engagements, tomb);
   out.routines = mergeById(mine.routines, theirs.routines, tomb);
+  out.audits = mergeById(mine.audits, theirs.audits, tomb);
   // A routine tick stays unless unticked later on either device (tombstone 'rd|key').
   out.routineDone = {};
   for (const [k, v] of Object.entries({ ...(theirs.routineDone || {}), ...(mine.routineDone || {}) })) {

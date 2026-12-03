@@ -17,7 +17,7 @@ sources:
   - label: Office of the Auditor General
     url: https://oag.gov.np/
 tags: [bank audit, insurance audit, cooperative audit, ngo audit, hospital audit, government audit, hydropower audit, long form audit report]
-related: [law/corporate-laws/10-banking-and-insurance, law/corporate-laws/12-cooperatives-act, firm/guides/02-hydropower-sector-guide]
+related: [audit/sectors/01-banks-and-financial-institutions, audit/sectors/03-cooperatives, audit/sectors/04-ngos-ingos-and-projects, audit/sectors/07-hotels-travel-real-estate-and-other-sectors, firm/guides/02-hydropower-sector-guide]
 ---
 
 ## Key points
