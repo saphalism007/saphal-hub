@@ -2,6 +2,16 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.21.1, 3 December 2026 (17 Mangsir 2083)
+
+Summary: New releases were not reaching the app opened from the Home Screen, and no update button showed. The app now checks for updates whenever it comes back to the front and every 15 minutes, and offers an Update now button as soon as the live site has a newer version.
+
+### Fixed
+- Update check on return to the app and every 15 minutes, not only on a full restart.
+- The Update now banner appears whenever the live release is newer than the copy on the device, even before the background check finishes.
+- Update now installs the new release in one tap: it uses the waiting update when there is one, otherwise clears the old offline copy and reloads from the live site. Saved data is not touched.
+- Settings, Check for update now installs the update when one is live; Version history has the same Update now button.
+
 ## v1.21.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: BS is now the main date across the app, with AD alongside, because compliance in Nepal runs on BS. Added an Obsidian section for the three vaults, and the logo inside the app now matches the home screen icon.

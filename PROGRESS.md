@@ -200,6 +200,10 @@ Done: SSF claim checklist. Tests: 68.
 
 Done: BS first dates everywhere with AD after, BS readout under date pickers, Obsidian vaults screen and Save to Obsidian on articles, in-app logo now the home screen icon. Tests: 71.
 
+## v1.21.1, 3 December 2026 (17 Mangsir 2083)
+
+Done: reliable updates for the Home Screen app (check on resume and every 15 minutes, Update now banner driven by version.json, one tap install). Verify on iPhone and iPad after the next release that the banner appears.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

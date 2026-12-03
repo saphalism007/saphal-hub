@@ -4,15 +4,16 @@ import { store } from '../lib/store.js';
 import { icon } from '../lib/icons.js';
 import { esc } from '../lib/dom.js';
 
-export function showUpdateBanner(onRefresh) {
+export function showUpdateBanner(onRefresh, live) {
   if (document.getElementById('update-banner')) return;
   const el = document.createElement('div');
   el.id = 'update-banner';
   el.className = 'banner';
   el.setAttribute('role', 'status');
-  el.innerHTML = `<span>Update available</span><button type="button" data-go>Tap to refresh</button><button class="icon-btn" type="button" data-x aria-label="Dismiss">${icon('X')}</button>`;
+  el.innerHTML = `<span>${live ? `Version ${esc(live)} is available` : 'Update available'}</span><button type="button" data-go>Update now</button><button class="icon-btn" type="button" data-x aria-label="Dismiss">${icon('X')}</button>`;
   el.addEventListener('click', (e) => {
-    if (e.target.closest('[data-go]')) onRefresh();
+    const go = e.target.closest('[data-go]');
+    if (go) { go.disabled = true; go.textContent = 'Updating'; onRefresh(); }
     if (e.target.closest('[data-x]')) el.remove();
   });
   document.body.appendChild(el);

@@ -161,8 +161,10 @@ export function render() {
         } else if (a === 'clear') {
           if (confirm('Clear all bookmarks, notes, highlights, clients, deadlines and settings on this device? Export a backup first if you may need them.')) { store.clear(); toast('Data cleared'); }
         } else if (a === 'refresh') {
-          const reg = await navigator.serviceWorker?.getRegistration();
-          if (reg) { await reg.update(); toast(reg.waiting ? 'Update ready' : 'You have the latest version'); } else toast('Updates work once installed from the live site');
+          const { checkRelease } = await import('../lib/release.js');
+          const st = await checkRelease();
+          if (st.status === 'behind') { toast(`Updating to v${st.live}`); (await import('../lib/updater.js')).updateNow(); }
+          else toast(st.status === 'tallied' ? 'You have the latest version' : 'Could not reach the live site');
         }
       }, { signal: ac.signal });
       const redrawDrive = () => { const el = root.querySelector('[data-slot="gdrive"]'); if (el) el.innerHTML = driveCard(); };

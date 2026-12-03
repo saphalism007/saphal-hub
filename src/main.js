@@ -154,8 +154,20 @@ badge();
 // Service worker: production only. Shows a quiet banner when a new version is ready.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   import('virtual:pwa-register').then(({ registerSW }) => {
-    const update = registerSW({
-      onNeedRefresh() { showUpdateBanner(() => update(true)); },
+    import('./lib/updater.js').then(({ setRegistration, checkForUpdate, updateNow }) => {
+      const update = registerSW({
+        onNeedRefresh() { showUpdateBanner(updateNow); },
+        onRegisteredSW(_url, r) {
+          setRegistration(r, () => update(true));
+          setInterval(checkForUpdate, 15 * 60 * 1000);
+          document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
+        },
+      });
+      // The live site reports a newer version than this copy: offer the update even before the worker finds it.
+      import('./lib/release.js').then(({ onRelease, releaseState }) => {
+        const offer = (st) => { if (st.status === 'behind') showUpdateBanner(updateNow, st.live); };
+        onRelease(offer); offer(releaseState());
+      });
     });
   });
 }

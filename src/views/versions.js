@@ -22,11 +22,11 @@ export function render() {
         box.innerHTML = `<strong>${s.status === 'tallied' ? 'Tallied' : s.status === 'behind' ? 'Update waiting' : 'Version check'}</strong>
           <div class="small">This copy: v${esc(s.local)}. Live release: ${s.live ? `v${esc(s.live)}` : 'not checked yet'}${s.at ? `, checked ${esc(new Date(s.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }))}` : ''}.</div>
           <div class="small muted">${esc(tallyText(s))}. The version at the end of each chat with the developer is the live release.</div>
-          ${s.status === 'behind' ? '<button class="btn btn-primary" type="button" data-reload style="margin-top:8px">Refresh now</button>' : '<button class="btn" type="button" data-check style="margin-top:8px">Check again</button>'}`;
+          ${s.status === 'behind' ? '<button class="btn btn-primary" type="button" data-reload style="margin-top:8px">Update now</button>' : '<button class="btn" type="button" data-check style="margin-top:8px">Check again</button>'}`;
       };
       draw(releaseState());
       const off = onRelease(draw);
-      const onClick = (e) => { if (e.target.closest('[data-check]')) checkRelease(); if (e.target.closest('[data-reload]')) location.reload(); };
+      const onClick = (e) => { if (e.target.closest('[data-check]')) checkRelease(); if (e.target.closest('[data-reload]')) import('../lib/updater.js').then((m) => m.updateNow()); };
       box.addEventListener('click', onClick);
       checkRelease();
       return () => { off(); box.removeEventListener('click', onClick); };
