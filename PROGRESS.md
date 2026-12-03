@@ -141,6 +141,11 @@ Pending: international knowledge hub when the owner asks.
 Done: client portfolio and engagement tracker (src/lib/portfolio.js, #/portfolio); routines (#/routine, block in Work, Today); store, merge and Drive sync for engagements, routines and routine ticks; Accountant's Desk module (content/desk, 11 articles). Tests: 49.
 Pending: more Desk industry guides (non profit, hotels, hydropower) and Tally or other software notes when the owner asks.
 
+## v1.10.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: audit files with team allocation (src/config/audit-programme.js, src/views/audit.js, #/audit); standards encyclopedia (src/config/standards*.js, #/standards); Acts and laws index (src/lib/acts.js, #/acts); International Outsourcing module (content/global, 10 articles); audit practice (6) and sector audit (7) articles; four law articles; link integrity test. Tests: 57.
+Pending: Income Tax Act and VAT Act section finders once the consolidated official texts are read; National Civil Code business provisions (limitation, guarantee, agency); SEZ Act and PPP and Investment Act; NFRS for SMEs section by section.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
@@ -244,3 +249,11 @@ Pending: more Desk industry guides (non profit, hotels, hydropower) and Tally or
 74. OCR late filing steps under Companies Act section 81: whether the steps add up or replace each other.
 75. Accountant's Desk, cash controls: the Income Tax Act limit on deducting large cash payments (amount and section) in controls/01.
 76. Accountant's Desk, construction: section 26 long term contract detail (Rules 10 and 11) and the government VAT deposit share (see item 12).
+77. Audit programme: ICAN document identification system for audit reports (whether and from when it applies).
+78. Consumer Protection Act 2075 on the spot fines and labelling details; Competition Act penalties.
+79. Trademark renewal window and late fee; non use cancellation period; status of the proposed industrial property law.
+80. Revenue Leakage Act penalty section and the 2025 ordinance on settlement up to NPR 3 crore.
+81. Outsourcing: whether accounting outsourcing counts as BPO for the section 11(3Nga) concession; VAT zero rating conditions for service exports.
+82. Overseas figures used in the outsourcing guides: US Form 1099 threshold from 2026, UK VAT threshold, Australian GST threshold and super guarantee rate.
+83. Schools: legal minimum scholarship quota under the Education Rules.
+84. Companies Act section finder: confirm section numbers against the consolidated Act after the latest amendment.

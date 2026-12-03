@@ -558,3 +558,22 @@ span.pf-st { min-width: 0; cursor: default; min-height: 0; }
 .au-wp { width: 6.5rem; }
 .au-meta .grow { flex: 1 1 10rem; min-width: 8rem; }
 @media print { .au-meta select, .au-area-h select, .au-people, .chips-row, .btn-row { display: none !important; } .au-meta input { border: none; padding: 0; } }
+
+/* Standards encyclopedia */
+.sd-code { flex: none; min-width: 5.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sd-row { align-items: flex-start; }
+.sd-list { margin: 0 0 var(--s-3); padding-left: 1.2em; }
+.sd-list li + li { margin-top: var(--s-1); }
+.sd-detail .h4 { margin: var(--s-3) 0 var(--s-1); }
+
+/* Acts index */
+.ac-act + .ac-act { margin-top: var(--s-2); }
+.ac-sum { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3); min-height: 48px; cursor: pointer; list-style: none; font-weight: 600; }
+.ac-sum::-webkit-details-marker { display: none; }
+.ac-act[open] .ac-sum svg { transform: rotate(180deg); }
+.ac-act .list { border-top: 1px solid var(--line); }
+.au-row .pf-st { min-width: 4.75rem; padding: 6px; }
+.au-meta select.input-sm { flex: 1 1 7rem; max-width: 11rem; }
+.au-wp { flex: 0 0 5.5rem; width: 5.5rem; }
+.au-area-h select.input-sm { flex: 0 1 11rem; }
+@media (max-width: 480px) { .au-row { gap: var(--s-1); } .au-row .pf-st { min-width: 4.25rem; font-size: 0.6875rem; } }

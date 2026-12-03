@@ -136,7 +136,7 @@ export const MODULES = [
           'Insurance Act and NIA directives', 'Cooperatives Act 2074', 'Insolvency Act', 'Arbitration Act',
           'FITTA 2075', 'Foreign Exchange (Regulation) Act', 'Asset (Money) Laundering Prevention Act and AML/CFT',
           'Industrial Enterprises Act 2076', 'Electricity Act and ERC regulations', 'Public Procurement Act',
-          'Nepal Chartered Accountants Act 2053 and ICAN regulations', 'Audit Act',
+          'Nepal Chartered Accountants Act 2053 and ICAN regulations', 'Audit Act', 'Companies Act section finder', 'Consumer protection and competition', 'Trademarks, patents, designs and copyright', 'Revenue Leakage Act and tax investigations',
         ],
       },
       {

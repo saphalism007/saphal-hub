@@ -11,7 +11,7 @@ export const VERSION_LINE = `v${VERSION}${release.date ? `, updated ${release.da
 
 const TABS = [
   { href: '#/', label: 'Home', icon: 'House', match: (p) => p === '/' },
-  { href: '#/library', label: 'Library', icon: 'Library', match: (p) => /^\/(library|m\/|a\/|saved)/.test(p) },
+  { href: '#/library', label: 'Library', icon: 'Library', match: (p) => /^\/(library|m\/|a\/|saved|standards|acts)/.test(p) },
   { href: '#/tools', label: 'Tools', icon: 'Wrench', match: (p) => /^\/(tools|journal|fines)/.test(p) },
   { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines|notebook|bills|messages|comply|time|drafts|portfolio|routine|audit)/.test(p) },
   { href: '#/search', label: 'Search', icon: 'Search', match: (p) => p.startsWith('/search') },
@@ -32,6 +32,8 @@ export function renderShell(root) {
         ${sideLink('#/library', 'Library', 'Library', '/library')}
         ${sideLink('#/tools', 'Wrench', 'Tools', '/tools')}
         ${sideLink('#/journal', 'BookText', 'Journal entries', '/journal')}
+        ${sideLink('#/standards', 'BookOpenCheck', 'NFRS and NAS', '/standards')}
+        ${sideLink('#/acts', 'Scale', 'Acts and laws index', '/acts')}
         ${sideLink('#/fines', 'Table', 'Penalties and fines', '/fines')}
         ${sideLink('#/work', 'ListTodo', 'Work', '/work')}
         ${sideLink('#/portfolio', 'Briefcase', 'Client portfolio', '/portfolio')}

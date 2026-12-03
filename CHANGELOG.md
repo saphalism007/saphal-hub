@@ -2,6 +2,23 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.10.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for the whole audit cycle (starting, what to check, assigning work, ending) across every sector in Nepal, guidance on winning and doing international outsourcing work, every NFRS chapter with practical use in preparing and auditing statements, complete coverage of Nepal law and tax, and smart features, so the app works as a single encyclopedia. Section numbers and penalty amounts that could not be confirmed from official texts are marked Verify.
+
+### Added
+- Audit files: open one per client and year and the full programme appears, from acceptance to archive, about 120 procedures in 21 areas, plus procedures for 17 sectors (banks, microfinance, insurance, cooperatives, NGOs, schools, hospitals, hydropower, construction, manufacturing, trading, hotels, real estate, remittance, IT exporters, public entities, listed companies). Assign whole areas or single procedures to team members, mark Done, Reviewed or Not applicable, write working paper references and findings, see progress by person, print or download as CSV. Synced across devices.
+- NFRS and NAS, standard by standard: all 41 pronouncements in the full set (Framework, NFRS 1 to 17, 24 NAS), each with key rules, preparing the statements in Nepal, what the auditor checks, disclosures, Nepal notes on tax and regulators, and common mistakes. Searchable, in global search, copy and print.
+- Acts and laws index: every Act, Rules, Code and Directive the library covers, with the articles and sections for each, built from the articles so it grows with them.
+- New library module, International Outsourcing, with ten guides.
+- A test that checks every link between articles, so none break as the library grows.
+
+### Content updated
+- Audit practice: running an audit with a team end to end; assigning work and supervising; working papers, referencing and review; sampling; closing the audit and the management letter; growing an audit practice in Nepal.
+- Sector audits: banks, financial institutions and microfinance; insurance; cooperatives; NGOs, INGOs and projects; schools, colleges and hospitals; public entities and listed companies; hotels, travel, real estate and other sectors.
+- International outsourcing: the market and service models; skills and software; where the work comes from; proposals, pricing and contracts; US bookkeeping; UK and Australia; delivery workflow; data security; getting paid and tax in Nepal; building a team.
+- Law: Companies Act 2063 section finder by topic; consumer protection and competition; trademarks, patents, designs and copyright; Revenue Leakage Act and tax investigations.
+
 ## v1.9.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for guidance on starting as accountant or finance manager in a business with no system, the daily to yearly work and compliances, an organised portfolio of clients with work tracking, and a daily task list, taking ideas from Khata Academy's topics without PDFs and without repeating what the app already has. The portfolio is built from the bills, time, tasks and deadlines already in the app, so nothing is entered twice.
