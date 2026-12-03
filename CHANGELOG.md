@@ -2,6 +2,15 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.16.1, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for smoother scrolling with proper scroll bars where needed.
+
+### Changed
+- Thin, visible scroll bars on tables, the sidebar and filter rows, in light and dark.
+- On phones, long rows of filter chips (countries, standards, audit filters) scroll sideways in one line instead of filling the screen.
+- Smooth scrolling (off when the device asks for reduced motion), and jumps to a section no longer hide under the top bar.
+
 ## v1.16.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for more quick Nepal features within the remaining session limit. Two more document checklists were added.

@@ -584,3 +584,18 @@ span.pf-st { min-width: 0; cursor: default; min-height: 0; }
 .dl-n { min-width: 2ch; color: var(--muted); font-variant-numeric: tabular-nums; }
 .dl-docs .chk { align-items: flex-start; gap: var(--s-2); min-height: 44px; }
 .dl-docs .chk input { margin-top: 3px; flex: none; width: 20px; height: 20px; }
+
+/* Scrolling: thin, visible scrollbars where content scrolls sideways or in a panel */
+.table-wrap, .sidebar, .chips-row, .palette-filters, .pf-board { scrollbar-width: thin; scrollbar-color: var(--line, rgba(22, 39, 60, 0.25)) transparent; }
+.table-wrap::-webkit-scrollbar, .sidebar::-webkit-scrollbar, .chips-row::-webkit-scrollbar { width: 8px; height: 8px; }
+.table-wrap::-webkit-scrollbar-thumb, .sidebar::-webkit-scrollbar-thumb, .chips-row::-webkit-scrollbar-thumb { background: rgba(127, 127, 127, 0.35); border-radius: 8px; }
+.table-wrap::-webkit-scrollbar-track, .sidebar::-webkit-scrollbar-track, .chips-row::-webkit-scrollbar-track { background: transparent; }
+.table-wrap { overscroll-behavior-x: contain; }
+.sidebar { overscroll-behavior: contain; }
+/* On phones, long chip rows scroll sideways in one line instead of wrapping into a tall block */
+@media (max-width: 599px) {
+  .chips-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; scroll-snap-type: x proximity; }
+  .chips-row > * { flex: none; scroll-snap-align: start; }
+}
+html { scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
