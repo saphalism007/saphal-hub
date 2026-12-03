@@ -418,6 +418,19 @@ export const DOC_LISTS = [
     tips: ['Diary the deadline the day the notice arrives; ask for more time in writing before it lapses.', 'For an assessment you disagree with, check the time limit for administrative review.'],
   },
   {
+    id: 'vat-refund', group: 'annual', title: 'VAT refund claim', office: 'IRD tax office', article: 'tax/indirect-tax/03-credit-returns-refunds', verify: true,
+    docs: [
+      ['app', 'Refund application in the IRD format'],
+      ['ret', 'VAT returns for the periods showing the excess credit'],
+      ['books', 'Sales and purchase books for those periods'],
+      ['inv', 'Purchase tax invoices supporting the credit'],
+      ['exp', 'Export documents (customs declaration, bank proof of receipt) for export refunds'],
+      ['bank', 'Bank account details for the refund'],
+      ['tcc', 'Proof that other returns are filed up to date'],
+    ],
+    tips: ['Check the conditions and waiting period for a refund in the VAT Act and Rules before applying.'],
+  },
+  {
     id: 'renew', group: 'annual', title: 'Yearly renewals', office: 'Various', article: 'law/lifecycle/04-annual-and-event-compliance',
     docs: [
       ['ward', 'Ward registration renewal with business tax'],

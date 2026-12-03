@@ -2,6 +2,13 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.19.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: One more checklist within the remaining session limit.
+
+### Added
+- Document checklist: VAT refund claim (marked Verify).
+
 ## v1.18.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: One more checklist within the remaining session limit.
