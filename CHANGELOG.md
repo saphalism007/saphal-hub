@@ -2,6 +2,18 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.25.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: Screens now fit phones and iPads without text running outside the boxes, and a Back button sits in the top bar on every inner screen.
+
+### Added
+- Back button in the top bar on every screen except Home and the main tabs. It returns to the previous screen; when there is none (opened from a link or a fresh launch) it goes to the parent screen, for example an article to its module and a calculator to Tools. On phones it shows as an arrow in place of the logo; on iPad and Mac it reads Back.
+
+### Fixed
+- Date fields in calculators no longer run past the edge of the screen: on phones they stack one under the other, and long dates shorten neatly.
+- Working tables wrap words (provision names, dates, delay) inside the table instead of cutting them off; amounts stay on one line and aligned.
+- Fields, cards and grids can no longer push the page wider than the screen. Every screen was checked at iPhone (390 px) and iPad (768 and 1032 px) widths.
+
 ## v1.24.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: Saphal Hub can be installed on Android from Chrome, like Add to Home Screen on iPhone. An Install app button appears where Chrome offers it, with steps for every other device.

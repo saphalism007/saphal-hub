@@ -652,3 +652,16 @@ dialog.dp { width: min(420px, calc(100% - 16px)); max-height: 94dvh; overflow-y:
 .install-card { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; justify-content: space-between; }
 .install-card .grow { flex: 1 1 240px; }
 .card.install-card { margin-bottom: var(--s-4); border-left: 3px solid var(--gold-400); }
+
+/* ---------- Fit every screen: nothing wider than the phone ---------- */
+.field, .row2 > *, .calc-inputs, .calc-out, .grid > *, .grid-2 > *, .card { min-width: 0; }
+.dp-btn { min-width: 0; max-width: 100%; }
+.calc-inputs .row2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 560px) { .calc-inputs .row2:has(.dp-btn) { grid-template-columns: minmax(0, 1fr); } }
+table.working td.val { text-align: right; overflow-wrap: anywhere; }
+table.working td:first-child { min-width: 7.5em; }
+@media (max-width: 560px) {
+  table.working td.val { text-align: left; }
+  table.working td, table.working th { padding-left: var(--s-3); padding-right: var(--s-3); }
+}
+.view { overflow-wrap: break-word; }

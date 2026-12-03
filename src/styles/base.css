@@ -83,7 +83,18 @@ svg.i { width: 20px; height: 20px; flex: none; stroke-width: 1.75; }
   font-weight: 600; font-size: var(--text-md);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.topbar-actions { display: flex; align-items: center; gap: var(--s-1); }
+.topbar-actions { display: flex; align-items: center; gap: var(--s-1); flex: none; }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 2px; flex: none;
+  min-height: 44px; padding: 0 var(--s-2) 0 2px; margin-left: -6px;
+  border: 0; border-radius: 10px; background: transparent; color: var(--brand-ink);
+  font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer;
+}
+.back-btn[hidden] { display: none; }
+.back-btn svg { width: 24px; height: 24px; }
+.back-btn:hover { background: var(--surface-sunk); }
+.topbar.has-back .topbar-brand { display: none; }
+@media (max-width: 480px) { .back-btn span { display: none; } }
 
 .icon-btn {
   display: inline-grid; place-items: center;

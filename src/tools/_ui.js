@@ -35,7 +35,10 @@ export function working(rows) {
   return `<div class="table-wrap"><table class="working"><tbody>${rows.map((r) => {
     if (typeof r === 'string') return `<tr class="sub"><th colspan="2">${esc(r)}</th></tr>`;
     const [label, value, o = {}] = r;
-    return `<tr class="${o.strong ? 'total' : ''}"><td${o.indent ? ' class="indent"' : ''}>${esc(label)}${o.note ? `<div class="xsmall muted">${esc(o.note)}</div>` : ''}</td><td class="num">${value}</td></tr>`;
+    // Amounts and rates stay on one line and align right; words wrap so the table fits a phone.
+    const plain = String(value).replace(/<[^>]+>/g, '').trim();
+    const numeric = /^(NPR\s)?[-()\d,.\s]+%?$|^NPR\s/.test(plain) && plain.length <= 24;
+    return `<tr class="${o.strong ? 'total' : ''}"><td${o.indent ? ' class="indent"' : ''}>${esc(label)}${o.note ? `<div class="xsmall muted">${esc(o.note)}</div>` : ''}</td><td class="${numeric ? 'num' : 'val'}">${value}</td></tr>`;
   }).join('')}</tbody></table></div>`;
 }
 

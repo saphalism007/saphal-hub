@@ -4,7 +4,7 @@ import './styles/components.css';
 import './styles/article.css';
 import './styles/print.css';
 
-import { renderShell, markActive, setTitle } from './components/shell.js';
+import { renderShell, markActive, setTitle, setBack, parentOf } from './components/shell.js';
 import { showUpdateBanner, maybeShowWhatsNew } from './components/banners.js';
 import { route, startRouter, parse, allRoutes } from './router.js';
 import { store } from './lib/store.js';
@@ -69,8 +69,32 @@ const scrollMemory = new Map();
 let lastPath = null;
 window.addEventListener('saphal-mark', () => markActive(location.hash.slice(1).split('?')[0] || '/'));
 
+// The screens visited since the app opened, so Back returns to the previous one. Kept in memory only:
+// after a reload or a fresh launch, Back goes to the parent screen instead.
+let navStack = [];
+const trackNav = () => {
+  const here = location.hash || '#/';
+  if (navStack.length > 1 && navStack[navStack.length - 2] === here) navStack.pop();
+  else if (navStack[navStack.length - 1] !== here) navStack.push(here);
+  navStack = navStack.slice(-50);
+};
+const goUp = () => {
+  const [path, q] = (location.hash.slice(1) || '/').split('?');
+  navStack = [];
+  location.hash = `#${parentOf(path, !!q)}`;
+};
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-action="back"]')) return;
+  if (navStack.length < 2) { goUp(); return; }
+  const was = location.hash;
+  history.back();
+  // If the browser had nowhere to go back to, go to the parent screen.
+  setTimeout(() => { if (location.hash === was) goUp(); }, 450);
+});
+
 startRouter(async (r) => {
   const seq = ++renderSeq;
+  trackNav();
   if (lastPath) scrollMemory.set(lastPath, window.scrollY);
   const view = await (r.load || (() => import('./views/notfound.js')))();
   if (seq !== renderSeq) return;
@@ -84,6 +108,7 @@ startRouter(async (r) => {
   main.innerHTML = `<div class="view">${out.html}</div>`;
   setTitle(out.title);
   markActive(r.path);
+  setBack(r.path);
   cleanup = out.mount?.(main) || null;
   addBsHints(main);
   if (!window.__dpWatch) { window.__dpWatch = 1; watchBsHints(); }

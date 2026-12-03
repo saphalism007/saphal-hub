@@ -232,6 +232,10 @@ Done: offline article saving checks the offline store and fills gaps on every on
 
 Done: Android install (Chrome prompt button, steps per device, icon shortcuts). Verify: install on the owner's Android phone from Chrome.
 
+## v1.25.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: overflow fixes (date pairs, working tables, grid min widths), checked on 82 screens at 390 and 768 px; Back button on every inner screen with parent fallback.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

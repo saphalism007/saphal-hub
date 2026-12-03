@@ -44,6 +44,7 @@ export function renderShell(root) {
     </nav>
     <div class="main">
       <header class="topbar" id="topbar">
+        <button class="back-btn" type="button" data-action="back" aria-label="Back" hidden>${icon('ChevronLeft')}<span>Back</span></button>
         <a class="topbar-brand only-phone" href="#/" aria-label="Home"><img src="icons/app-icon.svg" alt="" width="30" height="30" /></a>
         <div class="topbar-title" id="topbar-title"></div>
         <div class="topbar-actions">
@@ -107,6 +108,25 @@ export function markActive(path) {
     const a = document.querySelector(`.tabbar a[data-tab="${t.label}"]`);
     if (t.match(path)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+}
+
+// Back button: shown on every screen except Home and the main tabs. It goes back to the previous screen
+// in this app, or, when there is none (opened from a link or the home screen), to the parent screen.
+const TOP = new Set(['/', '/library', '/tools', '/work', '/search']);
+export function parentOf(path, hasQuery = false) {
+  if (hasQuery && !TOP.has(path)) return path;
+  if (path.startsWith('/a/')) return `/m/${path.split('/')[2]}`;
+  if (path.startsWith('/m/')) return '/library';
+  if (path.startsWith('/tools/')) return '/tools';
+  const parts = path.split('/').filter(Boolean);
+  return parts.length > 1 ? `/${parts.slice(0, -1).join('/')}` : '/';
+}
+export function setBack(path) {
+  const b = document.querySelector('[data-action="back"]');
+  if (!b) return;
+  const show = !TOP.has(path);
+  b.hidden = !show;
+  document.getElementById('topbar')?.classList.toggle('has-back', show);
 }
 
 export function setTitle(text) {
