@@ -12,6 +12,11 @@ import { todayView } from '../lib/work.js';
 import { renewalAlerts } from '../lib/renewals.js';
 
 const QUICK = [
+  { href: '#/features', icon: 'LayoutGrid', label: 'All features' },
+  { href: '#/checklists', icon: 'ClipboardList', label: 'Document checklists' },
+  { href: '#/tools/business-tax', icon: 'FileSpreadsheet', label: 'Business tax' },
+  { href: '#/tools/capital-gains', icon: 'Landmark', label: 'Capital gains' },
+  { href: '#/tools/tax-saver', icon: 'HandCoins', label: 'Tax saver' },
   { href: '#/firm', icon: 'Building2', label: 'My Firm' },
   { href: '#/portfolio', icon: 'Briefcase', label: 'Client portfolio' },
   { href: '#/routine', icon: 'ListChecks', label: 'Routines' },

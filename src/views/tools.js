@@ -39,6 +39,9 @@ const LOADERS = {
   ratios: () => import('../tools/ratios.js'),
   interest: () => import('../tools/interest.js'),
   cashflow: () => import('../tools/cashflow.js'),
+  'capital-gains': () => import('../tools/capital-gains.js'),
+  'business-tax': () => import('../tools/business-tax.js'),
+  'tax-saver': () => import('../tools/tax-saver.js'),
 };
 
 export async function render({ params }) {

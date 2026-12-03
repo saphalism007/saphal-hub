@@ -6,6 +6,7 @@ import { MODULES, moduleById } from '../config/modules.js';
 import { TOOLS } from '../config/tools.js';
 import { LINK_GROUPS } from '../config/links.js';
 import { CHECKLISTS } from '../config/checklists.js';
+import { DOC_LISTS } from '../config/doc-checklists.js';
 import { COMPLIANCES } from '../config/compliance.js';
 import { PENALTIES } from '../config/penalties.js';
 import { SERVICES } from '../config/services.js';
@@ -35,6 +36,8 @@ const PAGES = [
   ['Bookmarks and notes', '#/saved', 'saved highlights'], ['My Firm', '#/firm', 'my firm profile cv registration renewal cop membership pan website casaphalmaharjan contact card passport citizenship private'], ['Time', '#/time', 'timer time tracking hours billable timesheet'], ['Drafts and letters', '#/drafts', 'engagement letter representation letter board minute agm notice confirmation consent letter template draft'], ['Client portfolio', '#/portfolio', 'portfolio clients fees billed outstanding hours engagement tracker status audit progress board'], ['Engagement tracker', '#/portfolio?v=tracker', 'engagement tracker status board audit itr vat tds ocr progress'], ['Routines', '#/routine', 'routine daily weekly monthly checklist habit tick'], ['Audit files', '#/audit', 'audit file programme procedures working papers assign team staff fieldwork review completion bank cooperative ngo sector checklist'], ['Acts and laws index', '#/acts', 'acts laws index sections income tax vat companies labour rules directives legislation'], ['NFRS and NAS standards', '#/standards', 'nfrs nas ifrs ias accounting standards encyclopedia standard by standard'], ['Journal entries', '#/journal', 'accounting entries debit credit double entry journal voucher'], ['Penalties, fines, fees and interest', '#/fines', 'penalty fine fee interest table late filing ocr'], ['Fee bills', '#/bills', 'invoice fee note billing outstanding receivable payment'], ['Client messages', '#/messages', 'templates reminder viber whatsapp sms email nepali document request'], ['Glossary', '#/glossary', 'nepali english terms words meaning dictionary tax legal'], ['Compliance finder', '#/comply', 'which compliances apply wizard client duties obligations checklist new client'], ['AI assistants', '#/ai', 'claude chatgpt gemini notebooklm notebook lm ask ai chat openai google anthropic'], ['Learning hub', '#/learn', 'github projects study apps education saphal'], ['Important links', '#/links', 'ird ocr websites official'], ['Our services', '#/services', 'firm services contact'],
   ['Settings', '#/settings', 'backup sync google drive theme text size team'], ['Version history', '#/versions', 'changelog what is new updates'],
   ['Search', '#/search', 'find'],
+  ['All features', '#/features', 'all features directory everything menu screens map'],
+  ['Document checklists', '#/checklists', 'documents checklist register company firm ward tax clearance pan vat close liquidation deregistration share transfer director capital ngo branch foreign investment'],
 ];
 
 const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
@@ -64,6 +67,7 @@ function buildStatic() {
   for (const j of JOURNALS) out.push({ kind: 'journal', id: `j-${j.id}`, title: j.title, sub: j.when, href: `#/journal?e=${j.id}`, keys: `journal entry ${j.lines.map((l) => l[1]).join(' ')} ${j.ref}` });
   for (const s of STANDARDS) out.push({ kind: 'standard', id: `std-${s.id}`, title: `${s.code}: ${s.title}`, sub: s.scope, href: `#/standards?s=${s.id}`, keys: `nfrs nas ifrs ias standard ${s.key.join(' ')} ${(s.nepal || []).join(' ')}` });
   for (const p of PENALTIES) out.push({ kind: 'penalty', id: `p-${p.id}`, title: p.title, sub: `${p.act}, section ${p.section}. ${p.basis}`, href: `#/tools/penalty?id=${p.id}`, keys: `fine interest late ${p.section}` });
+  for (const d of DOC_LISTS) out.push({ kind: 'checklist', id: `dl-${d.id}`, title: `Documents: ${d.title}`, sub: `${d.office}. ${d.docs.length} items`, href: `#/checklists?l=${d.id}`, keys: `documents checklist ${d.docs.map((x) => x[1]).join(' ')}` });
   for (const c of CHECKLISTS) out.push({ kind: 'checklist', id: `c-${c.id}`, title: c.title, sub: `${c.group} checklist, ${c.steps.length} steps`, href: '#/work?v=templates', keys: c.steps.join(' ') });
   for (const c of COMPLIANCES) out.push({ kind: 'compliance', id: `d-${c.id}`, title: c.label, sub: 'Statutory deadline', href: '#/deadlines', keys: `${c.short} due date` });
   for (const g of LINK_GROUPS) for (const [name, url, note] of g.links) out.push({ kind: 'link', id: `l-${url}`, title: name, sub: note, href: url, external: true, keys: `${g.title} ${url}` });

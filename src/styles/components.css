@@ -577,3 +577,10 @@ span.pf-st { min-width: 0; cursor: default; min-height: 0; }
 .au-wp { flex: 0 0 5.5rem; width: 5.5rem; }
 .au-area-h select.input-sm { flex: 0 1 11rem; }
 @media (max-width: 480px) { .au-row { gap: var(--s-1); } .au-row .pf-st { min-width: 4.25rem; font-size: 0.6875rem; } }
+
+/* Document checklists */
+.dl-group { margin-top: var(--s-4); }
+.dl-group .h3 { margin-bottom: var(--s-2); }
+.dl-n { min-width: 2ch; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dl-docs .chk { align-items: flex-start; gap: var(--s-2); min-height: 44px; }
+.dl-docs .chk input { margin-top: 3px; flex: none; width: 20px; height: 20px; }

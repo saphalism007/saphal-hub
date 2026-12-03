@@ -59,6 +59,12 @@ export const RATES = {
     listedEntity: 0.10,
     unlistedIndividual: 0.10,
     unlistedEntity: 0.15,
+    // Listed or unlisted shares sold by a person other than a resident individual or resident entity (for example a non resident).
+    others: 0.25,
+    // Section 95Ka(6): land or building disposed of by a person other than a resident individual; an advance, adjusted in the return.
+    otherPersons95Ka6: 0.015,
+    dwellingYears: 10,
+    dwellingSaleBelow: 1000000,
   },
 
   // Corporate rates. Schedule 1, section 2, not amended in 2083. IRD entity rate sheet FY 2083/84 (ird.gov.np/content/13608). Checked 2 Dec 2026.
@@ -139,6 +145,19 @@ export const RATES = {
 
   // IRD revenue codes for salary withholding deposits. From the owner's payroll workbook and IRD practice.
   revenueCodes: { socialSecurityTax: '11111', remunerationTax: '11211' },
+
+  // Business deduction limits used by the business tax computation. Income Tax Act 2058 sections 12, 12Gha and 21
+  // as amended by Finance Act 2083 (cash limit lowered from 50,000 to 25,000 where turnover exceeds 20 lakh).
+  // Same figures as the business income article; checked 3 Dec 2026.
+  business: {
+    source: 'Income Tax Act 2058, sections 12, 12Gha and 21; Finance Act 2083',
+    verify: false,
+    donationCap: 300000,
+    donationFraction: 0.05,
+    csrFraction: 0.01,
+    cashPaymentLimit: 25000,
+    cashTurnoverThreshold: 2000000,
+  },
 
   // Depreciation, Schedule 2. Checked 2 Dec 2026.
   depreciation: {

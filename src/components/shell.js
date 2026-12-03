@@ -1,5 +1,6 @@
 // The persistent frame: sidebar (wide screens), top bar, phone tab bar, footer.
 import { MODULES } from '../config/modules.js';
+import { FEATURE_GROUPS } from '../config/features.js';
 import { SITE } from '../config/site.js';
 import { icon } from '../lib/icons.js';
 import { esc, modVars } from '../lib/dom.js';
@@ -12,7 +13,7 @@ export const VERSION_LINE = `v${VERSION}${release.date ? `, updated ${release.da
 const TABS = [
   { href: '#/', label: 'Home', icon: 'House', match: (p) => p === '/' },
   { href: '#/library', label: 'Library', icon: 'Library', match: (p) => /^\/(library|m\/|a\/|saved|standards|acts)/.test(p) },
-  { href: '#/tools', label: 'Tools', icon: 'Wrench', match: (p) => /^\/(tools|journal|fines)/.test(p) },
+  { href: '#/tools', label: 'Tools', icon: 'Wrench', match: (p) => /^\/(tools|journal|fines|checklists|features)/.test(p) },
   { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines|notebook|bills|messages|comply|time|drafts|portfolio|routine|audit)/.test(p) },
   { href: '#/search', label: 'Search', icon: 'Search', match: (p) => p.startsWith('/search') },
 ];
@@ -28,31 +29,9 @@ export function renderShell(root) {
       </a>
       <div class="side-group">
         ${sideLink('#/', 'House', 'Home', '/')}
-        ${sideLink('#/firm', 'Building2', 'My Firm', '/firm')}
-        ${sideLink('#/library', 'Library', 'Library', '/library')}
-        ${sideLink('#/tools', 'Wrench', 'Tools', '/tools')}
-        ${sideLink('#/journal', 'BookText', 'Journal entries', '/journal')}
-        ${sideLink('#/standards', 'BookOpenCheck', 'NFRS and NAS', '/standards')}
-        ${sideLink('#/acts', 'Scale', 'Acts and laws index', '/acts')}
-        ${sideLink('#/fines', 'Table', 'Penalties and fines', '/fines')}
-        ${sideLink('#/work', 'ListTodo', 'Work', '/work')}
-        ${sideLink('#/portfolio', 'Briefcase', 'Client portfolio', '/portfolio')}
-        ${sideLink('#/routine', 'ListChecks', 'Routines', '/routine')}
-        ${sideLink('#/audit', 'ClipboardCheck', 'Audit files', '/audit')}
-        ${sideLink('#/notebook', 'NotebookPen', 'Diary and notebook', '/notebook')}
-        ${sideLink('#/time', 'Clock', 'Time', '/time')}
-        ${sideLink('#/bills', 'Receipt', 'Fee bills', '/bills')}
-        ${sideLink('#/drafts', 'FileText', 'Drafts and letters', '/drafts')}
-        ${sideLink('#/messages', 'MessageSquareText', 'Client messages', '/messages')}
-        ${sideLink('#/comply', 'Route', 'Compliance finder', '/comply')}
-        ${sideLink('#/deadlines', 'CalendarClock', 'Deadlines', '/deadlines')}
-        ${sideLink('#/saved', 'Bookmark', 'Bookmarks and notes', '/saved')}
-        ${sideLink('#/ai', 'MessageSquareText', 'AI assistants', '/ai')}
-        ${sideLink('#/learn', 'GraduationCap', 'Learning hub', '/learn')}
-        ${sideLink('#/glossary', 'Languages', 'Glossary', '/glossary')}
-        ${sideLink('#/links', 'Link', 'Important links', '/links')}
-        ${sideLink('#/services', 'BriefcaseBusiness', 'Our services', '/services')}
+        ${sideLink('#/features', 'LayoutGrid', 'All features', '/features')}
       </div>
+      ${FEATURE_GROUPS.map((g) => `<div class="side-group"><div class="side-label">${esc(g.title)}</div>${g.items.filter((x) => x.side).map((x) => sideLink(x.href, x.icon, x.label, x.href.slice(1).split('?')[0])).join('')}</div>`).join('')}
       <div class="side-group">
         <div class="side-label">Modules</div>
         ${MODULES.map((m) => `<a class="side-link" href="#/m/${m.id}" data-path="/m/${m.id}" style="${modVars(m)}"><span class="dot mod-scope" style="${modVars(m)}"></span>${esc(shortTitle(m))}</a>`).join('')}

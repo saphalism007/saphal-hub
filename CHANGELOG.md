@@ -2,6 +2,27 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.11.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for an easier to navigate app with many more features: document checklists for opening and closing a company or firm (ward registration, tax clearance and the rest), capital gains calculations, income tax computation guidance, what is allowed and not allowed as a deduction, what is included in income, CIT and SSF, and more knowledge. The app now has a directory of every feature grouped by task, a sidebar grouped the same way, three new tax calculators, 23 document checklists and two new tax articles. Items that could not be confirmed against an official list are marked Verify.
+
+### Added
+- All features: every screen in one directory grouped by what you want to do (look something up, calculate, serve clients, run the practice, learn and grow), plus all library modules, with a filter. Open it from Home or the sidebar.
+- Document checklists: 23 lists of what offices usually ask for, grouped as open a business (private and public company, sole proprietorship, partnership firm, foreign investment company, branch or liaison office, NGO), registrations after opening (PAN, VAT, ward, industry, SSF), changes (capital increase, share transfer, director change, address change), yearly items (OCR annual filing, tax clearance certificate, renewals) and closing (voluntary liquidation, special deregistration, closing a firm, VAT deregistration). Copy a request message for the client listing only what is still needed, print, or start a list for a client and tick documents as they arrive. Synced across devices.
+- Business income tax computation: from profit per accounts to tax payable, with add backs, allowed items, Schedule 2 depreciation, the donation limit, losses brought forward, the entity rate or slabs for a sole proprietor, advance tax and TDS.
+- Capital gains tax: land, buildings, listed and unlisted shares, by seller and holding period, with the private dwelling exemption, compulsory acquisition, and the advance under section 95Ka(6) for sellers other than individuals.
+- Tax saver: room left for CIT, SSF or provident fund contributions and for life and health insurance, and the tax each saves at the client's slab.
+- Tests for the new calculators, checklists and features directory.
+
+### Changed
+- Sidebar grouped by task, with All features at the top. Home quick links lead with the new screens.
+- Search finds every document checklist and the new pages.
+
+### Content updated
+- New article: Inclusions and deductions, allowed and not allowed, with the order of computation and the section for each item.
+- New article: Individual tax planning with CIT, SSF, insurance and reliefs, with a checklist to run before Ashadh end.
+- Rates file: remaining capital gains rates (other persons 25 percent, section 95Ka(6) 1.5 percent, private dwelling conditions) and business deduction limits (donation, CSR, cash payment limit).
+
 ## v1.10.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for the whole audit cycle (starting, what to check, assigning work, ending) across every sector in Nepal, guidance on winning and doing international outsourcing work, every NFRS chapter with practical use in preparing and auditing statements, complete coverage of Nepal law and tax, and smart features, so the app works as a single encyclopedia. Section numbers and penalty amounts that could not be confirmed from official texts are marked Verify.

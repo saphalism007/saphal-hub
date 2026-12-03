@@ -22,6 +22,7 @@ const DEFAULTS = () => ({
   routines: [],         // { id, title, every 'day' | 'week' | 'month', order, updatedAt }
   routineDone: {},      // 'routineId|period': time ticked
   audits: [],           // Audit files: { id, clientId, name, fy, sectors, team, materiality, due, items: { procId: { st, by, wp, note, at } }, updatedAt }
+  doclists: [],         // Document checklists per client: { id, list, clientId, name, ticks: [docId], notes, updatedAt }
   tombstones: {},       // id: time deleted, so a merged backup does not bring a deleted record back
   lastBackupAt: null,
   lastSeenVersion: null,

@@ -146,6 +146,11 @@ Pending: more Desk industry guides (non profit, hotels, hydropower) and Tally or
 Done: audit files with team allocation (src/config/audit-programme.js, src/views/audit.js, #/audit); standards encyclopedia (src/config/standards*.js, #/standards); Acts and laws index (src/lib/acts.js, #/acts); International Outsourcing module (content/global, 10 articles); audit practice (6) and sector audit (7) articles; four law articles; link integrity test. Tests: 57.
 Pending: Income Tax Act and VAT Act section finders once the consolidated official texts are read; National Civil Code business provisions (limitation, guarantee, agency); SEZ Act and PPP and Investment Act; NFRS for SMEs section by section.
 
+## v1.11.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: All features directory (src/config/features.js, #/features) feeding the grouped sidebar; document checklists (src/config/doc-checklists.js, src/views/checklists.js, #/checklists, store key doclists, synced); business income tax, capital gains and tax saver tools; articles on inclusions and deductions, and individual tax planning. Tests: 65.
+Pending: same as v1.10.0, plus a Nepali version of the client request messages for the document checklists.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
@@ -257,3 +262,7 @@ Pending: Income Tax Act and VAT Act section finders once the consolidated offici
 82. Overseas figures used in the outsourcing guides: US Form 1099 threshold from 2026, UK VAT threshold, Australian GST threshold and super guarantee rate.
 83. Schools: legal minimum scholarship quota under the Education Rules.
 84. Companies Act section finder: confirm section numbers against the consolidated Act after the latest amendment.
+85. Document checklists: confirm the current document lists with OCR, IRD, ward offices, Department of Industry and the District Administration Office; the foreign investment, branch office, NGO, share transfer, tax clearance, special deregistration and VAT deregistration lists are marked Verify.
+86. Capital gains: entity land disposal treated as an advance of 1.5 percent under section 95Ka(6), adjusted in the return; confirm with the current Act.
+87. Inclusions and deductions article: vehicle and housing benefit rates, pollution and research limits, and the treatment of unpaid provisions.
+88. Individual tax planning article: woman's rebate, medical credit cap, and which family members' premiums qualify.
