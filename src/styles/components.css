@@ -430,3 +430,40 @@ fieldset.pool-set legend { font-size: var(--text-sm); font-weight: 600; padding:
 .r-more { display: block; width: 100%; min-height: 44px; padding: 0 var(--s-4); text-align: left; background: none; border: 0; border-top: var(--hair); color: var(--brand-ink); font: inherit; font-size: .9rem; cursor: pointer; }
 .r-more:hover { background: var(--surface-2); }
 a.chip { text-decoration: none; color: var(--ink-2); display: inline-flex; align-items: center; }
+
+/* Learning hub */
+.learn-links { margin-top: var(--s-1); flex-wrap: wrap; }
+.learn-links .btn { min-height: 44px; }
+
+/* Smart calculator */
+.cx-tabs { margin-bottom: var(--s-3); }
+.cx-calc { max-width: 560px; display: grid; gap: var(--s-2); }
+.cx-screen { display: grid; gap: 4px; }
+.cx-expr { font-size: 1.15rem; font-variant-numeric: tabular-nums; border: 0; padding-inline: 0; background: transparent; }
+.cx-result { font-size: clamp(1.8rem, 7vw, 2.6rem); font-weight: 600; text-align: right; overflow-wrap: anywhere; line-height: 1.15; }
+.cx-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cx-extra { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+.cx-key { min-height: 52px; justify-content: center; font-size: 1.1rem; padding: 0 8px; }
+.cx-fn { font-size: .88rem; min-height: 44px; }
+.cx-num { background: var(--surface-2, var(--paper)); }
+.cx-hist-head { display: flex; justify-content: space-between; align-items: center; }
+.cx-h, .cx-u { width: 100%; text-align: left; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+.cx-row { display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+
+/* Fee bills */
+.bill-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bill-item { display: grid; grid-template-columns: 1fr 8.5rem 44px; gap: 8px; align-items: center; }
+.bill-doc { max-width: 760px; }
+.bill-head { display: flex; gap: var(--s-2); align-items: center; border-bottom: 1px solid var(--line); padding-bottom: var(--s-2); }
+.bill-firm { font-family: ui-serif, Georgia, serif; font-size: 1.2rem; font-weight: 600; color: var(--ink); }
+.bill-title { font-family: ui-serif, Georgia, serif; text-align: center; letter-spacing: .08em; text-transform: uppercase; font-size: 1rem; margin: var(--s-3) 0 var(--s-2); }
+.bill-meta { display: flex; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; margin-bottom: var(--s-2); }
+.bill-right { text-align: right; }
+.bill-foot { margin-top: var(--s-5); display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-5); }
+.bill-sign { border-top: 1px solid var(--line-strong); padding-top: 4px; min-width: 200px; text-align: center; }
+.ms-text { width: 100%; font-size: 1rem; line-height: 1.55; }
+@media print {
+  #b-doc .bill-doc { border: 0; box-shadow: none; padding: 0; }
+  body:has(#b-doc) .page-head { display: none; }
+}
+@media (max-width: 480px) { .bill-item { grid-template-columns: 1fr 6.5rem 44px; } }

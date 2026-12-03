@@ -1,6 +1,8 @@
 // The calculator list, shared by the Tools page, Home and search.
 export const TOOLS = [
   { id: 'rates', icon: 'Percent', title: `All rates, FY 2083/84`, blurb: 'Tax slabs, TDS, entity rates, capital gains, VAT, advance tax, depreciation, payroll and OCR fines on one page.', group: 'Rates', keys: 'tds rates slabs tax rate table corporate vat ssf minimum wage' },
+  { id: 'calc', icon: 'Calculator', title: 'Smart calculator and converter', blurb: 'Calculator with history and tax keys, every unit including ropani, bigha and tola, and every currency at NRB rates.', group: 'Everyday', keys: 'calculator unit converter currency length area land ropani aana bigha kattha dhur tola weight temperature volume speed data' },
+  { id: 'forex', icon: 'Banknote', title: 'NRB exchange rates, live', blurb: 'Today\'s Nepal Rastra Bank buying and selling rates with a converter. Works offline with the last rates.', group: 'Everyday', keys: 'forex exchange rate dollar usd inr nrb currency' },
   { id: 'salary-tds', icon: 'Receipt', title: 'Salary TDS, FY 2083/84', blurb: 'Individual and couple, SSF and non SSF, monthly and annual.', group: 'Tax', keys: 'salary tax remuneration slab' },
   { id: 'payroll', icon: 'Users', title: 'Payroll, SSF and non SSF', blurb: 'Salary structure, tax, 12 month salary sheet and deposit dates.', group: 'Payroll', keys: 'salary sheet ssf provident fund' },
   { id: 'advance-tax', icon: 'Calculator', title: 'Advance tax, Section 94', blurb: 'Installments with interest on shortfall.', group: 'Tax', keys: 'instalment interest 118' },

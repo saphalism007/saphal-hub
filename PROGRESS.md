@@ -116,6 +116,11 @@ Pending from the owner's request: penalty coverage for every remaining law, impo
 Done: universal search, diary and notebook (store key docs, synced), client groups and year by year view, five new tools (rates, import cost, valuation, projection, loan), Advisory and Case Studies modules, Running an Audit, Preparing Financial Statements, NFRS index, Import and Export, worked computations, individuals and new business roadmap. Tests: 31.
 Pending: penalty coverage for remaining laws, costing guidance in practice form, more sector guides, Obsidian vault review.
 
+## v1.6.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: Learning hub (src/config/github.js), AI assistants page, smart calculator and converter (src/lib/calc.js, units.js, words.js), live NRB rates (src/lib/forex.js, cache key scil.fx, outside the backup), compliance finder (src/lib/comply.js), fee bills (store key bills, merged and synced), client messages, glossary. Tests: 37.
+Pending: penalty coverage for remaining laws, costing guidance in practice form, more sector guides, Obsidian vault review, real device check of AI app links and Viber/SMS links on iPhone.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
@@ -206,3 +211,6 @@ Pending: penalty coverage for remaining laws, costing guidance in practice form,
 61. NFRS 17 adoption status and any ASB carve outs in the current NFRS list.
 62. Companies Act section restricting loans to directors, for the audit case study.
 63. Rent TDS: whether 10 percent on rent to an individual is final; day count used for VAT late fees.
+64. Customary units in the converter: tola 11.6638 g, dharni 2.3943 kg (12 pau), mana and pathi volumes, haat 18 inches. Land relations (ropani 5,476 sq ft, bigha 72,900 sq ft) follow the Survey Department.
+65. Compliance finder: proprietorship audit limits, labour audit period, local business tax renewal timing and the VAT registration thresholds it reads from rates.js.
+66. Fee bill TDS note: 1.5 percent for a VAT registered firm and 15 percent otherwise on service fees under section 88; confirm against the current Finance Act each year.

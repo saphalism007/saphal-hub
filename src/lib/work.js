@@ -142,6 +142,7 @@ export function mergeState(mine, theirs) {
   out.tasks = mergeById(mine.tasks, theirs.tasks, tomb);
   out.deadlines = mergeById(mine.deadlines, theirs.deadlines, tomb);
   out.docs = mergeById(mine.docs, theirs.docs, tomb);
+  out.bills = mergeById(mine.bills, theirs.bills, tomb);
   // A ticked deadline stays ticked unless it was unticked later on either device (tombstone 'dd|key').
   out.deadlineDone = {};
   for (const [k, v] of Object.entries({ ...(theirs.deadlineDone || {}), ...(mine.deadlineDone || {}) })) {

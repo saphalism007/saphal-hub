@@ -2,6 +2,21 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.6.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for more features and knowledge, every GitHub project gathered in one place as study material, more Nepal specific help for advising clients, links that open Claude, ChatGPT, Gemini and NotebookLM on Apple devices, and a smart calculator with unit and currency converters. This release adds a Learning hub, an AI assistants page, a smart calculator and converter, live NRB exchange rates, a compliance finder, fee bills, client message templates in English and Nepali, and a Nepali and English glossary.
+
+### Added
+- Learning hub: all 11 public GitHub projects with their live sites and source, filterable, with copy links.
+- AI assistants: Claude, ChatGPT, Gemini and NotebookLM open their apps on iPhone, iPad and Mac. Type a question once; it is sent to Claude and ChatGPT and copied for the others. Prompt starters for sections, IRD notice replies, client letters, audit procedures, NFRS treatment, Excel formulas and summaries.
+- Smart calculator and converter: desk calculator rules (500 + 13% is 565), lakh and crore words, VAT and TDS keys, history, amount in words; units for area and land (ropani, aana, paisa, daam, bigha, kattha, dhur, with the lalpurja style breakdown), length, weight (tola, lal, pau, dharni), volume, temperature, time, speed, data, energy, power, pressure, angle and fuel; any currency to any currency at NRB rates; amounts in words with Devanagari digits.
+- NRB exchange rates, live: today's Nepal Rastra Bank buying and selling rates with a converter, kept on the device for offline use. The Import cost tool can fill in today's NRB selling rate.
+- Compliance finder: answer a few questions about a client and see every duty that applies, when it is due and the article that explains it, then add the client with the right deadline ticks.
+- Fee bills: fee notes with VAT, the TDS the client deducts, amount in words, part payments, outstanding by client, numbering by fiscal year, print or save as PDF. On each client page too. Included in backups and Google Drive sync.
+- Client messages: nine ready texts (monthly bills for VAT and TDS, deadlines, advance tax, audit documents, income tax return, AGM and OCR, fee reminder, payment received, meeting) in English and simple Nepali, filled with the client's details and outstanding fee, sent through WhatsApp, Viber, SMS, email or the share sheet.
+- Nepali and English glossary of 121 terms from notices, Acts and forms, searchable either way and in the main search.
+- Sidebar, Home and search entries for every new page.
+
 ## v1.5.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for an all in one app: more calculators and reading material, every rate in one place, import costing from the customs declaration, due diligence and valuation, audit guidance, NFRS standards, financial statements and projections, case studies, tax planning, a search that shows everything from the first letter, a client section filed by fiscal year, month and day, and a diary and notebook with the owner's own folders and notes. This release adds all of these. Points not confirmed from official text carry the Verify marker.

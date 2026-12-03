@@ -14,6 +14,8 @@ import {
 import { downloadFile } from '../lib/share.js';
 import { getMeta } from '../lib/content.js';
 import { fyTree, fyStart as fyOf } from '../lib/fy.js';
+import { billTotals } from '../lib/bills.js';
+import { npr } from '../tools/_ui.js';
 
 const ui = { v: 'today', status: 'open', client: '', who: '', q: '', cq: '', cg: 'group' };
 const VIEWS = [['today', 'Today'], ['tasks', 'Tasks'], ['clients', 'Clients'], ['templates', 'Checklists']];
@@ -281,6 +283,13 @@ function clientScreen(s, c, now) {
         <div class="btn-row"><a class="btn" href="#/notebook/new?kind=diary&client=${esc(c.id)}">${icon('NotebookPen')}Diary entry</a><a class="btn btn-quiet" href="#/notebook/new?kind=note&client=${esc(c.id)}">${icon('FilePlus')}Note</a></div></div>
       ${(() => { const ds = (s.docs || []).filter((x) => x.clientId === c.id && x.kind !== 'folder').sort((a, b) => (b.date || isoDay(new Date(b.updatedAt))).localeCompare(a.date || isoDay(new Date(a.updatedAt)))).slice(0, 6);
         return ds.length ? `<ul class="card list">${ds.map((x) => `<li><a class="list-item" href="#/notebook/${esc(x.id)}"><span class="grow"><span class="t">${esc((x.title || x.body || 'Untitled').split('\n')[0].slice(0, 100))}</span><span class="s">${esc(x.kind === 'diary' ? bsOf(x.date) : `Note, edited ${formatBs(adToBs(new Date(x.updatedAt)))}`)}</span></span>${icon('ChevronRight', 'i chev')}</a></li>`).join('')}</ul>` : '<div class="card"><p class="empty">No diary entries or notes for this client yet.</p></div>'; })()}
+    </section>
+    <section class="section"><div class="section-head"><h2 class="section-title">Fee bills</h2>
+        <div class="btn-row"><a class="btn" href="#/bills/new?client=${esc(c.id)}">${icon('Receipt')}New bill</a><a class="btn btn-quiet" href="#/messages?client=${esc(c.id)}">${icon('MessageSquareText')}Message</a></div></div>
+      ${(() => { const bs = (s.bills || []).filter((x) => x.clientId === c.id).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        if (!bs.length) return '<div class="card"><p class="empty">No bills yet.</p></div>';
+        const due = bs.reduce((n, x) => { const t = billTotals(x); return n + (t.status === 'draft' ? 0 : t.due); }, 0);
+        return `<ul class="card list">${due ? `<li class="list-item"><span class="grow"><span class="t">Outstanding</span></span><strong class="num">${npr(due)}</strong></li>` : ''}${bs.slice(0, 6).map((x) => { const t = billTotals(x); return `<li><a class="list-item" href="#/bills/${esc(x.id)}"><span class="grow"><span class="t">${esc(x.no || 'Bill')}</span><span class="s">${esc(bsOf(x.date))}. ${t.status === 'paid' ? 'Paid' : t.status === 'draft' ? 'Draft' : `Due ${npr(t.due)}`}</span></span><span class="num">${npr(t.total)}</span></a></li>`; }).join('')}</ul>`; })()}
     </section>
     <section class="section"><div class="section-head"><h2 class="section-title">Year by year</h2></div>${clientYears(s, c)}</section>
     <section class="section"><div class="section-head"><h2 class="section-title">Work log</h2></div>

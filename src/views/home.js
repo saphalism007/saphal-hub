@@ -21,6 +21,11 @@ const QUICK = [
   { href: '#/tools/import-cost', icon: 'Ship', label: 'Import cost' },
   { href: '#/notebook', icon: 'NotebookPen', label: 'Diary' },
   { href: '#/notebook?v=notes', icon: 'Folder', label: 'Notebook' },
+  { href: '#/comply', icon: 'Route', label: 'Compliance finder' },
+  { href: '#/tools/calc', icon: 'Calculator', label: 'Calculator' },
+  { href: '#/tools/forex', icon: 'Banknote', label: 'NRB rates' },
+  { href: '#/ai', icon: 'MessageSquareText', label: 'Ask AI' },
+  { href: '#/learn', icon: 'GraduationCap', label: 'Learning hub' },
   { href: '#/links', icon: 'Link', label: 'Important links' },
   { href: '#/services', icon: 'BriefcaseBusiness', label: 'Our services' },
 ];

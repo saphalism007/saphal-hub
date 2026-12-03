@@ -14,6 +14,7 @@ const DEFAULTS = () => ({
   deadlineDone: {},     // deadline key: time ticked done
   tasks: [],            // Work Hub: { id, clientId, title, notes, due 'YYYY-MM-DD', time, priority, status, assignee, repeat, checklist, createdAt, updatedAt, doneAt }
   docs: [],             // Notebook and diary: { id, kind: 'folder' | 'note' | 'diary', parentId, title, body, date 'YYYY-MM-DD', clientId, pinned, createdAt, updatedAt }
+  bills: [],            // Fee notes: { id, clientId, no, date 'YYYY-MM-DD', items: [{ id, text, amount }], vat, tdsRate, paid, paidAt, notes, createdAt, updatedAt }
   tombstones: {},       // id: time deleted, so a merged backup does not bring a deleted record back
   lastBackupAt: null,
   lastSeenVersion: null,

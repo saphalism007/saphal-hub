@@ -29,6 +29,8 @@ export function render() {
     <p class="small muted">Copy the figures from the customs declaration and the invoice. Rates for the HS code are on the declaration or in the Customs Tariff of the year.</p>
     ${field({ id: 'invoiceFcy', label: 'Invoice value in foreign currency', value: '10,000', type: 'amount' })}
     ${field({ id: 'rate', label: 'Customs exchange rate (NPR per unit)', value: '136.50', hint: 'The rate the customs office used on the declaration.' })}
+    <div class="btn-row"><select class="input" id="fxCur" aria-label="Invoice currency" style="max-width:9rem"><option>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>CNY</option><option>JPY</option><option>AED</option><option>THB</option></select><button class="btn" type="button" id="fxUse">Use today's NRB selling rate</button></div>
+    <span class="xsmall muted" id="fxMsg"></span>
     ${field({ id: 'freight', label: 'Freight up to the Nepal border (NPR)', value: '45,000' })}
     ${field({ id: 'insurance', label: 'Insurance up to the border (NPR)', value: '5,000' })}
     ${field({ id: 'otherCv', label: 'Other costs in the customs value (NPR)', value: '0', hint: 'Loading, commissions or royalties the customs office added.' })}
@@ -55,7 +57,25 @@ export function render() {
       inputs,
       sourceNote: 'Customs Act 2082, section 12 (order of charge) and section 9 (other taxes collected at customs). VAT Act 2052. Rates differ by HS code and year: take them from the declaration or the current Customs Tariff. Charges after clearance are added to inventory cost under NAS 2 when they bring the goods to their present location.',
     }),
-    mount: (root) => wire(root, compute),
+    mount(root) {
+      const run = wire(root, compute);
+      const onClick = async (e) => {
+        if (!e.target.closest('#fxUse')) return;
+        const msg = root.querySelector('#fxMsg');
+        msg.textContent = 'Fetching from NRB.';
+        try {
+          const { loadForex } = await import('../lib/forex.js');
+          const fx = await loadForex();
+          const r = fx.rates.find((x) => x.iso === root.querySelector('#fxCur').value);
+          if (!r) throw new Error('That currency is not in the NRB list today.');
+          root.querySelector('#rate').value = (r.sell / r.unit).toFixed(4);
+          msg.textContent = `NRB selling rate of ${fx.date}${fx.stale ? ' (saved, offline)' : ''}. Customs may notify its own rate; use the declaration figure when you have it.`;
+          run();
+        } catch (err) { msg.textContent = err.message; }
+      };
+      root.addEventListener('click', onClick);
+      return () => root.removeEventListener('click', onClick);
+    },
   };
 }
 

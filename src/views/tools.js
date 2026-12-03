@@ -34,6 +34,8 @@ const LOADERS = {
   valuation: () => import('../tools/valuation.js'),
   projection: () => import('../tools/projection.js'),
   loan: () => import('../tools/loan.js'),
+  forex: () => import('../tools/forex.js'),
+  calc: () => import('../tools/calc.js'),
 };
 
 export async function render({ params }) {

@@ -14,7 +14,7 @@ const TABS = [
   { href: '#/', label: 'Home', icon: 'House', match: (p) => p === '/' },
   { href: '#/library', label: 'Library', icon: 'Library', match: (p) => /^\/(library|m\/|a\/|saved)/.test(p) },
   { href: '#/tools', label: 'Tools', icon: 'Wrench', match: (p) => p.startsWith('/tools') },
-  { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines|notebook)/.test(p) },
+  { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines|notebook|bills|messages|comply)/.test(p) },
   { href: '#/search', label: 'Search', icon: 'Search', match: (p) => p.startsWith('/search') },
 ];
 
@@ -33,8 +33,14 @@ export function renderShell(root) {
         ${sideLink('#/tools', 'Wrench', 'Tools', '/tools')}
         ${sideLink('#/work', 'ListTodo', 'Work', '/work')}
         ${sideLink('#/notebook', 'NotebookPen', 'Diary and notebook', '/notebook')}
+        ${sideLink('#/bills', 'Receipt', 'Fee bills', '/bills')}
+        ${sideLink('#/messages', 'MessageSquareText', 'Client messages', '/messages')}
+        ${sideLink('#/comply', 'Route', 'Compliance finder', '/comply')}
         ${sideLink('#/deadlines', 'CalendarClock', 'Deadlines', '/deadlines')}
         ${sideLink('#/saved', 'Bookmark', 'Bookmarks and notes', '/saved')}
+        ${sideLink('#/ai', 'MessageSquareText', 'AI assistants', '/ai')}
+        ${sideLink('#/learn', 'GraduationCap', 'Learning hub', '/learn')}
+        ${sideLink('#/glossary', 'Languages', 'Glossary', '/glossary')}
         ${sideLink('#/links', 'Link', 'Important links', '/links')}
         ${sideLink('#/services', 'BriefcaseBusiness', 'Our services', '/services')}
       </div>
