@@ -86,7 +86,8 @@ function privateTab(s) {
       ${row("Father's name", p.fatherName)}${row("Mother's name", p.motherName)}${row('Marital status', p.maritalStatus)}
       ${row('Citizenship No.', p.citizenship && `${p.citizenship.number}, issued ${p.citizenship.issuedBs} BS, ${p.citizenship.issuedBy}`)}
       ${row('National ID (NIN)', p.nationalId && `${p.nationalId.number}, issued ${p.nationalId.issuedAd}`)}
-      ${row('Passport', p.passport && `${p.passport.number}, issued ${p.passport.issuedAd}, expires ${p.passport.expiryAd}`)}
+      ${row('Passport', p.passport && `${p.passport.number}, issued ${p.passport.issuedAd}, expires ${p.passport.expiryAd}${p.passport.issuedBy ? `, ${p.passport.issuedBy}` : ''}`)}
+      ${row('Previous passport', p.previousPassport && `${p.previousPassport.number}, issued ${p.previousPassport.issuedAd}, replaced`)}
       ${row('Ward business certificate', p.wardRegistration && `No. ${p.wardRegistration.certificate}, registered ${p.wardRegistration.registeredBs} BS`)}
       ${row('ICAN firm renewal', p.icanFirmRenewal && `FY ${p.icanFirmRenewal.fiscalYear}, valid to ${p.icanFirmRenewal.validUpto}, receipt ${p.icanFirmRenewal.receipt}`)}
     </div></div>

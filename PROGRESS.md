@@ -126,6 +126,10 @@ Pending: penalty coverage for remaining laws, costing guidance in practice form,
 Done: version tally (src/lib/release.js, version.json written at build and served by the dev server, never cached), instant navigation (prefetch on pointer and idle), smaller start bundle, My Firm (src/config/firm.js public details only, src/lib/renewals.js), private profile loaded from the gitignored file in the firm folder, Time tracker (store keys timelogs and timer), Drafts and letters (src/config/drafts.js), three articles. Quizzes dropped by the owner. Tests: 40.
 Pending: owner loads the private profile on each device; international knowledge hub (US, UAE, international auditing, law, tax, accounts, finance) when the owner asks.
 
+## v1.7.1, 3 December 2026 (17 Mangsir 2083)
+
+Done: new passport, visiting card and national ID read from the firm folder; private profile file updated (new passport, previous passport kept as replaced). Owner reloads the private file in My Firm on each device.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

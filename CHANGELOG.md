@@ -2,6 +2,13 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.7.1, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner added a new passport, the firm visiting card and the national ID card to the firm folder. The visiting card and national ID agree with what the app already holds. The new passport replaces the old one in the private profile file, so the expiry alert now follows the new passport. No identity numbers are in the public app.
+
+### Changed
+- My Firm, Private details: shows the passport's issuing office and the previous passport as replaced.
+
 ## v1.7.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for a faster app that opens every screen at once, the firm's website and details from the firm folder (information only, no images or PDFs), a section with everything about the owner and the firm, more practice features and knowledge, and a visible check that the app's version tallies with the version given in the chat. Quizzes were dropped at the owner's request. Identity numbers from the folder are kept out of the public app; they load from a private file on the owner's devices only.
