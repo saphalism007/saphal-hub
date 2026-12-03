@@ -9,8 +9,12 @@ import { articleList, moduleGrid, articleItem } from './_parts.js';
 import { VERSION_LINE } from '../components/shell.js';
 import { nextDeadlines, daysLeft } from '../lib/deadlines.js';
 import { todayView } from '../lib/work.js';
+import { renewalAlerts } from '../lib/renewals.js';
 
 const QUICK = [
+  { href: '#/firm', icon: 'Building2', label: 'My Firm' },
+  { href: '#/time', icon: 'Clock', label: 'Time' },
+  { href: '#/drafts', icon: 'FileText', label: 'Drafts' },
   { href: '#/tools/salary-tds', icon: 'Receipt', label: 'Salary TDS' },
   { href: '#/tools/vat-tds', icon: 'Percent', label: 'VAT and TDS' },
   { href: '#/tools/advance-tax', icon: 'Calculator', label: 'Advance tax' },
@@ -53,6 +57,9 @@ export function render() {
     </div>
     <button class="btn" type="button" data-action="open-search">${icon('Search')}Search the library</button>
   </section>
+
+  ${(() => { const al = renewalAlerts(s, now); return al.length ? `<a class="card card-pad callout-verify home-alert" href="#/firm?t=renewals"><strong>${icon('Bell')} Renewals need attention</strong>${al.map((r) => `<span class="small">${esc(r.title)}: ${esc(r.dueBs)}, ${r.left < 0 ? `${-r.left} days overdue` : r.left === 0 ? 'due today' : `${r.left} days left`}</span>`).join('')}</a>` : ''; })()}
+  ${s.timer ? `<a class="card card-pad home-alert" href="#/time"><strong>${icon('Clock')} Timer running</strong><span class="small">${esc(s.clients.find((c) => c.id === s.timer.clientId)?.name || 'Own work')}${s.timer.note ? `: ${esc(s.timer.note)}` : ''}, since ${esc(new Date(s.timer.start).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }))}</span></a>` : ''}
 
   <section class="section" style="margin-top:0">
     <div class="section-head"><h2 class="section-title">Today's work</h2><a href="#/work">Open Work</a></div>

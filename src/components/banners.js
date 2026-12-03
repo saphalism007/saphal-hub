@@ -1,5 +1,5 @@
 // "Update available" banner (service worker) and the one time "What's new" notice.
-import changelog from 'virtual:changelog';
+import release from 'virtual:version';
 import { store } from '../lib/store.js';
 import { icon } from '../lib/icons.js';
 import { esc } from '../lib/dom.js';
@@ -18,11 +18,13 @@ export function showUpdateBanner(onRefresh) {
   document.body.appendChild(el);
 }
 
-export function maybeShowWhatsNew() {
-  const current = changelog.version;
+export async function maybeShowWhatsNew() {
+  const current = release.version;
   const seen = store.get().lastSeenVersion;
+  if (seen === current) return;
   store.update((s) => { s.lastSeenVersion = current; });
-  if (!seen || seen === current) return; // first ever open, or nothing new
+  if (!seen) return; // first ever open
+  const { default: changelog } = await import('virtual:changelog');
   const entry = changelog.entries.find((e) => e.version === current);
   if (!entry) return;
   const d = document.createElement('dialog');

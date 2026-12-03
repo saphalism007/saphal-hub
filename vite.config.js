@@ -50,6 +50,8 @@ export default defineConfig({
         cacheId: `scil-v${pkg.version}`,
         cleanupOutdatedCaches: true,
         navigateFallback: 'index.html',
+        // version.json must always come from the network, so the tally shows the live release.
+        globIgnores: ['version.json'],
       },
       devOptions: { enabled: false },
     }),

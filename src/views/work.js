@@ -285,7 +285,7 @@ function clientScreen(s, c, now) {
         return ds.length ? `<ul class="card list">${ds.map((x) => `<li><a class="list-item" href="#/notebook/${esc(x.id)}"><span class="grow"><span class="t">${esc((x.title || x.body || 'Untitled').split('\n')[0].slice(0, 100))}</span><span class="s">${esc(x.kind === 'diary' ? bsOf(x.date) : `Note, edited ${formatBs(adToBs(new Date(x.updatedAt)))}`)}</span></span>${icon('ChevronRight', 'i chev')}</a></li>`).join('')}</ul>` : '<div class="card"><p class="empty">No diary entries or notes for this client yet.</p></div>'; })()}
     </section>
     <section class="section"><div class="section-head"><h2 class="section-title">Fee bills</h2>
-        <div class="btn-row"><a class="btn" href="#/bills/new?client=${esc(c.id)}">${icon('Receipt')}New bill</a><a class="btn btn-quiet" href="#/messages?client=${esc(c.id)}">${icon('MessageSquareText')}Message</a></div></div>
+        <div class="btn-row"><a class="btn" href="#/bills/new?client=${esc(c.id)}">${icon('Receipt')}New bill</a><a class="btn btn-quiet" href="#/messages?client=${esc(c.id)}">${icon('MessageSquareText')}Message</a><a class="btn btn-quiet" href="#/time?client=${esc(c.id)}">${icon('Clock')}Time</a><a class="btn btn-quiet" href="#/drafts?client=${esc(c.id)}">${icon('FileText')}Draft</a></div></div>
       ${(() => { const bs = (s.bills || []).filter((x) => x.clientId === c.id).sort((a, b) => String(b.date).localeCompare(String(a.date)));
         if (!bs.length) return '<div class="card"><p class="empty">No bills yet.</p></div>';
         const due = bs.reduce((n, x) => { const t = billTotals(x); return n + (t.status === 'draft' ? 0 : t.due); }, 0);

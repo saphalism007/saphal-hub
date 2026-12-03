@@ -2,6 +2,26 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.7.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for a faster app that opens every screen at once, the firm's website and details from the firm folder (information only, no images or PDFs), a section with everything about the owner and the firm, more practice features and knowledge, and a visible check that the app's version tallies with the version given in the chat. Quizzes were dropped at the owner's request. Identity numbers from the folder are kept out of the public app; they load from a private file on the owner's devices only.
+
+### Added
+- Version tally: the app compares its version with the live release and shows "Tallied with live" in the sidebar, the footer and Version history, with a Check again button. Each chat ends with the same version number.
+- My Firm: registrations (ICAN membership 2358, COP 1596, Firm No. 1421, PAN, ward registration), contact details with copy, share and save contact card, the firm website, the proprietor's profile from the CV, and a Renewals tab for COP, firm renewal, ward business tax, the firm's own return and any item of your own, with alerts on Home.
+- Private details: citizenship, national ID and passport details load from a private file kept on your devices and your own Google Drive only, never in the public app. The passport expiry joins the renewals.
+- Time: a one tap timer per client, time added by hand, last 7 days, unbilled time valued at your hourly rate, and Bill it to turn unbilled hours into a fee bill. Running timer shows on Home. Included in backups and sync.
+- Drafts and letters: engagement letter, management representation letter, balance and bank confirmations, board minute approving the accounts, AGM notice, auditor's consent, letter to the previous auditor and a return extension request, filled with the client and the firm, editable in place, printed on the firm letterhead where the letter is from the firm.
+- Time and Draft buttons on each client page; My Firm, Time and Drafts in the sidebar, Home and search.
+
+### Changed
+- Faster: screens load ahead when you point at or touch a link and in idle time after start, so a tap opens the screen at once. The start bundle is about 40 percent smaller (article metadata and the changelog load only when needed).
+
+### Content updated
+- New: Confirmations and written representations in practice (NSA 505 and 580).
+- New: Accepting a new audit client and the previous auditor.
+- New: Fees, time and billing for a small CA firm.
+
 ## v1.6.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for more features and knowledge, every GitHub project gathered in one place as study material, more Nepal specific help for advising clients, links that open Claude, ChatGPT, Gemini and NotebookLM on Apple devices, and a smart calculator with unit and currency converters. This release adds a Learning hub, an AI assistants page, a smart calculator and converter, live NRB exchange rates, a compliance finder, fee bills, client message templates in English and Nepali, and a Nepali and English glossary.

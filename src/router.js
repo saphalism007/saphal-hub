@@ -26,6 +26,7 @@ export function parse(hash = location.hash) {
 }
 
 export const navigate = (to) => { location.hash = to; };
+export const allRoutes = () => routes;
 export const currentRoute = () => current;
 
 export function startRouter(handler) {

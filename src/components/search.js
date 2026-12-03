@@ -116,3 +116,6 @@ export function openPalette() {
 }
 
 export { HINT as SEARCH_HINT };
+
+/** Builds the search pool and the full text index ahead of the first search. */
+export function warmSearch() { getSearch(); import('../lib/finder.js').then((f) => f.findAll('a')).catch(() => {}); }

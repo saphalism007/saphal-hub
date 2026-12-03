@@ -4,17 +4,16 @@ import { SITE } from '../config/site.js';
 import { icon } from '../lib/icons.js';
 import { esc, modVars } from '../lib/dom.js';
 import { formatBoth } from '../lib/nepali-date.js';
-import changelog from 'virtual:changelog';
+import release from 'virtual:version';
 
-export const VERSION = changelog.version;
-const latest = changelog.entries[0];
-export const VERSION_LINE = `v${VERSION}${latest?.date ? `, updated ${latest.date}` : ''}`;
+export const VERSION = release.version;
+export const VERSION_LINE = `v${VERSION}${release.date ? `, updated ${release.date}` : ''}`;
 
 const TABS = [
   { href: '#/', label: 'Home', icon: 'House', match: (p) => p === '/' },
   { href: '#/library', label: 'Library', icon: 'Library', match: (p) => /^\/(library|m\/|a\/|saved)/.test(p) },
   { href: '#/tools', label: 'Tools', icon: 'Wrench', match: (p) => p.startsWith('/tools') },
-  { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines|notebook|bills|messages|comply)/.test(p) },
+  { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines|notebook|bills|messages|comply|time|drafts)/.test(p) },
   { href: '#/search', label: 'Search', icon: 'Search', match: (p) => p.startsWith('/search') },
 ];
 
@@ -29,11 +28,14 @@ export function renderShell(root) {
       </a>
       <div class="side-group">
         ${sideLink('#/', 'House', 'Home', '/')}
+        ${sideLink('#/firm', 'Building2', 'My Firm', '/firm')}
         ${sideLink('#/library', 'Library', 'Library', '/library')}
         ${sideLink('#/tools', 'Wrench', 'Tools', '/tools')}
         ${sideLink('#/work', 'ListTodo', 'Work', '/work')}
         ${sideLink('#/notebook', 'NotebookPen', 'Diary and notebook', '/notebook')}
+        ${sideLink('#/time', 'Clock', 'Time', '/time')}
         ${sideLink('#/bills', 'Receipt', 'Fee bills', '/bills')}
+        ${sideLink('#/drafts', 'FileText', 'Drafts and letters', '/drafts')}
         ${sideLink('#/messages', 'MessageSquareText', 'Client messages', '/messages')}
         ${sideLink('#/comply', 'Route', 'Compliance finder', '/comply')}
         ${sideLink('#/deadlines', 'CalendarClock', 'Deadlines', '/deadlines')}
@@ -52,7 +54,7 @@ export function renderShell(root) {
         ${sideLink('#/settings', 'Settings', 'Settings', '/settings')}
         ${sideLink('#/versions', 'History', 'Version history', '/versions')}
       </div>
-      <div class="side-foot">${esc(VERSION_LINE)}</div>
+      <div class="side-foot"><a href="#/versions">${esc(VERSION_LINE)}</a><div class="tally" data-tally></div></div>
     </nav>
     <div class="main">
       <header class="topbar" id="topbar">
@@ -67,7 +69,7 @@ export function renderShell(root) {
       <main id="main" tabindex="-1"></main>
       <footer class="app-footer">
         <span>${esc(SITE.appName)}, ${esc(SITE.subtitle)}</span>
-        <span><a href="#/versions">${esc(VERSION_LINE)}</a></span>
+        <span><a href="#/versions">${esc(VERSION_LINE)}</a> <span class="tally" data-tally></span></span>
         <span>Reference material, not professional advice.</span>
       </footer>
     </div>

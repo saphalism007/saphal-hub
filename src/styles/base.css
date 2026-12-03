@@ -215,3 +215,12 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Taps act at once: no double tap zoom delay, no grey flash */
+html { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, select { touch-action: manipulation; }
+.tally { display: inline-block; font-size: 11px; margin-top: 4px; }
+.tally[data-status="tallied"] { color: var(--good); }
+.tally[data-status="behind"] { color: var(--warn); }
+.tally-card.is-tallied { border-left: 3px solid var(--good); }
+.tally-card.is-behind { border-left: 3px solid var(--warn); }

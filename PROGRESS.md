@@ -121,6 +121,11 @@ Pending: penalty coverage for remaining laws, costing guidance in practice form,
 Done: Learning hub (src/config/github.js), AI assistants page, smart calculator and converter (src/lib/calc.js, units.js, words.js), live NRB rates (src/lib/forex.js, cache key scil.fx, outside the backup), compliance finder (src/lib/comply.js), fee bills (store key bills, merged and synced), client messages, glossary. Tests: 37.
 Pending: penalty coverage for remaining laws, costing guidance in practice form, more sector guides, Obsidian vault review, real device check of AI app links and Viber/SMS links on iPhone.
 
+## v1.7.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: version tally (src/lib/release.js, version.json written at build and served by the dev server, never cached), instant navigation (prefetch on pointer and idle), smaller start bundle, My Firm (src/config/firm.js public details only, src/lib/renewals.js), private profile loaded from the gitignored file in the firm folder, Time tracker (store keys timelogs and timer), Drafts and letters (src/config/drafts.js), three articles. Quizzes dropped by the owner. Tests: 40.
+Pending: owner loads the private profile on each device; international knowledge hub (US, UAE, international auditing, law, tax, accounts, finance) when the owner asks.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
@@ -214,3 +219,8 @@ Pending: penalty coverage for remaining laws, costing guidance in practice form,
 64. Customary units in the converter: tola 11.6638 g, dharni 2.3943 kg (12 pau), mana and pathi volumes, haat 18 inches. Land relations (ropani 5,476 sq ft, bigha 72,900 sq ft) follow the Survey Department.
 65. Compliance finder: proprietorship audit limits, labour audit period, local business tax renewal timing and the VAT registration thresholds it reads from rates.js.
 66. Fee bill TDS note: 1.5 percent for a VAT registered firm and 15 percent otherwise on service fees under section 88; confirm against the current Finance Act each year.
+67. Ward business registration renewal window and the 15 percent fine after Ashadh end (Lalitpur Metropolitan City, Ward 8).
+68. ICAN COP and firm renewal cycle and due dates (Ashadh end), and the firm renewal recorded up to 16 July 2027.
+69. Income tax return extension: current procedure and period on the IRD portal (used in the Drafts extension letter).
+70. Companies Act 2063 section for appointment of the auditor and the first auditor (client acceptance article).
+71. VAT registration threshold for services used in the fees and billing article.

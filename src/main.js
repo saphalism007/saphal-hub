@@ -5,9 +5,8 @@ import './styles/article.css';
 import './styles/print.css';
 
 import { renderShell, markActive, setTitle } from './components/shell.js';
-import { openPalette } from './components/search.js';
 import { showUpdateBanner, maybeShowWhatsNew } from './components/banners.js';
-import { route, startRouter } from './router.js';
+import { route, startRouter, parse, allRoutes } from './router.js';
 import { store } from './lib/store.js';
 import { moduleById } from './config/modules.js';
 import { getMeta } from './lib/content.js';
@@ -30,6 +29,9 @@ route('/search', () => import('./views/search.js'));
 route('/saved', () => import('./views/saved.js'));
 route('/notebook', () => import('./views/notebook.js'));
 route('/notebook/:id', () => import('./views/notebook.js'));
+route('/firm', () => import('./views/firm.js'));
+route('/time', () => import('./views/time.js'));
+route('/drafts', () => import('./views/drafts.js'));
 route('/bills', () => import('./views/bills.js'));
 route('/bills/:id', () => import('./views/bills.js'));
 route('/messages', () => import('./views/messages.js'));
@@ -74,12 +76,40 @@ startRouter(async (r) => {
 });
 
 // Cmd+K or Ctrl+K opens search everywhere; "/" too when not typing.
+// Search loads on first use and is warmed while the app is idle.
+const openPalette = () => import('./components/search.js').then((m) => m.openPalette());
 document.addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); }
   else if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) { e.preventDefault(); openPalette(); }
 });
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-action="open-search"]')) openPalette();
+});
+
+// Instant opening: a link starts loading its screen the moment a finger or pointer touches it (before the
+// click fires), and every screen is fetched once the app is idle, so taps open with no wait.
+const warm = (href) => { if (!href?.startsWith('#/')) return; const r = parse(href); r.load?.().catch(() => {}); };
+const onIntent = (e) => warm(e.target.closest?.('a[href^="#/"]')?.getAttribute('href'));
+document.addEventListener('pointerdown', onIntent, { passive: true });
+document.addEventListener('mouseover', onIntent, { passive: true });
+document.addEventListener('focusin', onIntent);
+const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
+idle(() => {
+  allRoutes().forEach((r, i) => setTimeout(() => r.load?.().catch(() => {}), i * 40));
+  setTimeout(() => import('./components/search.js').then((m) => m.warmSearch?.()), 1500);
+});
+
+// Version tally with the live release, at start and whenever the app comes back to the front.
+import('./lib/release.js').then(({ checkRelease, onRelease, releaseState, tallyText }) => {
+  const paint = (s) => document.querySelectorAll('[data-tally]').forEach((el) => {
+    el.textContent = s.status === 'tallied' ? 'Tallied with live' : s.status === 'behind' ? `v${s.live} live, refresh` : '';
+    el.title = tallyText(s);
+    el.dataset.status = s.status;
+  });
+  paint(releaseState());
+  onRelease(paint);
+  checkRelease();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkRelease(); });
 });
 
 // Theme follows the system unless overridden in Settings.

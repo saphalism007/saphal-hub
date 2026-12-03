@@ -17,7 +17,7 @@ import { SEARCH_OPTIONS } from '../src/lib/search-options.js';
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, 'content');
-const IDS = ['virtual:content-manifest', 'virtual:search-index', 'virtual:changelog'];
+const IDS = ['virtual:content-manifest', 'virtual:search-index', 'virtual:changelog', 'virtual:version'];
 
 export const slugify = (s) =>
   String(s).toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9\s]/g, '').trim().replace(/\s+/g, '-').slice(0, 64);
@@ -160,7 +160,8 @@ export default function contentPlugin() {
     },
     load(id) {
       if (id === '\0virtual:content-manifest') {
-        const list = allArticles().map((a) => ({ ...a.meta, headings: a.toc.filter((h) => h.level === 2).map((h) => h.text) }));
+        // Kept small because it loads with the app: related, penalties and sources travel with each article body.
+        const list = allArticles().map((a) => { const { related, penalties, sources, ...m } = a.meta; return m; });
         return `export default ${JSON.stringify(list)};`;
       }
       if (id === '\0virtual:search-index') {
@@ -169,14 +170,31 @@ export default function contentPlugin() {
       if (id === '\0virtual:changelog') {
         return `export default ${JSON.stringify(parseChangelog())};`;
       }
+      if (id === '\0virtual:version') {
+        const c = parseChangelog();
+        return `export default ${JSON.stringify({ version: c.version, date: c.entries[0]?.version === c.version ? c.entries[0].date : '' })};`;
+      }
+    },
+    // version.json: the live site's release, read by every installed copy to show whether it is tallied.
+    generateBundle() {
+      const c = parseChangelog();
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ version: c.version, date: c.entries[0]?.date || '', builtAt: new Date().toISOString() }) });
     },
     transform(code, id) {
       if (!id.endsWith('.md') || !id.startsWith(CONTENT)) return;
       const a = parseArticle(id.split('?')[0]);
-      return { code: `export default ${JSON.stringify({ html: a.html, toc: a.toc })};`, map: null };
+      return { code: `export default ${JSON.stringify({ html: a.html, toc: a.toc, related: a.meta.related || [], penalties: a.meta.penalties || [], sources: a.meta.sources || [] })};`, map: null };
     },
     configureServer(s) {
       server = s;
+      // The dev server answers version.json too, so the tally also works when testing over Wi Fi.
+      s.middlewares.use((req, res, next) => {
+        if (!req.url || !/\/version\.json(\?|$)/.test(req.url)) return next();
+        const c = parseChangelog();
+        res.setHeader('Content-Type', 'application/json');
+        res.setHeader('Cache-Control', 'no-store');
+        res.end(JSON.stringify({ version: c.version, date: c.entries[0]?.date || '', builtAt: 'dev' }));
+      });
       const reload = (file) => {
         if (!file.startsWith(CONTENT) && !file.endsWith('CHANGELOG.md') && !file.endsWith('package.json')) return;
         for (const v of IDS) {

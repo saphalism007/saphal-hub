@@ -467,3 +467,30 @@ a.chip { text-decoration: none; color: var(--ink-2); display: inline-flex; align
   body:has(#b-doc) .page-head { display: none; }
 }
 @media (max-width: 480px) { .bill-item { grid-template-columns: 1fr 6.5rem 44px; } }
+
+/* My Firm */
+.firm-card { display: flex; gap: var(--s-3); align-items: center; }
+.firm-name { font-family: ui-serif, Georgia, serif; font-size: 1.25rem; font-weight: 600; color: var(--ink); }
+.cv-points { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.rn-overdue .t, .rn-soon .t { color: var(--warn); }
+.rn-done .t { color: var(--ink-3); text-decoration: line-through; }
+.home-alert { display: grid; gap: 4px; margin-bottom: var(--s-3); color: inherit; text-decoration: none; }
+.home-alert strong { display: inline-flex; gap: 6px; align-items: center; }
+.home-alert svg { width: 16px; height: 16px; }
+
+/* Time */
+.tm-clock { font-size: clamp(2.2rem, 9vw, 3.2rem); font-weight: 600; text-align: center; letter-spacing: .04em; }
+.tm-timer.is-running { border-color: var(--good); }
+.tm-timer.is-running .tm-clock { color: var(--good); }
+.tm-go { justify-content: center; min-height: 52px; }
+.tm-day { margin-bottom: var(--s-2); display: grid; gap: 6px; }
+
+/* Drafts */
+.draft-doc { line-height: 1.65; max-width: 760px; outline: none; }
+.draft-doc:focus { border-color: var(--line-strong); }
+.draft-doc p { margin: 0 0 .9em; }
+.draft-lh { display: flex; gap: var(--s-2); align-items: center; border-bottom: 1px solid var(--line); padding-bottom: var(--s-2); margin-bottom: var(--s-2); }
+@media print {
+  .draft-doc { border: 0; box-shadow: none; padding: 0; max-width: none; }
+  body:has(#df-doc) .page-head { display: none; }
+}

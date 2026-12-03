@@ -12,6 +12,7 @@ import { SERVICES } from '../config/services.js';
 import { RATES } from '../config/rates.js';
 import { LEARN_ITEMS } from '../config/github.js';
 import { GLOSSARY } from '../config/glossary.js';
+import { REGISTRATIONS, FIRM } from '../config/firm.js';
 import { store } from './store.js';
 
 export const KINDS = [
@@ -29,7 +30,7 @@ const PAGES = [
   ['Work: Today', '#/work', 'to do daily list reminders'], ['Work: Tasks', '#/work?v=tasks', 'all tasks'], ['Work: Clients', '#/work?v=clients', 'client list'],
   ['Work: Checklists', '#/work?v=templates', 'templates compliance checklist'], ['Deadlines', '#/deadlines', 'due dates statutory compliance calendar'],
   ['Diary', '#/notebook', 'daily diary journal fiscal year month day'], ['Notebook', '#/notebook?v=notes', 'folders files notes'],
-  ['Bookmarks and notes', '#/saved', 'saved highlights'], ['Fee bills', '#/bills', 'invoice fee note billing outstanding receivable payment'], ['Client messages', '#/messages', 'templates reminder viber whatsapp sms email nepali document request'], ['Glossary', '#/glossary', 'nepali english terms words meaning dictionary tax legal'], ['Compliance finder', '#/comply', 'which compliances apply wizard client duties obligations checklist new client'], ['AI assistants', '#/ai', 'claude chatgpt gemini notebooklm notebook lm ask ai chat openai google anthropic'], ['Learning hub', '#/learn', 'github projects study apps education saphal'], ['Important links', '#/links', 'ird ocr websites official'], ['Our services', '#/services', 'firm services contact'],
+  ['Bookmarks and notes', '#/saved', 'saved highlights'], ['My Firm', '#/firm', 'my firm profile cv registration renewal cop membership pan website casaphalmaharjan contact card passport citizenship private'], ['Time', '#/time', 'timer time tracking hours billable timesheet'], ['Drafts and letters', '#/drafts', 'engagement letter representation letter board minute agm notice confirmation consent letter template draft'], ['Fee bills', '#/bills', 'invoice fee note billing outstanding receivable payment'], ['Client messages', '#/messages', 'templates reminder viber whatsapp sms email nepali document request'], ['Glossary', '#/glossary', 'nepali english terms words meaning dictionary tax legal'], ['Compliance finder', '#/comply', 'which compliances apply wizard client duties obligations checklist new client'], ['AI assistants', '#/ai', 'claude chatgpt gemini notebooklm notebook lm ask ai chat openai google anthropic'], ['Learning hub', '#/learn', 'github projects study apps education saphal'], ['Important links', '#/links', 'ird ocr websites official'], ['Our services', '#/services', 'firm services contact'],
   ['Settings', '#/settings', 'backup sync google drive theme text size team'], ['Version history', '#/versions', 'changelog what is new updates'],
   ['Search', '#/search', 'find'],
 ];
@@ -63,6 +64,7 @@ function buildStatic() {
   for (const c of COMPLIANCES) out.push({ kind: 'compliance', id: `d-${c.id}`, title: c.label, sub: 'Statutory deadline', href: '#/deadlines', keys: `${c.short} due date` });
   for (const g of LINK_GROUPS) for (const [name, url, note] of g.links) out.push({ kind: 'link', id: `l-${url}`, title: name, sub: note, href: url, external: true, keys: `${g.title} ${url}` });
   for (const x of LEARN_ITEMS) out.push({ kind: 'link', id: `gh-${x.repo}`, title: x.name, sub: x.note, href: x.site || x.source, external: true, keys: `github learning hub study ${x.tags} ${x.repo}` });
+  for (const r of REGISTRATIONS) out.push({ kind: 'page', id: `fr-${r.label}`, title: `My Firm: ${r.label} ${r.value}`, sub: r.detail, href: '#/firm', keys: `firm my registration ican cop membership pan ward ${FIRM.name}` });
   for (const g of GLOSSARY) for (const [np, en, note] of g.terms) out.push({ kind: 'page', id: `gl-${np}`, title: `${en} (${np})`, sub: `Glossary, ${g.title}${note ? `. ${note}` : ''}`, href: '#/glossary', keys: `glossary nepali ${np}` });
   for (const g of SERVICES) out.push({ kind: 'page', id: `sv-${g.heading}`, title: `Service: ${g.heading}`, sub: g.items.join(', '), href: '#/services', keys: 'services firm' });
   for (const [title, href, keys] of PAGES) out.push({ kind: 'page', id: `pg-${href}`, title, sub: '', href, keys });
