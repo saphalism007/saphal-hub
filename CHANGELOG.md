@@ -2,6 +2,14 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.15.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for more Nepal features within the remaining session limit. Two more document checklists were added.
+
+### Added
+- Document checklist: individual income tax return, from salary and TDS certificates to insurance and CIT receipts.
+- Document checklist: business bank loan application, with tax clearance, projections, collateral papers and KYC (marked Verify).
+
 ## v1.14.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for more small features within the remaining session limit. Two more document checklists were added.

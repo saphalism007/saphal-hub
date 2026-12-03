@@ -318,6 +318,38 @@ export const DOC_LISTS = [
     tips: ['Use the Foreign branch tax calculator for the amounts.', 'Keep every inflow and approval paper in one file from day one.'],
   },
   {
+    id: 'itr-ind', group: 'annual', title: 'Individual income tax return (D-01 or D-02)', office: 'IRD taxpayer portal', article: 'tax/online-filing/03-income-tax-return',
+    docs: [
+      ['pan', 'Personal PAN and IRD portal login'],
+      ['sal', 'Salary certificates and TDS certificates from every employer'],
+      ['biz', 'Income and expense records, or accounts, for business or profession'],
+      ['rent', 'Rent agreements and rent received, with TDS deducted by tenants'],
+      ['int', 'Bank interest and dividend statements (final withholding, for disclosure)'],
+      ['ret', 'CIT, SSF and provident fund contribution statements'],
+      ['ins', 'Life, health and house insurance premium receipts'],
+      ['edu', 'Children\'s tuition fee receipts'],
+      ['adv', 'Advance tax payment vouchers'],
+      ['prev', 'Last year\'s return and any assessment order'],
+    ],
+    tips: ['An employee with only one employer\'s salary and TDS deducted need not file; anyone with other income should.', 'File by Ashwin end, or apply for extension before the due date.'],
+  },
+  {
+    id: 'loan', group: 'annual', title: 'Bank loan application (business)', office: 'Bank or financial institution', verify: true,
+    docs: [
+      ['app', 'Loan application in the bank\'s format'],
+      ['reg', 'Registration certificate, MoA and AoA or firm certificate, PAN and VAT certificates'],
+      ['fs', 'Audited financial statements for the last three years with tax returns'],
+      ['tcc', 'Tax clearance certificate for the latest year'],
+      ['proj', 'Projected financial statements, cash flow and DSCR'],
+      ['res', 'Board resolution to borrow and to mortgage assets'],
+      ['kyc', 'KYC of directors, shareholders above the bank\'s threshold and guarantors'],
+      ['col', 'Collateral papers: lalpurja, blueprint, tax receipt, valuation report'],
+      ['ward', 'Current ward registration and business licence renewals'],
+      ['bank', 'Bank statements of existing accounts for 6 to 12 months'],
+    ],
+    tips: ['Use the Projection and DSCR tool for the projections.', 'Check the Credit Information Bureau record of the business and directors before applying.'],
+  },
+  {
     id: 'renew', group: 'annual', title: 'Yearly renewals', office: 'Various', article: 'law/lifecycle/04-annual-and-event-compliance',
     docs: [
       ['ward', 'Ward registration renewal with business tax'],
