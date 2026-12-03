@@ -224,3 +224,6 @@ a, button, summary, label, select { touch-action: manipulation; }
 .tally[data-status="behind"] { color: var(--warn); }
 .tally-card.is-tallied { border-left: 3px solid var(--good); }
 .tally-card.is-behind { border-left: 3px solid var(--warn); }
+
+/* Taps respond at once: no double tap zoom delay on links and buttons, no grey flash on iOS */
+a, button, .chip, .list-item, .side-link, label, select, input[type="checkbox"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }

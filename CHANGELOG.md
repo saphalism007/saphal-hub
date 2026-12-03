@@ -2,6 +2,14 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.19.1, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for every tap to feel instant and the app to open without lag.
+
+### Changed
+- The most used screens (Library, Tools, Work, Search, Deadlines, articles, All features, Document checklists, Foreign clients) load quietly in the background once the app is idle, so the first tap on each opens at once.
+- Taps respond immediately on phones and tablets, with no double tap zoom delay or grey flash.
+
 ## v1.19.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: One more checklist within the remaining session limit.
