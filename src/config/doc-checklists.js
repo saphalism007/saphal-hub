@@ -118,6 +118,34 @@ export const DOC_LISTS = [
   },
 
   {
+    id: 'fx-kyc', group: 'open', title: 'Onboard a foreign client (KYC)', office: 'Our firm, before accepting the engagement', article: 'inbound/serve/01-running-foreign-client-engagements',
+    docs: [
+      ['inc', 'Certificate of incorporation and current extract from the home registry'],
+      ['moa', 'Memorandum and articles, or the equivalent constitution'],
+      ['own', 'Shareholding chart up to the ultimate beneficial owners'],
+      ['ubo', 'Passports and addresses of beneficial owners and directors'],
+      ['sign', 'Passport and authority of the person who will sign in Nepal'],
+      ['funds', 'Source of funds for the Nepal set up'],
+      ['acc', 'Latest audited financial statements of the parent'],
+      ['trc', 'Tax residence certificate, if treaty relief will be claimed'],
+      ['eng', 'Signed engagement letter with scope, fees and who bears taxes'],
+    ],
+    tips: ['Screen the owners and directors against sanctions lists before accepting.', 'Use the Foreign clients desk to send the client brief with this list.'],
+  },
+  {
+    id: 'fx-staff', group: 'reg', title: 'Work permit and visa for foreign staff', office: 'Department of Labour, then Department of Immigration', article: 'inbound/law/02-foreign-staff-work-permit-visa-and-tax', verify: true,
+    docs: [
+      ['reg', 'Branch or company registration certificate and PAN'],
+      ['pass', 'Employee passport and photos'],
+      ['qual', 'Qualification and experience certificates'],
+      ['cont', 'Employment contract or assignment letter with pay'],
+      ['need', 'Letter explaining why the skill is needed and not available locally'],
+      ['tax', 'Tax clearance or TDS record for renewals'],
+      ['visa', 'Non tourist visa application after the work permit'],
+    ],
+    tips: ['Track each permit and visa expiry in Deadlines.', 'Count days in Nepal for the 183 day residence test.'],
+  },
+  {
     id: 'pan', group: 'reg', title: 'PAN registration (company or firm)', office: 'IRD taxpayer portal, then the tax office', article: 'law/lifecycle/02-registrations-ocr-pan-vat-ward-industry-ssf',
     docs: [
       ['cert', 'Registration certificate (OCR or firm)'],

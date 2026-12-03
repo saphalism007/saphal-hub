@@ -2,6 +2,14 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.13.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for a few small features within the remaining session limit. Two document checklists were added for foreign client work.
+
+### Added
+- Document checklist: onboard a foreign client (KYC), from incorporation papers to beneficial owners, source of funds and the engagement letter.
+- Document checklist: work permit and visa for foreign staff (marked Verify).
+
 ## v1.12.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner is being approached by companies from China, India, the UK, the US, Australia, the UAE, Saudi Arabia, Japan and elsewhere that want to open a branch office in Nepal, and asked for a knowledge hub to guide them on company law, tax, TDS, accounting and bookkeeping, as part of plans to take the firm international. The app now has a Foreign Clients in Nepal module, a Foreign clients desk with country profiles and a client brief, and two calculators. Company law points are taken from Companies Act sections 154 to 157 as set out in the ICAN material; treaty points from the ICAN Advanced Taxation text. Items that could not be confirmed from an official source are marked Verify.

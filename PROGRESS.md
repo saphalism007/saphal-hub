@@ -156,6 +156,10 @@ Pending: same as v1.10.0, plus a Nepali version of the client request messages f
 Done: Foreign Clients in Nepal module (content/inbound, 13 articles); Foreign clients desk (src/config/countries.js, src/views/foreign.js, #/foreign); branch tax and foreign payment tools; nonResident block in rates.js. Tests: 68.
 Pending: read the treaty texts from IRD and add each treaty's PE periods and royalty and technical fee articles to the country profiles; confirm the OCR branch and liaison fees and the attestation chain; a Chinese and Japanese language version of the client brief if the owner wants it.
 
+## v1.13.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: two document checklists for foreign clients (KYC onboarding, foreign staff work permit). Tests: 68.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
