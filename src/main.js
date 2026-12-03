@@ -121,8 +121,23 @@ import('./lib/release.js').then(({ checkRelease, onRelease, releaseState, tallyT
     el.title = tallyText(s);
     el.dataset.status = s.status;
   });
-  paint(releaseState());
-  onRelease(paint);
+  const upd = () => document.querySelectorAll('[data-action="update"]').forEach((b) => {
+    const s = releaseState(); const on = s.status === 'behind';
+    b.classList.toggle('has-update', on);
+    b.setAttribute('aria-label', on ? `Update to v${s.live}` : 'Check for update'); b.title = b.getAttribute('aria-label');
+  });
+  paint(releaseState()); upd();
+  onRelease(paint); onRelease(upd);
+  // The update button in the top bar: installs the live release when it is newer, otherwise says so.
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-action="update"]'); if (!b || b.classList.contains('spin')) return;
+    b.classList.add('spin');
+    const s = await checkRelease();
+    const { toast } = await import('./lib/dom.js');
+    if (s.status === 'behind') { toast(`Updating to v${s.live}`); (await import('./lib/updater.js')).updateNow(); return; }
+    b.classList.remove('spin');
+    toast(s.status === 'tallied' ? `You have the latest version, v${s.local}` : s.status === 'ahead' ? `This copy v${s.local} is newer than the live site` : 'Could not reach the live site. Check the connection.');
+  });
   checkRelease();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkRelease(); });
 });

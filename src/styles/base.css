@@ -94,6 +94,13 @@ svg.i { width: 20px; height: 20px; flex: none; stroke-width: 1.75; }
 }
 .icon-btn:hover { background: var(--surface-sunk); color: var(--ink); }
 .icon-btn[aria-pressed="true"] { color: var(--accent-ink); }
+.topbar .icon-btn[aria-current="page"] { color: var(--nav-solid-ink); background: var(--nav-solid); }
+.update-btn { position: relative; }
+.update-btn.has-update { color: var(--accent-ink); }
+.update-btn.has-update::after { content: ""; position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-400); box-shadow: 0 0 0 2px var(--surface); }
+.update-btn.spin svg { animation: upd-spin 0.9s linear infinite; }
+@keyframes upd-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .update-btn.spin svg { animation: none; } }
 
 .search-trigger {
   display: none;
@@ -134,8 +141,12 @@ kbd {
   min-height: 44px; text-decoration: none; color: var(--ink-3);
   font-size: 10.5px; font-weight: 500; letter-spacing: 0.01em;
 }
-.tabbar a svg { width: 24px; height: 24px; }
-.tabbar a[aria-current="page"] { color: var(--brand-ink); }
+.tabbar a svg { width: 22px; height: 22px; }
+.tabbar a { position: relative; transition: color var(--dur) var(--ease); }
+.tabbar a svg { padding: 3px 14px; box-sizing: content-box; border-radius: 999px; transition: background var(--dur) var(--ease); }
+.tabbar a[aria-current="page"] { color: var(--brand-ink); font-weight: 700; }
+.tabbar a[aria-current="page"] svg { background: var(--nav-solid); color: var(--nav-solid-ink); }
+.tabbar a[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 26%; right: 26%; height: 3px; border-radius: 0 0 3px 3px; background: var(--gold-400); }
 
 /* ---------- Sidebar (iPad landscape, Mac) ---------- */
 
@@ -189,8 +200,9 @@ kbd {
 .side-link svg { width: 18px; height: 18px; color: var(--ink-3); }
 .side-link .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mod); flex: none; margin: 0 5px; }
 .side-link:hover { background: var(--surface-sunk); color: var(--ink); }
-.side-link[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); }
-.side-link[aria-current="page"] svg { color: var(--brand-ink); }
+.side-link[aria-current="page"] { background: var(--nav-solid); color: var(--nav-solid-ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--gold-400), var(--shadow-1); }
+.side-link[aria-current="page"] svg { color: var(--nav-solid-ink); }
+.side-link[aria-current="page"]:hover { background: var(--nav-solid); color: var(--nav-solid-ink); }
 .side-link .soon { margin-left: auto; font-size: 11px; color: var(--ink-3); font-weight: 400; }
 .side-foot { margin-top: auto; padding: var(--s-4) var(--s-3) 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
 .side-foot a { color: var(--ink-3); }
@@ -227,3 +239,8 @@ a, button, summary, label, select { touch-action: manipulation; }
 
 /* Taps respond at once: no double tap zoom delay on links and buttons, no grey flash on iOS */
 a, button, .chip, .list-item, .side-link, label, select, input[type="checkbox"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* The screen you are on: solid navy in light, pale blue in dark. */
+:root { --nav-solid: var(--navy-900); --nav-solid-ink: var(--cream); }
+:root[data-theme="dark"] { --nav-solid: #a9c3e0; --nav-solid-ink: var(--navy-950); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nav-solid: #a9c3e0; --nav-solid-ink: var(--navy-950); } }

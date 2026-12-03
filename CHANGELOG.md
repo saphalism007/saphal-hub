@@ -2,6 +2,18 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.22.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The screen you are on is now clearly highlighted everywhere, and an update button sits in the top bar on every screen.
+
+### Added
+- Update button in the top bar on phone, iPad and Mac. A gold dot shows when a newer version is live; one tap installs it, otherwise it confirms the version you have.
+
+### Changed
+- Current place highlighted clearly: the sidebar link is filled in navy with a gold edge (pale blue in dark mode), the phone tab has a filled pill behind its icon, a gold bar and bold label, and Settings and Bookmarks in the top bar light up when open.
+- Phone tabs now light up for every screen: Library for glossary, links and learning; Tools for AI, Obsidian and services; Work for My Firm.
+- The sidebar scrolls to keep the highlighted link in view.
+
 ## v1.21.1, 3 December 2026 (17 Mangsir 2083)
 
 Summary: New releases were not reaching the app opened from the Home Screen, and no update button showed. The app now checks for updates whenever it comes back to the front and every 15 minutes, and offers an Update now button as soon as the live site has a newer version.

@@ -204,6 +204,10 @@ Done: BS first dates everywhere with AD after, BS readout under date pickers, Ob
 
 Done: reliable updates for the Home Screen app (check on resume and every 15 minutes, Update now banner driven by version.json, one tap install). Verify on iPhone and iPad after the next release that the banner appears.
 
+## v1.22.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: strong highlight of the current screen in sidebar, tab bar and top bar; update button in the top bar. Tests: 71.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

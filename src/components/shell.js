@@ -12,9 +12,9 @@ export const VERSION_LINE = `v${VERSION}${release.date ? `, updated ${release.da
 
 const TABS = [
   { href: '#/', label: 'Home', icon: 'House', match: (p) => p === '/' },
-  { href: '#/library', label: 'Library', icon: 'Library', match: (p) => /^\/(library|m\/|a\/|saved|standards|acts)/.test(p) },
-  { href: '#/tools', label: 'Tools', icon: 'Wrench', match: (p) => /^\/(tools|journal|fines|checklists|features|foreign)/.test(p) },
-  { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines|notebook|bills|messages|comply|time|drafts|portfolio|routine|audit)/.test(p) },
+  { href: '#/library', label: 'Library', icon: 'Library', match: (p) => /^\/(library|m\/|a\/|saved|standards|acts|glossary|links|learn)/.test(p) },
+  { href: '#/tools', label: 'Tools', icon: 'Wrench', match: (p) => /^\/(tools|journal|fines|checklists|features|foreign|ai|obsidian|services)/.test(p) },
+  { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines|notebook|bills|messages|comply|time|drafts|portfolio|routine|audit|firm)/.test(p) },
   { href: '#/search', label: 'Search', icon: 'Search', match: (p) => p.startsWith('/search') },
 ];
 
@@ -48,8 +48,9 @@ export function renderShell(root) {
         <div class="topbar-title" id="topbar-title"></div>
         <div class="topbar-actions">
           <button class="search-trigger" type="button" data-action="open-search">${icon('Search')}<span>Search the library</span><kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd></button>
-          <a class="icon-btn only-phone" href="#/saved" aria-label="Bookmarks and notes">${icon('Bookmark')}</a>
-          <a class="icon-btn" href="#/settings" aria-label="Settings">${icon('Settings')}</a>
+          <button class="icon-btn update-btn" type="button" data-action="update" aria-label="Check for update" title="Check for update">${icon('RefreshCw')}</button>
+          <a class="icon-btn only-phone" href="#/saved" data-path="/saved" aria-label="Bookmarks and notes">${icon('Bookmark')}</a>
+          <a class="icon-btn" href="#/settings" data-path="/settings" aria-label="Settings">${icon('Settings')}</a>
         </div>
       </header>
       <main id="main" tabindex="-1"></main>
@@ -87,6 +88,12 @@ export function markActive(path) {
     a.toggleAttribute('aria-current', false);
     if (on) a.setAttribute('aria-current', 'page');
   });
+  document.querySelectorAll('.topbar .icon-btn[data-path]').forEach((a) => {
+    if (path === a.dataset.path) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  // Keep the highlighted sidebar link in view when the sidebar is long.
+  const cur = document.querySelector('.sidebar .side-link[aria-current="page"]');
+  if (cur) { const sb = cur.closest('.sidebar'); const r = cur.getBoundingClientRect(); const b = sb.getBoundingClientRect(); if (r.top < b.top || r.bottom > b.bottom) cur.scrollIntoView({ block: 'nearest' }); }
   TABS.forEach((t) => {
     const a = document.querySelector(`.tabbar a[data-tab="${t.label}"]`);
     if (t.match(path)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

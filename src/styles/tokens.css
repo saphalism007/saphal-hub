@@ -32,6 +32,7 @@
   --accent: var(--gold-500);
   --accent-ink: var(--gold-600);
   --accent-soft: #f7efdc;
+  --nav-on-bg: color-mix(in srgb, var(--brand-ink) 14%, transparent);
   --focus: #2d5680;
 
   --good: #3a6b23;
