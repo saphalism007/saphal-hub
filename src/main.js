@@ -41,6 +41,7 @@ route('/standards', () => import('./views/standards.js'));
 route('/acts', () => import('./views/acts.js'));
 route('/checklists', () => import('./views/checklists.js'));
 route('/features', () => import('./views/features.js'));
+route('/foreign', () => import('./views/foreign.js'));
 route('/fines', () => import('./views/fines.js'));
 route('/bills', () => import('./views/bills.js'));
 route('/bills/:id', () => import('./views/bills.js'));

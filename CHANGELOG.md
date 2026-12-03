@@ -2,6 +2,20 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.12.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner is being approached by companies from China, India, the UK, the US, Australia, the UAE, Saudi Arabia, Japan and elsewhere that want to open a branch office in Nepal, and asked for a knowledge hub to guide them on company law, tax, TDS, accounting and bookkeeping, as part of plans to take the firm international. The app now has a Foreign Clients in Nepal module, a Foreign clients desk with country profiles and a client brief, and two calculators. Company law points are taken from Companies Act sections 154 to 157 as set out in the ICAN material; treaty points from the ICAN Advanced Taxation text. Items that could not be confirmed from an official source are marked Verify.
+
+### Added
+- Foreign clients desk: suggests the entry route (liaison office, branch, subsidiary or joint venture) from three questions, compares the routes, and has profiles for 19 countries showing treaty status, interest withholding cap, parent reporting framework, usual year end, currency and practical points. Copy a ready English brief for the client covering route, approvals, tax, documents and reporting.
+- Foreign branch tax and repatriation calculator: tax on the branch profit, 5% on profit sent to the head office, and what the head office receives.
+- Paying a foreign party calculator: withholding on service fees, royalty, interest, dividends and contract payments to non residents, treaty interest caps by country, reverse charge VAT, and gross up.
+- Foreign clients desk and calculators in the sidebar, All features, Home and search; every country is searchable.
+
+### Content updated
+- New library module, Foreign Clients in Nepal, with 13 guides: choosing the entry route; registering a branch office; liaison office; subsidiary or joint venture; compliance calendar for a foreign branch; foreign staff work permit, visa and tax; taxing a branch; paying foreign parties; tax treaties for foreign clients; accounting and reporting to the head office; repatriating money; closing a branch or liaison office; running foreign client engagements.
+- Rates file: payments to non residents, repatriation tax and treaty interest caps, with sources.
+
 ## v1.11.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for an easier to navigate app with many more features: document checklists for opening and closing a company or firm (ward registration, tax clearance and the rest), capital gains calculations, income tax computation guidance, what is allowed and not allowed as a deduction, what is included in income, CIT and SSF, and more knowledge. The app now has a directory of every feature grouped by task, a sidebar grouped the same way, three new tax calculators, 23 document checklists and two new tax articles. Items that could not be confirmed against an official list are marked Verify.

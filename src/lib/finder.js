@@ -7,6 +7,7 @@ import { TOOLS } from '../config/tools.js';
 import { LINK_GROUPS } from '../config/links.js';
 import { CHECKLISTS } from '../config/checklists.js';
 import { DOC_LISTS } from '../config/doc-checklists.js';
+import { COUNTRIES } from '../config/countries.js';
 import { COMPLIANCES } from '../config/compliance.js';
 import { PENALTIES } from '../config/penalties.js';
 import { SERVICES } from '../config/services.js';
@@ -37,6 +38,7 @@ const PAGES = [
   ['Settings', '#/settings', 'backup sync google drive theme text size team'], ['Version history', '#/versions', 'changelog what is new updates'],
   ['Search', '#/search', 'find'],
   ['All features', '#/features', 'all features directory everything menu screens map'],
+  ['Foreign clients desk', '#/foreign', 'foreign company client branch office liaison subsidiary joint venture fdi international china india usa uk australia uae saudi japan treaty'],
   ['Document checklists', '#/checklists', 'documents checklist register company firm ward tax clearance pan vat close liquidation deregistration share transfer director capital ngo branch foreign investment'],
 ];
 
@@ -67,6 +69,7 @@ function buildStatic() {
   for (const j of JOURNALS) out.push({ kind: 'journal', id: `j-${j.id}`, title: j.title, sub: j.when, href: `#/journal?e=${j.id}`, keys: `journal entry ${j.lines.map((l) => l[1]).join(' ')} ${j.ref}` });
   for (const s of STANDARDS) out.push({ kind: 'standard', id: `std-${s.id}`, title: `${s.code}: ${s.title}`, sub: s.scope, href: `#/standards?s=${s.id}`, keys: `nfrs nas ifrs ias standard ${s.key.join(' ')} ${(s.nepal || []).join(' ')}` });
   for (const p of PENALTIES) out.push({ kind: 'penalty', id: `p-${p.id}`, title: p.title, sub: `${p.act}, section ${p.section}. ${p.basis}`, href: `#/tools/penalty?id=${p.id}`, keys: `fine interest late ${p.section}` });
+  for (const c of COUNTRIES) out.push({ kind: 'page', id: `cty-${c.id}`, title: `Foreign client from ${c.name}`, sub: `${c.treaty ? 'Tax treaty with Nepal' : 'No tax treaty with Nepal'}. ${c.framework}, year end ${c.yearEnd}`, href: `#/foreign?c=${c.id}`, keys: `foreign client country ${c.name} ${c.currency} treaty dtaa branch` });
   for (const d of DOC_LISTS) out.push({ kind: 'checklist', id: `dl-${d.id}`, title: `Documents: ${d.title}`, sub: `${d.office}. ${d.docs.length} items`, href: `#/checklists?l=${d.id}`, keys: `documents checklist ${d.docs.map((x) => x[1]).join(' ')}` });
   for (const c of CHECKLISTS) out.push({ kind: 'checklist', id: `c-${c.id}`, title: c.title, sub: `${c.group} checklist, ${c.steps.length} steps`, href: '#/work?v=templates', keys: c.steps.join(' ') });
   for (const c of COMPLIANCES) out.push({ kind: 'compliance', id: `d-${c.id}`, title: c.label, sub: 'Statutory deadline', href: '#/deadlines', keys: `${c.short} due date` });

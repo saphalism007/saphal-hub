@@ -296,6 +296,22 @@ export const MODULES = [
     ],
   },
   {
+    id: 'inbound',
+    title: 'Foreign Clients in Nepal',
+    short: 'Foreign clients',
+    icon: 'Handshake',
+    accent: '#3d6b4f',
+    accentDark: '#9cc9a8',
+    blurb: 'For companies from India, China, the US, UK, Australia, the Gulf, Japan and elsewhere setting up in Nepal: branch, liaison office or subsidiary, company law, tax and TDS, treaties, books and reporting to the head office, repatriation and closing.',
+    sections: [
+      { id: 'entry', title: 'Entering Nepal', planned: ['Choosing the entry route', 'Registering a branch office', 'Liaison office', 'Subsidiary or joint venture'] },
+      { id: 'law', title: 'Law and compliance', planned: ['Compliance calendar for a foreign branch', 'Foreign staff: work permit, visa and tax'] },
+      { id: 'tax', title: 'Tax', planned: ['Taxing a branch', 'Paying foreign parties', 'Tax treaties for foreign clients'] },
+      { id: 'books', title: 'Books and money', planned: ['Accounting and reporting to the head office', 'Repatriating money', 'Closing a branch or liaison office'] },
+      { id: 'serve', title: 'Serving foreign clients', planned: ['Running foreign client engagements'] },
+    ],
+  },
+  {
     id: 'firm',
     title: 'Firm Practice',
     short: 'Firm',

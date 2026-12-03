@@ -13,6 +13,7 @@ import { renewalAlerts } from '../lib/renewals.js';
 
 const QUICK = [
   { href: '#/features', icon: 'LayoutGrid', label: 'All features' },
+  { href: '#/foreign', icon: 'Handshake', label: 'Foreign clients' },
   { href: '#/checklists', icon: 'ClipboardList', label: 'Document checklists' },
   { href: '#/tools/business-tax', icon: 'FileSpreadsheet', label: 'Business tax' },
   { href: '#/tools/capital-gains', icon: 'Landmark', label: 'Capital gains' },

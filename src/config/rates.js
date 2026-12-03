@@ -146,6 +146,28 @@ export const RATES = {
   // IRD revenue codes for salary withholding deposits. From the owner's payroll workbook and IRD practice.
   revenueCodes: { socialSecurityTax: '11111', remunerationTax: '11211' },
 
+  // Payments to non residents and tax on a foreign branch. Income Tax Act 2058 sections 88, 89, 92 and Schedule 1
+  // section 2(6) (5% on income repatriated by a foreign permanent establishment); VAT Act section 8(2) reverse charge.
+  // Treaty interest caps from ICAN CAP III Advanced Taxation, Sixth Edition (August 2026), chapter 10, read with
+  // section 73. Checked 3 Dec 2026. Treaty texts not read directly, hence verify on the caps.
+  nonResident: {
+    source: 'Income Tax Act 2058, sections 73, 88, 89, 92; Schedule 1 section 2(6); VAT Act 2052 section 8(2)',
+    verify: false,
+    service: 0.15,
+    royalty: 0.15,
+    interest: 0.15,
+    dividend: 0.05,
+    contract: 0.05,
+    branchRepatriation: 0.05,
+    vatReverseCharge: 0.13,
+    treatyInterestCap: 0.10,
+    treatyInterestCapVerify: true,
+    // Interest cap of 10% for any recipient resident in these treaty countries.
+    treatyInterestAll: ['china', 'korea', 'qatar', 'thailand'],
+    // Interest cap of 10% only where the recipient carries on a bona fide banking business.
+    treatyInterestBanks: ['austria', 'india', 'mauritius', 'norway', 'pakistan', 'srilanka'],
+  },
+
   // Business deduction limits used by the business tax computation. Income Tax Act 2058 sections 12, 12Gha and 21
   // as amended by Finance Act 2083 (cash limit lowered from 50,000 to 25,000 where turnover exceeds 20 lakh).
   // Same figures as the business income article; checked 3 Dec 2026.

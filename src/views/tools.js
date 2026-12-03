@@ -42,6 +42,8 @@ const LOADERS = {
   'capital-gains': () => import('../tools/capital-gains.js'),
   'business-tax': () => import('../tools/business-tax.js'),
   'tax-saver': () => import('../tools/tax-saver.js'),
+  'branch-tax': () => import('../tools/branch-tax.js'),
+  'foreign-payment': () => import('../tools/foreign-payment.js'),
 };
 
 export async function render({ params }) {

@@ -151,6 +151,11 @@ Pending: Income Tax Act and VAT Act section finders once the consolidated offici
 Done: All features directory (src/config/features.js, #/features) feeding the grouped sidebar; document checklists (src/config/doc-checklists.js, src/views/checklists.js, #/checklists, store key doclists, synced); business income tax, capital gains and tax saver tools; articles on inclusions and deductions, and individual tax planning. Tests: 65.
 Pending: same as v1.10.0, plus a Nepali version of the client request messages for the document checklists.
 
+## v1.12.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: Foreign Clients in Nepal module (content/inbound, 13 articles); Foreign clients desk (src/config/countries.js, src/views/foreign.js, #/foreign); branch tax and foreign payment tools; nonResident block in rates.js. Tests: 68.
+Pending: read the treaty texts from IRD and add each treaty's PE periods and royalty and technical fee articles to the country profiles; confirm the OCR branch and liaison fees and the attestation chain; a Chinese and Japanese language version of the client brief if the owner wants it.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
@@ -266,3 +271,9 @@ Pending: same as v1.10.0, plus a Nepali version of the client request messages f
 86. Capital gains: entity land disposal treated as an advance of 1.5 percent under section 95Ka(6), adjusted in the return; confirm with the current Act.
 87. Inclusions and deductions article: vehicle and housing benefit rates, pollution and research limits, and the treatment of unpaid provisions.
 88. Individual tax planning article: woman's rebate, medical credit cap, and which family members' premiums qualify.
+89. Branch office: which body gives the prior approval under Companies Act section 154(2) (Department of Industry or the sector regulator), whether a liaison office needs it, and the OCR fees reported as Rs 1,00,000 (branch) and Rs 50,000 (liaison).
+90. Foreign documents: whether Nepal now accepts apostilles or still needs embassy and foreign ministry attestation.
+91. Treaty status: confirm no comprehensive treaty with the US, UK, Australia, UAE, Saudi Arabia, Japan, Singapore and Germany; confirm the 10% interest caps against each treaty text, including Thailand's exceptions.
+92. Branch taxation: deductibility of head office cost allocations and internal charges; tax return duty of a liaison office.
+93. Foreign staff: work permit procedure and documents, and whether Indian employees need a labour permit.
+94. Repatriation: bank versus NRB approval after the Poush 2082 bylaw change, for branch profit and closing balances; OCR procedure to cancel a foreign company's registration.
