@@ -216,6 +216,10 @@ Done: Update now capped at a few seconds and limited to this app's own caches.
 
 Done: BS and AD popup calendar on every date field; everyday tools on Home, top bar and sidebar; today checked against Hamro Patro. Tests: 74.
 
+## v1.23.1, 3 December 2026 (17 Mangsir 2083)
+
+Done: Update now reloads at once (unregister no longer awaited, caches cleared first); quiet switch when already tallied.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

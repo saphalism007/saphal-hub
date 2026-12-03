@@ -23,12 +23,24 @@ export async function updateNow() {
   await checkForUpdate(2500);
   if (reg?.waiting && applyWaiting) { applyWaiting(); setTimeout(() => location.reload(), 3000); return; }
   try {
-    // Only this app's worker and caches: other apps on the same github.io address keep theirs.
-    const scope = new URL('./', location.href).href;
-    const regs = (await navigator.serviceWorker?.getRegistrations()) || [];
-    await Promise.all(regs.filter((r) => r.scope === scope).map((r) => r.unregister()));
+    // Only this app's caches and worker: other apps on the same github.io address keep theirs.
+    // Clearing the old offline copy is instant, and with it gone the next load comes from the live site.
+    // Unregistering waits behind any download in progress, so it is started but not waited for.
     const keys = (await caches?.keys()) || [];
     await Promise.all(keys.filter((k) => k.startsWith('scil-')).map((k) => caches.delete(k)));
+    const scope = new URL('./', location.href).href;
+    const regs = (await navigator.serviceWorker?.getRegistrations()) || [];
+    await Promise.race([Promise.all(regs.filter((r) => r.scope === scope).map((r) => r.unregister())), wait(800)]);
   } catch { /* fall through to reload */ }
   location.replace(`${location.pathname}?u=${Date.now()}${location.hash}`);
+}
+
+/** A new worker finished installing. If this page already runs the live version, switch to it quietly. */
+export async function onWorkerReady(showBanner) {
+  try {
+    const { checkRelease } = await import('./release.js');
+    const st = await checkRelease();
+    if (st.status === 'tallied' && reg?.waiting) { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); return; }
+  } catch { /* offline: offer the update */ }
+  showBanner();
 }

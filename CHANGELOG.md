@@ -2,6 +2,14 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.23.1, 3 December 2026 (17 Mangsir 2083)
+
+Summary: Update now could still wait while the phone downloaded the new offline copy in the background. It now clears the old copy and reloads from the live site straight away, and when the app is already on the live version it finishes the background update quietly instead of asking again.
+
+### Fixed
+- Update now no longer waits for the background download: it clears this app's old offline copy and reloads at once.
+- No second update prompt after updating: when this copy already matches the live release, the finished background download is applied quietly.
+
 ## v1.23.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: Every date in the app now opens a popup calendar, BS and AD together like Hamro Patro, so no date is typed by hand. The calculator, date converter, Nepali calendar, unit and currency converters are now the face of the app on Home, in the top bar and in the sidebar.

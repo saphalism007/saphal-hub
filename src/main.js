@@ -170,9 +170,9 @@ badge();
 // Service worker: production only. Shows a quiet banner when a new version is ready.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   import('virtual:pwa-register').then(({ registerSW }) => {
-    import('./lib/updater.js').then(({ setRegistration, checkForUpdate, updateNow }) => {
+    import('./lib/updater.js').then(({ setRegistration, checkForUpdate, updateNow, onWorkerReady }) => {
       const update = registerSW({
-        onNeedRefresh() { showUpdateBanner(updateNow); },
+        onNeedRefresh() { onWorkerReady(() => showUpdateBanner(updateNow)); },
         onRegisteredSW(_url, r) {
           setRegistration(r, () => update(true));
           setInterval(checkForUpdate, 15 * 60 * 1000);
