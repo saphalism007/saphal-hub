@@ -20,6 +20,11 @@ export const FEATURE_GROUPS = [
     id: 'calc', title: 'Calculate', blurb: 'Nepal calculators with the working shown.',
     items: [
       { href: '#/tools', icon: 'Wrench', label: 'All tools', blurb: 'Every calculator grouped by topic.', side: true },
+      { href: '#/tools/calc?tab=calc', icon: 'Calculator', label: 'Calculator', blurb: 'Calculator with VAT and TDS keys and history.', side: true },
+      { href: '#/tools/date', icon: 'ArrowLeftRight', label: 'Date converter', blurb: 'BS and AD either way, days between dates.', side: true },
+      { href: '#/tools/calendar', icon: 'CalendarDays', label: 'Nepali calendar', blurb: 'BS months with AD dates, like Hamro Patro.', side: true },
+      { href: '#/tools/calc?tab=units', icon: 'Ruler', label: 'Unit converter', blurb: 'Land, weight, length and more.', side: true },
+      { href: '#/tools/calc?tab=fx', icon: 'Banknote', label: 'Currency converter', blurb: 'Every currency at NRB rates.', side: true },
       { href: '#/tools/business-tax', icon: 'FileSpreadsheet', label: 'Business income tax', blurb: 'Profit to tax payable with add backs and limits.' },
       { href: '#/tools/salary-tds', icon: 'Receipt', label: 'Salary TDS', blurb: 'Annual tax and monthly TDS for an employee.' },
       { href: '#/tools/capital-gains', icon: 'Landmark', label: 'Capital gains tax', blurb: 'Land, buildings and shares.' },
@@ -29,8 +34,6 @@ export const FEATURE_GROUPS = [
       { href: '#/tools/penalty', icon: 'Gavel', label: 'Penalty and interest', blurb: 'Any provision, amount and dates.' },
       { href: '#/tools/payroll', icon: 'Users', label: 'Payroll', blurb: 'SSF and non SSF salary sheet.' },
       { href: '#/journal', icon: 'BookText', label: 'Journal entries', blurb: 'Over 70 Nepal entries that balance.', side: true },
-      { href: '#/tools/date', icon: 'ArrowLeftRight', label: 'BS and AD dates', blurb: 'Convert either way, days between dates.' },
-      { href: '#/tools/calc', icon: 'Calculator', label: 'Calculator and converter', blurb: 'Units, land measures, currency.' },
     ],
   },
   {

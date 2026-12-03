@@ -21,8 +21,8 @@ export function render() {
     <p class="small muted" id="basis"></p>
     <div id="amountWrap">${field({ id: 'amount', label: 'Amount', value: '3,00,000' })}</div>
     <div class="row2" id="dateWrap">
-      ${field({ id: 'due', label: 'Due date (AD)', type: 'date', value: iso(due) })}
-      ${field({ id: 'actual', label: 'Date filed or paid (AD)', type: 'date', value: iso(today) })}
+      ${field({ id: 'due', label: 'Due date', type: 'date', value: iso(due) })}
+      ${field({ id: 'actual', label: 'Date filed or paid', type: 'date', value: iso(today) })}
     </div>
   `;
   return {

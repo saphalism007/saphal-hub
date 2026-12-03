@@ -61,12 +61,12 @@ route('404', () => import('./views/notfound.js'));
 const app = document.getElementById('app');
 renderShell(app);
 const main = document.getElementById('main');
-watchBsHints();
 
 let cleanup = null;
 let renderSeq = 0;
 const scrollMemory = new Map();
 let lastPath = null;
+window.addEventListener('saphal-mark', () => markActive(location.hash.slice(1).split('?')[0] || '/'));
 
 startRouter(async (r) => {
   const seq = ++renderSeq;
@@ -85,6 +85,7 @@ startRouter(async (r) => {
   markActive(r.path);
   cleanup = out.mount?.(main) || null;
   addBsHints(main);
+  if (!window.__dpWatch) { window.__dpWatch = 1; watchBsHints(); }
   const back = scrollMemory.get(r.path);
   if (!r.query.get('h')) window.scrollTo(0, out.keepScroll && back ? back : 0);
   lastPath = r.path;

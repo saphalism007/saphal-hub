@@ -11,6 +11,16 @@ import { nextDeadlines, daysLeft } from '../lib/deadlines.js';
 import { todayView } from '../lib/work.js';
 import { renewalAlerts } from '../lib/renewals.js';
 
+// The everyday tools, first thing on Home.
+const HERO = [
+  { href: '#/tools/calc?tab=calc', icon: 'Calculator', label: 'Calculator', sub: 'With VAT, TDS and history' },
+  { href: '#/tools/date', icon: 'ArrowLeftRight', label: 'Date converter', sub: 'BS to AD, either way' },
+  { href: '#/tools/calendar', icon: 'CalendarDays', label: 'Nepali calendar', sub: 'BS months with AD' },
+  { href: '#/tools/calc?tab=units', icon: 'Ruler', label: 'Unit converter', sub: 'Ropani, bigha, tola and more' },
+  { href: '#/tools/calc?tab=fx', icon: 'Banknote', label: 'Currency', sub: 'At NRB rates' },
+  { href: '#/tools/forex', icon: 'Landmark', label: 'NRB rates', sub: 'Today, buying and selling' },
+];
+
 const QUICK = [
   { href: '#/features', icon: 'LayoutGrid', label: 'All features' },
   { href: '#/foreign', icon: 'Handshake', label: 'Foreign clients' },
@@ -72,6 +82,8 @@ export function render() {
     </div>
     <button class="btn" type="button" data-action="open-search">${icon('Search')}Search the library</button>
   </section>
+
+  <nav class="hero-tools" aria-label="Everyday tools">${HERO.map((h) => `<a href="${h.href}">${icon(h.icon)}<span class="t">${esc(h.label)}</span><span class="s">${esc(h.sub)}</span></a>`).join('')}</nav>
 
   ${(() => { const al = renewalAlerts(s, now); return al.length ? `<a class="card card-pad callout-verify home-alert" href="#/firm?t=renewals"><strong>${icon('Bell')} Renewals need attention</strong>${al.map((r) => `<span class="small">${esc(r.title)}: ${esc(r.dueBs)}, ${r.left < 0 ? `${-r.left} days overdue` : r.left === 0 ? 'due today' : `${r.left} days left`}</span>`).join('')}</a>` : ''; })()}
   ${s.timer ? `<a class="card card-pad home-alert" href="#/time"><strong>${icon('Clock')} Timer running</strong><span class="small">${esc(s.clients.find((c) => c.id === s.timer.clientId)?.name || 'Own work')}${s.timer.note ? `: ${esc(s.timer.note)}` : ''}, since ${esc(new Date(s.timer.start).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }))}</span></a>` : ''}

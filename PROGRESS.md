@@ -212,6 +212,10 @@ Done: strong highlight of the current screen in sidebar, tab bar and top bar; up
 
 Done: Update now capped at a few seconds and limited to this app's own caches.
 
+## v1.23.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: BS and AD popup calendar on every date field; everyday tools on Home, top bar and sidebar; today checked against Hamro Patro. Tests: 74.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

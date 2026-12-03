@@ -61,7 +61,7 @@ export function render({ query }) {
           <div class="field"><label for="ms-c">Client</label><select class="input" id="ms-c" name="client"><option value="">No client</option>${s.clients.filter((c) => !c.archived).map((c) => `<option value="${c.id}"${c.id === cid ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
           <div class="field"><label for="ms-t">Message</label><select class="input" id="ms-t" name="tpl">${T.map((t) => `<option value="${t.id}">${esc(t.title)}</option>`).join('')}</select></div>
           <div class="chips-row" id="ms-lang"><button class="chip" type="button" data-lang="en" aria-pressed="true">English</button><button class="chip" type="button" data-lang="ne" aria-pressed="false">नेपाली</button></div>
-          <div class="row2"><div class="field"><label for="ms-due">Date to mention</label><input class="input" id="ms-due" name="due" value="${esc(formatBs(d.due))}"></div>
+          <div class="row2"><div class="field"><label for="ms-due">Date to mention</label><input class="input" id="ms-due" name="due" data-bs-date autocomplete="off" value="${esc(formatBs(d.due))}"></div>
             <div class="field"><label for="ms-what">What is due or to bring</label><input class="input" id="ms-what" name="what" value="VAT and TDS return"></div></div>
         </form>
         <section class="calc-output">

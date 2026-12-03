@@ -103,6 +103,8 @@ export function render() {
         root.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === id)));
         root.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== id; });
         try { sessionStorage.setItem('scil.cxtab', id); } catch { /* blocked */ }
+        // Keep the address and the highlighted sidebar link in step with the tab.
+        if (location.hash.startsWith('#/tools/calc')) { history.replaceState(null, '', `#/tools/calc?tab=${id}`); window.dispatchEvent(new Event('saphal-mark')); }
         if (id === 'fx' && !fxLoaded) { fxLoaded = true; loadFx(); }
       };
 
@@ -219,6 +221,8 @@ export function render() {
 
       fillUnits(); drawUnits(); drawWords(); drawHist(); live();
       let start = 'calc'; try { start = sessionStorage.getItem('scil.cxtab') || 'calc'; } catch { /* blocked */ }
+      const asked = new URLSearchParams(location.hash.split('?')[1] || '').get('tab');
+      if (TABS.some(([id]) => id === asked)) start = asked;
       show(start);
       return () => root.removeEventListener('click', onClick);
     },

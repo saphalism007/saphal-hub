@@ -30,7 +30,7 @@ export function render({ query }) {
           <div class="field"><label for="df-client">Client</label><select class="input" id="df-client" name="client"><option value="">Type a name below</option>${s.clients.filter((c) => !c.archived).map((c) => `<option value="${c.id}"${c.id === cid ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
           <div class="field"><label for="df-cname">Client name as it should appear</label><input class="input" id="df-cname" name="cname"></div>
           <div class="row2"><div class="field"><label for="df-fy">Fiscal year</label><input class="input" id="df-fy" name="fy" value="${fy.fy}"></div>
-            <div class="field"><label for="df-date">Date</label><input class="input" id="df-date" name="date" value="${esc(formatBs(adToBs(new Date())))}"></div></div>
+            <div class="field"><label for="df-date">Date</label><input class="input" id="df-date" name="date" data-bs-date autocomplete="off" value="${esc(formatBs(adToBs(new Date())))}"></div></div>
           ${d0.fields.map(([id, label, def]) => `<div class="field"><label for="df-${id}">${esc(label)}</label><input class="input" id="df-${id}" name="${id}" value="${esc(def)}"></div>`).join('')}
         </form>
         <section class="calc-output">

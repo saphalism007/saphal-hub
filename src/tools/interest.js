@@ -22,7 +22,7 @@ export function render() {
     ${field({ id: 'mode', label: 'Calculation', value: 'late', options: MODES })}
     ${field({ id: 'p', label: 'Amount (NPR)', value: '5,00,000' })}
     ${field({ id: 'r', label: 'Rate a year (%)', value: '15', hint: 'Normal interest rate under the Income Tax Act is 15%. VAT additional fee is 10%.' })}
-    <div data-show="late" class="row2">${field({ id: 'due', label: 'Due date (AD)', type: 'date', value: due })}${field({ id: 'paid', label: 'Paid date (AD)', type: 'date', value: today })}</div>
+    <div data-show="late" class="row2">${field({ id: 'due', label: 'Due date', type: 'date', value: due })}${field({ id: 'paid', label: 'Paid date', type: 'date', value: today })}</div>
     <div data-show="simple compound fd" class="stack" hidden>${field({ id: 'y', label: 'Period in years', value: '1' })}</div>
     <div data-show="compound fd" class="stack" hidden>${field({ id: 'n', label: 'Compounded', value: '4', options: [['1', 'Yearly'], ['2', 'Half yearly'], ['4', 'Quarterly'], ['12', 'Monthly']] })}</div>
     <div data-show="fd" class="stack" hidden>${field({ id: 't', label: 'TDS on interest (%)', value: String(RATES.tds.items.find((x) => x.id === 'interest-bfi-np').rate * 100), hint: '6% for a natural person from a bank (final); 15% for others.' })}</div>`;

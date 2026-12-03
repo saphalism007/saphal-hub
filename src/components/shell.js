@@ -49,7 +49,8 @@ export function renderShell(root) {
         <div class="topbar-actions">
           <button class="search-trigger" type="button" data-action="open-search">${icon('Search')}<span>Search the library</span><kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd></button>
           <button class="icon-btn update-btn" type="button" data-action="update" aria-label="Check for update" title="Check for update">${icon('RefreshCw')}</button>
-          <a class="icon-btn only-phone" href="#/saved" data-path="/saved" aria-label="Bookmarks and notes">${icon('Bookmark')}</a>
+          <a class="icon-btn" href="#/tools/calc?tab=calc" data-path="/tools/calc" aria-label="Calculator" title="Calculator">${icon('Calculator')}</a>
+          <a class="icon-btn" href="#/tools/calendar" data-path="/tools/calendar" aria-label="Nepali calendar" title="Nepali calendar">${icon('CalendarDays')}</a>
           <a class="icon-btn" href="#/settings" data-path="/settings" aria-label="Settings">${icon('Settings')}</a>
         </div>
       </header>
@@ -82,12 +83,20 @@ function sideLink(href, ic, label, path) {
 }
 
 export function markActive(path) {
+  // Only the most specific sidebar link lights up: "Calculator" rather than "All tools", and between links
+  // to the same screen, the one whose ?tab= matches.
+  const tab = new URLSearchParams(location.hash.split('?')[1] || '').get('tab');
+  let best = null; let score = -1;
   document.querySelectorAll('.side-link').forEach((a) => {
+    a.removeAttribute('aria-current');
     const p = a.dataset.path;
     const on = p === '/' ? path === '/' : path === p || path.startsWith(p + '/') || (p.startsWith('/m/') && path.startsWith('/a/' + p.slice(3) + '/'));
-    a.toggleAttribute('aria-current', false);
-    if (on) a.setAttribute('aria-current', 'page');
+    if (!on) return;
+    const t = new URLSearchParams(a.getAttribute('href').split('?')[1] || '').get('tab');
+    const sc = p.length * 10 + (path === p ? 5 : 0) + (t ? (t === (tab || 'calc') ? 3 : -100) : 0);
+    if (sc > score) { score = sc; best = a; }
   });
+  best?.setAttribute('aria-current', 'page');
   document.querySelectorAll('.topbar .icon-btn[data-path]').forEach((a) => {
     if (path === a.dataset.path) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });

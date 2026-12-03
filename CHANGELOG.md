@@ -2,6 +2,24 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.23.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: Every date in the app now opens a popup calendar, BS and AD together like Hamro Patro, so no date is typed by hand. The calculator, date converter, Nepali calendar, unit and currency converters are now the face of the app on Home, in the top bar and in the sidebar.
+
+### Added
+- Popup calendar on every date field: BS months with the AD date small in each day, or AD months with the BS date small; month and year jump, Today, Clear where a date is optional, Saturdays marked, today ringed, and the chosen date shown in full with weekday and fiscal year. The BS or AD choice is remembered.
+- Works on Client messages, Drafts, Work tasks, Fee bills, Diary, Time, My Firm renewals, Deadlines, the date converter, and the penalty and interest calculators, including forms that open later.
+- Home opens with six everyday tools: Calculator, Date converter, Nepali calendar, Unit converter, Currency and NRB rates.
+- Calculator and Nepali calendar buttons in the top bar on every screen.
+- Calculator, Date converter, Nepali calendar, Unit converter and Currency converter in the sidebar, each opening straight to its tab.
+
+### Changed
+- Date buttons read BS first with AD after, for example 17 Mangsir 2083 BS (3 Dec 2026).
+- Only the most specific sidebar link lights up, and it follows the calculator tabs.
+
+### Content updated
+- Calendar spot check: 3 December 2026 is 17 Mangsir 2083, Thursday, matching Hamro Patro on 3 December 2026.
+
 ## v1.22.1, 3 December 2026 (17 Mangsir 2083)
 
 Summary: Update now could sit on "Updating" while the phone downloaded the full offline copy. It now waits at most a few seconds, then loads the new version straight from the live site.
