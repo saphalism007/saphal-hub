@@ -168,6 +168,10 @@ Done: audit document request and repatriation checklists. Tests: 68.
 
 Done: individual tax return and bank loan checklists. Tests: 68.
 
+## v1.16.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: company tax return and personal PAN checklists. Tests: 68.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

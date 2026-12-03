@@ -350,6 +350,31 @@ export const DOC_LISTS = [
     tips: ['Use the Projection and DSCR tool for the projections.', 'Check the Credit Information Bureau record of the business and directors before applying.'],
   },
   {
+    id: 'itr-co', group: 'annual', title: 'Company or firm income tax return (D-03)', office: 'IRD taxpayer portal', article: 'tax/online-filing/03-income-tax-return',
+    docs: [
+      ['fs', 'Audited financial statements with the auditor\'s report'],
+      ['comp', 'Tax computation with add backs and Schedule 2 depreciation (use the Business income tax tool)'],
+      ['dep', 'Depreciation pool schedule'],
+      ['adv', 'Advance tax vouchers and TDS suffered from the IRD ledger'],
+      ['vat', 'VAT returns reconciled to sales in the accounts'],
+      ['tds', 'TDS returns filed and reconciled to expense ledgers'],
+      ['loss', 'Loss carry forward schedule, if any'],
+      ['tp', 'Related party transactions schedule'],
+    ],
+    tips: ['Due by Ashwin end; apply for extension before the due date if the audit is late.'],
+  },
+  {
+    id: 'pan-ind', group: 'reg', title: 'Personal PAN for an individual', office: 'IRD taxpayer portal, then the tax office', verify: true,
+    docs: [
+      ['cit', 'Citizenship certificate, front and back'],
+      ['photo', 'Recent passport size photo'],
+      ['addr', 'Permanent and current address details'],
+      ['emp', 'Employer letter, if applying for salary purposes'],
+      ['online', 'Online application printout with the submission number'],
+    ],
+    tips: ['Employers can register PAN for staff in bulk through the portal.'],
+  },
+  {
     id: 'renew', group: 'annual', title: 'Yearly renewals', office: 'Various', article: 'law/lifecycle/04-annual-and-event-compliance',
     docs: [
       ['ward', 'Ward registration renewal with business tax'],

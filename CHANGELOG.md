@@ -2,6 +2,14 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.16.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for more quick Nepal features within the remaining session limit. Two more document checklists were added.
+
+### Added
+- Document checklist: company or firm income tax return (D-03).
+- Document checklist: personal PAN for an individual (marked Verify).
+
 ## v1.15.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for more Nepal features within the remaining session limit. Two more document checklists were added.
