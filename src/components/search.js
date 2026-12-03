@@ -1,50 +1,68 @@
-// Search: the Cmd+K palette and the full Search page share this engine.
-import { MODULES, moduleById } from '../config/modules.js';
-import { search, getSearch } from '../lib/content.js';
+// Search: the Cmd+K palette and the full Search page share this engine (src/lib/finder.js).
+// Results show from the first letter, grouped by kind, and narrow with each letter typed.
+import { findAll, FILTERS, KIND_LABEL, KIND_ICON } from '../lib/finder.js';
+import { getSearch } from '../lib/content.js';
+import { moduleById } from '../config/modules.js';
 import { icon } from '../lib/icons.js';
 import { esc, modVars } from '../lib/dom.js';
 
 export function highlightTerms(text, terms) {
-  let out = esc(text);
-  const uniq = [...new Set(terms.filter((t) => t.length > 1))].sort((a, b) => b.length - a.length);
+  const out = esc(text);
+  const uniq = [...new Set(terms.filter(Boolean))].sort((a, b) => b.length - a.length);
   if (!uniq.length) return out;
-  const re = new RegExp(`(${uniq.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
-  return out.replace(re, '<mark>$1</mark>');
+  // Mark the start of words for one letter terms, anywhere for longer ones.
+  const re = new RegExp(uniq.map((t) => { const e = esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return t.length === 1 ? `(?<![\\p{L}\\p{N}])${e}` : e; }).join('|'), 'giu');
+  return out.replace(re, (m) => `<mark>${m}</mark>`);
 }
 
-export function resultHtml(r, i = -1) {
-  const m = moduleById(r.module);
-  return `<a class="result mod-scope" role="option" id="res-${i}" aria-selected="false" href="#/a/${r.id}" style="${modVars(m)}">
-    <div class="r-mod">${esc(m?.short || r.module)}</div>
-    <div class="r-title">${highlightTerms(r.title, r.terms)}</div>
-    ${r.summary ? `<div class="r-snip">${highlightTerms(r.summary, r.terms)}</div>` : ''}
+function itemHtml(x, terms) {
+  const m = x.mod ? moduleById(x.mod) : null;
+  const where = x.kind === 'article' ? (x.where || '') : KIND_LABEL[x.kind];
+  const snip = x.sub ? x.sub.slice(0, 180) : '';
+  return `<a class="result${m ? ' mod-scope' : ''}" role="option" aria-selected="false" href="${esc(x.href)}"${x.external ? ' target="_blank" rel="noopener"' : ''}${m ? ` style="${modVars(m)}"` : ''}>
+    <span class="r-ic">${icon(KIND_ICON[x.kind] || 'FileText')}</span>
+    <span class="r-main"><span class="r-mod">${esc(where)}${x.body ? ', found in the text' : ''}</span>
+    <span class="r-title">${highlightTerms(x.title, terms)}</span>
+    ${snip ? `<span class="r-snip">${highlightTerms(snip, terms)}</span>` : ''}</span>
   </a>`;
 }
 
-export function filterChips(active) {
-  return `<button class="chip" type="button" data-filter="" aria-pressed="${!active}">All</button>` +
-    MODULES.map((m) => `<button class="chip" type="button" data-filter="${m.id}" aria-pressed="${active === m.id}">${esc(m.short)}</button>`).join('');
+export function filterChips(active = '') {
+  return FILTERS.map(([v, l]) => `<button class="chip" type="button" data-filter="${v}" aria-pressed="${active === v}">${l}</button>`).join('');
 }
 
 /** Wires an input, filter bar and results box together. Returns a function to run a query. */
-export function bindSearch({ input, filters, results, onPick, emptyHtml = '' }) {
-  let moduleId = '';
+export function bindSearch({ input, filters, results, onPick, emptyHtml = '', perGroup = 5 }) {
+  let filter = '';
   let seq = 0;
   let sel = -1;
+  const expanded = new Set();
+  let last = [];
+  const draw = (q) => {
+    const terms = q.toLowerCase().trim().split(/\s+/);
+    const total = last.reduce((n, g) => n + g.items.length, 0);
+    results.innerHTML = total ? `<div class="r-count">${total} result${total === 1 ? '' : 's'}</div>` + last.map((g) => {
+      const show = expanded.has(g.kind) || last.length === 1 ? g.items.slice(0, 60) : g.items.slice(0, perGroup);
+      return `<div class="r-group"><div class="r-group-head">${esc(KIND_LABEL[g.kind])} <span class="muted">${g.items.length}</span></div>
+        ${show.map((x) => itemHtml(x, terms)).join('')}
+        ${g.items.length > show.length ? `<button type="button" class="r-more" data-more="${g.kind}">Show all ${g.items.length} in ${esc(KIND_LABEL[g.kind])}</button>` : ''}</div>`;
+    }).join('') : `<div class="empty">No matches for “${esc(q)}”. Try fewer letters or another word.</div>`;
+    sel = -1;
+  };
   const run = async () => {
     const mine = ++seq;
     const q = input.value;
     if (!q.trim()) { results.innerHTML = emptyHtml; sel = -1; return; }
-    const res = await search(q, moduleId);
+    const res = await findAll(q, filter);
     if (mine !== seq) return;
-    results.innerHTML = res.length ? res.map(resultHtml).join('') : `<div class="empty">No matches for “${esc(q)}”${moduleId ? ' in this module' : ''}. Try fewer words.</div>`;
-    sel = -1;
+    last = res;
+    draw(q);
   };
-  input.addEventListener('input', run);
+  input.addEventListener('input', () => { expanded.clear(); run(); });
   filters?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-filter]');
     if (!b) return;
-    moduleId = b.dataset.filter;
+    filter = b.dataset.filter;
     filters.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
     run();
     input.focus();
@@ -59,13 +77,19 @@ export function bindSearch({ input, filters, results, onPick, emptyHtml = '' }) 
       items[sel].scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'Enter') {
       const it = items[Math.max(sel, 0)];
-      if (it) { location.hash = it.getAttribute('href'); onPick?.(); }
+      if (it) { if (it.target === '_blank') window.open(it.href, '_blank', 'noopener'); else location.hash = it.getAttribute('href'); onPick?.(); }
     }
   });
-  results.addEventListener('click', (e) => { if (e.target.closest('.result')) onPick?.(); });
-  getSearch(); // warm the index
+  results.addEventListener('click', (e) => {
+    const more = e.target.closest('[data-more]');
+    if (more) { expanded.add(more.dataset.more); draw(input.value); return; }
+    if (e.target.closest('.result')) onPick?.();
+  });
+  getSearch(); // warm the full text index
   return run;
 }
+
+const HINT = '<div class="empty">Type a letter or a word. Searches the library, tools, every rate, penalties, your clients, tasks, diary and notes, links and pages. Works offline.</div>';
 
 let open = false;
 export function openPalette() {
@@ -75,7 +99,7 @@ export function openPalette() {
   const ov = document.createElement('div');
   ov.className = 'overlay';
   ov.innerHTML = `<div class="palette" role="dialog" aria-modal="true" aria-label="Search">
-    <div class="palette-input">${icon('Search')}<input type="search" placeholder="Search sections, standards, topics" aria-label="Search" autocomplete="off" spellcheck="false" /><button class="icon-btn" data-close aria-label="Close">${icon('X')}</button></div>
+    <div class="palette-input">${icon('Search')}<input type="search" placeholder="Search everything" aria-label="Search" autocomplete="off" spellcheck="false" enterkeyhint="search" /><button class="icon-btn" data-close aria-label="Close">${icon('X')}</button></div>
     <div class="palette-filters">${filterChips('')}</div>
     <div class="palette-results" role="listbox"></div>
     <div class="palette-foot"><span><kbd>Up</kbd> <kbd>Down</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div>
@@ -86,13 +110,9 @@ export function openPalette() {
   const esc_ = (e) => { if (e.key === 'Escape') close(); };
   document.addEventListener('keydown', esc_);
   ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('[data-close]')) close(); });
-  bindSearch({
-    input,
-    filters: ov.querySelector('.palette-filters'),
-    results: ov.querySelector('.palette-results'),
-    onPick: close,
-    emptyHtml: '<div class="empty">Type to search every module. Works offline.</div>',
-  });
-  ov.querySelector('.palette-results').innerHTML = '<div class="empty">Type to search every module. Works offline.</div>';
+  bindSearch({ input, filters: ov.querySelector('.palette-filters'), results: ov.querySelector('.palette-results'), onPick: close, emptyHtml: HINT });
+  ov.querySelector('.palette-results').innerHTML = HINT;
   requestAnimationFrame(() => input.focus());
 }
+
+export { HINT as SEARCH_HINT };

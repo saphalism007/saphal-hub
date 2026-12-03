@@ -7,19 +7,7 @@ import {
 } from '../lib/nepali-date.js';
 import { pageHead } from './_parts.js';
 
-const TOOLS = [
-  { id: 'salary-tds', icon: 'Receipt', title: 'Salary TDS, FY 2083/84', blurb: 'Individual and couple, SSF and non SSF, monthly and annual.', ready: true },
-  { id: 'payroll', icon: 'Users', title: 'Payroll, SSF and non SSF', blurb: 'Salary structure, tax, 12 month salary sheet and deposit dates.', ready: true },
-  { id: 'advance-tax', icon: 'Calculator', title: 'Advance tax, Section 94', blurb: 'Installments with interest on shortfall.', ready: true },
-  { id: 'penalty', icon: 'Gavel', title: 'Penalty and interest', blurb: 'Pick any provision, enter amount and dates.', ready: true },
-  { id: 'vat-tds', icon: 'Percent', title: 'VAT and TDS', blurb: 'VAT inclusive and exclusive, every TDS type.', ready: true },
-  { id: 'gratuity', icon: 'PiggyBank', title: 'Gratuity and leave encashment', blurb: 'Labour Act 2074, SSF and NAS 19.', ready: true },
-  { id: 'depreciation', icon: 'Layers', title: 'Depreciation by pool', blurb: 'Schedule 2 of the Income Tax Act 2058.', ready: true },
-  { id: 'ocr-fee', icon: 'Building2', title: 'Company registration and OCR fees', blurb: 'By authorised capital.', ready: true },
-  { id: 'date', icon: 'ArrowLeftRight', title: 'BS and AD date converter', blurb: 'Either way, with the weekday, days between two dates and the date after any number of days.', ready: true },
-  { id: 'calendar', icon: 'CalendarDays', title: 'Nepali calendar', blurb: 'BS months with AD dates, any year from 2000 to 2099.', ready: true },
-  { id: 'finance', icon: 'TrendingUp', title: 'AFM and Cost calculators', blurb: 'NPV, IRR, WACC, EOQ, break even.', ready: true },
-];
+import { TOOLS } from '../config/tools.js';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const WEEKDAYS_NP = ['आइतबार', 'सोमबार', 'मंगलबार', 'बुधबार', 'बिहीबार', 'शुक्रबार', 'शनिबार'];
@@ -41,6 +29,11 @@ const LOADERS = {
   depreciation: () => import('../tools/depreciation.js'),
   'ocr-fee': () => import('../tools/ocr-fee.js'),
   finance: () => import('../tools/finance.js'),
+  rates: () => import('../tools/rates.js'),
+  'import-cost': () => import('../tools/import-cost.js'),
+  valuation: () => import('../tools/valuation.js'),
+  projection: () => import('../tools/projection.js'),
+  loan: () => import('../tools/loan.js'),
 };
 
 export async function render({ params }) {
@@ -52,19 +45,15 @@ export async function render({ params }) {
   if (params.tool) {
     const t = TOOLS.find((x) => x.id === params.tool);
     if (!t) return import('./notfound.js').then((v) => v.render());
-    return {
-      title: t.title,
-      html: `${pageHead(t.title, esc(t.blurb), '<a href="#/tools">Tools</a>')}
-        <div class="card card-pad"><p class="small muted">This calculator is built in Phase ${t.phase}, with every rate researched from the official source and kept in one rates file with its source and date. It will show the working step by step, with Copy result and Print buttons.</p></div>`,
-    };
+    return { title: t.title, html: `${pageHead(t.title, esc(t.blurb), '<a href="#/tools">Tools</a>')}<div class="card card-pad"><p class="small muted">This calculator could not load. Check the connection once so the app can store it for offline use.</p></div>` };
   }
+  const groups = [...new Set(TOOLS.map((t) => t.group))];
   return {
     title: 'Tools',
-    html: `${pageHead('Tools', 'Nepal calculators with step by step working. Every rate will be sourced and dated.')}
-      <div class="grid">${TOOLS.map((t) => `<a class="card mod-card" href="#/tools/${t.id}">
+    html: `${pageHead('Tools', 'Nepal calculators with step by step working. Every rate is sourced and dated in one rates file.')}
+      ${groups.map((g) => `<section class="section"><div class="section-head"><h2 class="section-title">${esc(g)}</h2></div><div class="grid">${TOOLS.filter((t) => t.group === g).map((t) => `<a class="card mod-card" href="#/tools/${t.id}">
         <div class="mod-card-head"><span class="mod-icon">${icon(t.icon)}</span><h3>${esc(t.title)}</h3></div>
-        <p>${esc(t.blurb)}</p>
-        <div class="meta">${t.ready ? 'Ready' : `Arrives in Phase ${t.phase}`}</div></a>`).join('')}</div>`,
+        <p>${esc(t.blurb)}</p></a>`).join('')}</div></section>`).join('')}`,
   };
 }
 

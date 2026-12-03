@@ -57,6 +57,11 @@ export const MODULES = [
         ],
       },
       {
+        id: 'import-export',
+        title: 'Import and Export',
+        planned: ['Import costing from the customs declaration', 'Import and export compliance'],
+      },
+      {
         id: 'online-filing',
         title: 'Online Filing Guides',
         planned: ['e-TDS', 'VAT return', 'Income tax return', 'OCR annual filing', 'SSF'],
@@ -79,6 +84,7 @@ export const MODULES = [
     phase: 4,
     blurb: 'All four Nepal frameworks: full NFRS, NFRS for SMEs, NAS for Micro Entities and NAS for NPOs.',
     sections: [
+      { id: 'statements', title: 'Preparing Financial Statements', planned: ['From trial balance to signed statements', 'Notes, policies and disclosure checklist'] },
       { id: 'framework-guide', title: 'Which framework applies?', phase: 4, planned: ['ASB and ICAN applicability criteria and thresholds', 'Comparison of the four frameworks', 'Model financial statement formats'] },
       { id: 'nfrs', title: 'Full NFRS', phase: 4, planned: ['Conceptual Framework', 'Every NFRS and NAS as adopted by ASB Nepal', 'Nepal specific carve outs and effective dates'] },
       { id: 'nfrs-smes', title: 'NFRS for SMEs', phase: 4, planned: ['All sections', 'Key differences from full NFRS'] },
@@ -155,6 +161,7 @@ export const MODULES = [
     phase: 6,
     blurb: 'Nepal Standards on Auditing, ethics, quality management, reports, sector audits and checklists.',
     sections: [
+      { id: 'engagement', title: 'Running an Audit', planned: ['Who needs an audit', 'Starting an audit, step by step'] },
       {
         id: 'standards',
         title: 'Standards and Practice',
@@ -210,6 +217,34 @@ export const MODULES = [
     blurb: 'Cooperatives Act 2074, regulation of savings and credit cooperatives, loan classification and provisioning, distribution of surplus, tax, accounts and audit.',
     sections: [
       { id: 'coop-hub', title: 'Cooperative Knowledge Hub', planned: ['Compliance calendar', 'Loan classification and provisioning', 'Distribution of net surplus and funds', 'Taxation of cooperatives', 'Accounts and audit'] },
+    ],
+  },
+  {
+    id: 'advisory',
+    title: 'Advisory: Due Diligence, Valuation and Projections',
+    short: 'Advisory',
+    icon: 'Scale',
+    accent: '#7a5a1e',
+    accentDark: '#d9b46a',
+    blurb: 'Financial due diligence, business valuation, projected financial statements for loans and investors, and lawful tax planning.',
+    sections: [
+      { id: 'due-diligence', title: 'Due Diligence', planned: ['Financial due diligence', 'Request list and report'] },
+      { id: 'valuation', title: 'Valuation', planned: ['Valuation in Nepal practice', 'DCF worked example'] },
+      { id: 'projections', title: 'Projections and Loan Proposals', planned: ['Projected statements, DPR and DSCR'] },
+      { id: 'tax-planning', title: 'Tax Planning', planned: ['Individuals', 'Businesses'] },
+    ],
+  },
+  {
+    id: 'cases',
+    title: 'Case Studies',
+    short: 'Cases',
+    icon: 'BookMarked',
+    accent: '#4d5b6b',
+    accentDark: '#a9b8c8',
+    blurb: 'Worked practice cases on tax, VAT, TDS, audit and company law, built from situations that arise in Nepali practice, with the reasoning and the computation.',
+    sections: [
+      { id: 'tax-cases', title: 'Tax, VAT and TDS Cases', planned: ['Income tax cases', 'VAT and TDS cases'] },
+      { id: 'audit-law-cases', title: 'Audit and Company Law Cases', planned: ['Audit cases', 'Company and labour law cases'] },
     ],
   },
   {

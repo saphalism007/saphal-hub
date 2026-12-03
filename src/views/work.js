@@ -13,8 +13,9 @@ import {
 } from '../lib/work.js';
 import { downloadFile } from '../lib/share.js';
 import { getMeta } from '../lib/content.js';
+import { fyTree, fyStart as fyOf } from '../lib/fy.js';
 
-const ui = { v: 'today', status: 'open', client: '', who: '', q: '', cq: '' };
+const ui = { v: 'today', status: 'open', client: '', who: '', q: '', cq: '', cg: 'group' };
 const VIEWS = [['today', 'Today'], ['tasks', 'Tasks'], ['clients', 'Clients'], ['templates', 'Checklists']];
 const STATUS_LABEL = Object.fromEntries(STATUSES);
 
@@ -110,6 +111,8 @@ function clientForm(c) {
     </div>
     <div class="row2">${f('phone', 'Phone', c.phone, 'type="tel" inputmode="tel"')}${f('email', 'Email', c.email, 'type="email" inputmode="email"')}</div>
     <div class="row2">${f('address', 'Address', c.address)}${f('fee', 'Fee or retainer', c.fee)}</div>
+    <div class="row2"><div class="field"><label for="cl-group">Group</label><input class="input" id="cl-group" name="group" value="${esc(c.group || '')}" list="cl-groups" autocomplete="off" placeholder="For example Audit clients, Retainer, Cooperatives" /><datalist id="cl-groups">${[...new Set(store.get().clients.map((x) => x.group).filter(Boolean))].map((g) => `<option value="${esc(g)}">`).join('')}</datalist></div>
+      <div class="field"><label for="cl-fye">Engaged since (FY)</label><input class="input" id="cl-fye" name="sinceFy" value="${esc(c.sinceFy || '')}" placeholder="2083/84" autocomplete="off" /></div></div>
     <fieldset class="dl-ticks"><legend class="label">Compliances that apply (these create the client's deadlines)</legend>
       ${COMPLIANCES.map((x) => `<label class="checkline"><input type="checkbox" name="tick" value="${x.id}"${(c.ticks || []).includes(x.id) ? ' checked' : ''} /> <span>${esc(x.label)}</span></label>`).join('')}
     </fieldset>
@@ -188,18 +191,44 @@ function tasksScreen(s, now) {
 
 function clientsScreen(s, now) {
   const q = ui.cq.trim().toLowerCase();
-  const all = s.clients.filter((c) => !c.archived && (!q || `${c.name} ${c.pan} ${c.contact}`.toLowerCase().includes(q)));
+  const all = s.clients.filter((c) => !c.archived && (!q || `${c.name} ${c.pan} ${c.contact} ${c.group || ''} ${c.phone || ''}`.toLowerCase().includes(q)));
   const fy = fyStartOf(adToBs(now));
   const dls = buildDeadlines(s, fy, now);
-  return `<div class="dl-filters"><input class="input" type="search" data-filter="cq" value="${esc(ui.cq)}" placeholder="Search clients by name, PAN or contact" aria-label="Search clients" /></div>
-    ${all.length ? `<ul class="card list">${all.map((c) => {
-      const open = s.tasks.filter((t) => t.clientId === c.id && t.status !== 'done');
-      const late = open.filter((t) => bucketOf(t, now) === 'overdue').length + dls.filter((d) => d.clientId === c.id && d.status === 'overdue').length;
-      const reqs = (c.reqs || []).filter((r) => !r.done).length;
-      const bits = [CLIENT_TYPES.find(([v]) => v === c.type)?.[1], c.pan && `PAN ${c.pan}`, `${open.length} open task${open.length === 1 ? '' : 's'}`, late && `${late} overdue`, reqs && `${reqs} awaited from client`].filter(Boolean);
-      return `<li><a class="list-item" href="#/work/client/${esc(c.id)}"><span class="grow"><span class="t">${esc(c.name)}</span><span class="s">${esc(bits.join('. '))}</span></span>${icon('ChevronRight', 'i chev')}</a></li>`;
-    }).join('')}</ul>` : `<div class="card card-pad"><p class="small muted">${q ? 'No client matches.' : 'No clients yet. Add one to keep their details, tasks, deadlines and the documents you are waiting for in one place.'}</p></div>`}
+  const typeLabel = (c) => CLIENT_TYPES.find(([v]) => v === c.type)?.[1] || 'Other';
+  const row = (c) => {
+    const open = s.tasks.filter((t) => t.clientId === c.id && t.status !== 'done');
+    const late = open.filter((t) => bucketOf(t, now) === 'overdue').length + dls.filter((d) => d.clientId === c.id && d.status === 'overdue').length;
+    const reqs = (c.reqs || []).filter((r) => !r.done).length;
+    const bits = [ui.cg !== 'type' && typeLabel(c), c.pan && `PAN ${c.pan}`, `${open.length} open task${open.length === 1 ? '' : 's'}`, late && `${late} overdue`, reqs && `${reqs} awaited from client`].filter(Boolean);
+    return `<li><a class="list-item" href="#/work/client/${esc(c.id)}"><span class="grow"><span class="t">${late ? '<span class="flag flag-high">Overdue</span> ' : ''}${esc(c.name)}</span><span class="s">${esc(bits.join('. '))}</span></span>${icon('ChevronRight', 'i chev')}</a></li>`;
+  };
+  const keyOf = ui.cg === 'type' ? typeLabel : ui.cg === 'az' ? (c) => (c.name[0] || '#').toUpperCase() : (c) => c.group || 'No group';
+  const groups = [...new Set(all.map(keyOf))].sort((a, b) => (a === 'No group') - (b === 'No group') || a.localeCompare(b));
+  return `<div class="dl-filters"><input class="input" type="search" data-filter="cq" value="${esc(ui.cq)}" placeholder="Search clients by name, PAN, group or contact" aria-label="Search clients" />
+      <div class="segmented" role="group" aria-label="Arrange clients">${[['group', 'By group'], ['type', 'By type'], ['az', 'A to Z']].map(([k, l]) => `<button type="button" data-cg="${k}" aria-pressed="${ui.cg === k}">${l}</button>`).join('')}</div></div>
+    <p class="small muted">${all.length} client${all.length === 1 ? '' : 's'}${q ? ' match' : ''}.</p>
+    ${all.length ? groups.map((g) => `<section class="section" style="margin-top:var(--s-3)"><div class="section-head"><h2 class="section-title">${esc(g)} <span class="muted">(${all.filter((c) => keyOf(c) === g).length})</span></h2></div>
+      <ul class="card list">${all.filter((c) => keyOf(c) === g).map(row).join('')}</ul></section>`).join('') : `<div class="card card-pad"><p class="small muted">${q ? 'No client matches.' : 'No clients yet. Add one to keep their details, tasks, deadlines and the documents you are waiting for in one place.'}</p></div>`}
     ${s.clients.some((c) => c.archived) ? `<p class="small muted section">Archived: ${s.clients.filter((c) => c.archived).map((c) => `<a href="#/work/client/${esc(c.id)}">${esc(c.name)}</a>`).join(', ')}</p>` : ''}`;
+}
+
+/** Everything about one client by fiscal year, month and day: tasks, log entries, diary and notes. */
+function clientYears(s, c) {
+  const items = [
+    ...s.tasks.filter((t) => t.clientId === c.id).map((t) => ({ k: 'task', d: t.status === 'done' && t.doneAt ? isoDay(new Date(t.doneAt)) : t.due, t })),
+    ...(c.log || []).map((l) => ({ k: 'log', d: isoDay(new Date(l.at)), l })),
+    ...(s.docs || []).filter((x) => x.clientId === c.id && x.kind !== 'folder').map((x) => ({ k: 'doc', d: x.date || isoDay(new Date(x.updatedAt)), x })),
+  ];
+  const tree = fyTree(items, (i) => i.d);
+  if (!tree.length) return '<div class="card"><p class="empty">Tasks, log entries and diary entries for this client appear here, filed by fiscal year, month and day.</p></div>';
+  const cur = fyOf(adToBs(new Date()));
+  const line = (i) => i.k === 'task' ? `<li class="nb-task${i.t.status === 'done' ? ' is-done' : ''}">${icon(i.t.status === 'done' ? 'CircleCheck' : 'ListTodo')}<button type="button" class="linklike" data-a="open-task" data-id="${esc(i.t.id)}">${esc(i.t.title)}</button><span class="muted"> ${i.t.status === 'done' ? 'done' : STATUS_LABEL[i.t.status] || 'due'}</span></li>`
+    : i.k === 'log' ? `<li class="nb-task">${icon('StickyNote')}<span>${esc(i.l.text)}</span></li>`
+    : `<li class="nb-task">${icon(i.x.kind === 'diary' ? 'NotebookPen' : 'FileText')}<a href="#/notebook/${esc(i.x.id)}">${esc((i.x.title || i.x.body || 'Untitled').split('\n')[0].slice(0, 100))}</a></li>`;
+  return tree.map((f) => `<details class="card nb-month"${f.fy === cur || tree.length === 1 ? ' open' : ''}><summary><span class="t">FY ${esc(f.label)}</span><span class="muted small">${f.count} item${f.count === 1 ? '' : 's'}</span>${icon('ChevronDown', 'i chev')}</summary>
+    ${f.months.map((m) => `<div class="nb-day"><div class="nb-day-head"><span>${esc(m.label)}</span><span class="muted">${m.count}</span></div>
+      ${m.days.map((d) => `<div class="cy-day"><div class="xsmall muted">${esc(formatBs(d.bs))}, ${esc(formatAd(fromIso(d.iso)))}</div><ul class="nb-items">${d.items.map(line).join('')}</ul></div>`).join('')}</div>`).join('')}
+  </details>`).join('');
 }
 
 function templatesScreen() {
@@ -223,7 +252,7 @@ function clientScreen(s, c, now) {
   const log = c.log || [];
   const kv = [['PAN', c.pan], ['Type', CLIENT_TYPES.find(([v]) => v === c.type)?.[1]], ['Contact', c.contact],
     ['Phone', c.phone && `<a href="tel:${esc(c.phone.replace(/[^0-9+]/g, ''))}">${esc(c.phone)}</a>`, true],
-    ['Email', c.email && `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`, true], ['Address', c.address], ['Fee', c.fee],
+    ['Email', c.email && `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`, true], ['Address', c.address], ['Fee', c.fee], ['Group', c.group], ['Engaged since', c.sinceFy && `FY ${c.sinceFy}`],
     ['Compliances', (c.ticks || []).map((t) => complianceById(t)?.short).filter(Boolean).join(', ')]].filter(([, v]) => v);
   return `
     <div class="btn-row">
@@ -248,6 +277,12 @@ function clientScreen(s, c, now) {
     </div>
     <section class="section"><div class="section-head"><h2 class="section-title">Open tasks <span class="muted">(${open.length})</span></h2></div>${taskList(s, open, now, { showClient: false }) || '<div class="card"><p class="empty">No open tasks.</p></div>'}</section>
     <section class="section"><div class="section-head"><h2 class="section-title">Next statutory deadlines</h2><a href="#/deadlines">All deadlines</a></div>${dls.length ? `<ul class="card list dl-list">${dls.map((d) => `<li class="dl-row is-${d.status}"><label class="dl-tick"><input type="checkbox" data-dl-done="${esc(d.key)}" aria-label="Done: ${esc(d.title)}" /></label><div class="grow"><div class="t">${esc(d.title)}</div><div class="s">${esc(formatBs(d.dueBs))} (${esc(formatAd(d.dueAd))})</div></div></li>`).join('')}</ul>` : '<div class="card"><p class="empty">Tick the compliances that apply under Edit to see this client\'s due dates.</p></div>'}</section>
+    <section class="section"><div class="section-head"><h2 class="section-title">Diary and notes</h2>
+        <div class="btn-row"><a class="btn" href="#/notebook/new?kind=diary&client=${esc(c.id)}">${icon('NotebookPen')}Diary entry</a><a class="btn btn-quiet" href="#/notebook/new?kind=note&client=${esc(c.id)}">${icon('FilePlus')}Note</a></div></div>
+      ${(() => { const ds = (s.docs || []).filter((x) => x.clientId === c.id && x.kind !== 'folder').sort((a, b) => (b.date || isoDay(new Date(b.updatedAt))).localeCompare(a.date || isoDay(new Date(a.updatedAt)))).slice(0, 6);
+        return ds.length ? `<ul class="card list">${ds.map((x) => `<li><a class="list-item" href="#/notebook/${esc(x.id)}"><span class="grow"><span class="t">${esc((x.title || x.body || 'Untitled').split('\n')[0].slice(0, 100))}</span><span class="s">${esc(x.kind === 'diary' ? bsOf(x.date) : `Note, edited ${formatBs(adToBs(new Date(x.updatedAt)))}`)}</span></span>${icon('ChevronRight', 'i chev')}</a></li>`).join('')}</ul>` : '<div class="card"><p class="empty">No diary entries or notes for this client yet.</p></div>'; })()}
+    </section>
+    <section class="section"><div class="section-head"><h2 class="section-title">Year by year</h2></div>${clientYears(s, c)}</section>
     <section class="section"><div class="section-head"><h2 class="section-title">Work log</h2></div>
       <div class="card card-pad stack">
         <form class="wk-add" data-form="log"><input class="input" name="text" placeholder="Call, meeting or decision to record" autocomplete="off" /><button class="btn" type="submit">${icon('Plus')}Add</button></form>
@@ -280,7 +315,7 @@ export function render({ params }) {
     html: `${pageHead('Work', `${esc(formatBs(adToBs(new Date())))}, ${esc(formatAd(new Date()))}`)}
       <div class="wk-bar">
         <div class="segmented" role="tablist">${VIEWS.map(([k, l]) => `<button type="button" role="tab" data-view="${k}" aria-pressed="${ui.v === k}">${l}</button>`).join('')}</div>
-        <div class="btn-row"><button class="btn btn-primary" type="button" data-a="new-task">${icon('Plus')}Task</button><button class="btn" type="button" data-a="new-client">${icon('UserPlus')}Client</button></div>
+        <div class="btn-row"><button class="btn btn-primary" type="button" data-a="new-task">${icon('Plus')}Task</button><button class="btn" type="button" data-a="new-client">${icon('UserPlus')}Client</button><a class="btn" href="#/notebook">${icon('NotebookPen')}Diary</a></div>
       </div>
       <div data-slot="form"></div>
       <div data-slot="body">${screen(s)}</div>`,
@@ -327,6 +362,8 @@ function mount(root, clientId) {
   }));
 
   const onClick = (e) => {
+    const cgb = e.target.closest('[data-cg]');
+    if (cgb) { ui.cg = cgb.dataset.cg; redraw(); return; }
     const vb = e.target.closest('[data-view]');
     if (vb) { ui.v = vb.dataset.view; root.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b === vb))); history.replaceState(null, '', `#/work?v=${ui.v}`); closeForm(); redraw(); return; }
     const el = e.target.closest('[data-a]');
@@ -473,7 +510,7 @@ function mount(root, clientId) {
     } else if (kind === 'client') {
       const id = form.dataset.id;
       const g = (k) => String(fd.get(k) || '').trim();
-      const data = { name: g('name'), pan: g('pan'), type: fd.get('type'), contact: g('contact'), phone: g('phone'), email: g('email'), address: g('address'), fee: g('fee'), notes: g('notes'), ticks: fd.getAll('tick'), updatedAt: now };
+      const data = { name: g('name'), pan: g('pan'), type: fd.get('type'), contact: g('contact'), phone: g('phone'), email: g('email'), address: g('address'), fee: g('fee'), group: g('group'), sinceFy: g('sinceFy'), notes: g('notes'), ticks: fd.getAll('tick'), updatedAt: now };
       if (!data.name) return;
       let newId = id;
       store.update((st) => {

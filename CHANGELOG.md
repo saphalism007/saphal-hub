@@ -2,6 +2,23 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.5.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for an all in one app: more calculators and reading material, every rate in one place, import costing from the customs declaration, due diligence and valuation, audit guidance, NFRS standards, financial statements and projections, case studies, tax planning, a search that shows everything from the first letter, a client section filed by fiscal year, month and day, and a diary and notebook with the owner's own folders and notes. This release adds all of these. Points not confirmed from official text carry the Verify marker.
+
+### Added
+- Search everything: results from the first letter, narrowing with each letter, grouped by Library, Tools, Rates, Penalties, Clients, Tasks, Diary and notes, Checklists, Deadlines, Modules, Links and Pages, with filters and full text search of the library.
+- Diary and notebook: a daily diary filed by fiscal year, BS month and day, with tasks shown on their dates; a notebook with folders inside folders and notes that save as you type, pin, copy and share; entries can be tied to a client. Included in backups and Google Drive sync.
+- Clients: groups of your own (for example Audit clients, Retainer), arrange by group, type or A to Z, overdue flag, Engaged since, a Year by year view of everything for the client by fiscal year, month and day, and Diary and notes on the client page.
+- New calculators: All rates (every slab, TDS rate, entity rate, capital gains, VAT, advance tax, depreciation, payroll and OCR fines on one filterable page), Import landed cost from the pragyapan patra, Business valuation (DCF with net asset and earnings cross checks), Projection and DSCR, Loan instalment and schedule. Tools are now grouped.
+- Advisory module: financial due diligence, request list and report outline, valuation in Nepal practice, DCF worked example, projected statements with DPR and DSCR, tax planning for individuals and for businesses.
+- Case Studies module: income tax cases, VAT and TDS cases, audit and company law cases, each with facts, law and computation.
+- Audit: Running an Audit section with who needs an audit and starting an audit step by step.
+- Financial reporting: preparing financial statements from trial balance to signed set, and every NFRS and NAS in one table.
+- Tax: Import and Export section (import costing from the customs declaration, import and export compliance) and worked tax computations for FY 2083/84.
+- Compliance by Entity: individuals' personal duties, and a first year roadmap for a new business.
+- Home quick links to All rates, Import cost, Diary and Notebook.
+
 ## v1.4.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner asked for the library to cover every kind of client and every routine filing, a cooperative hub, book closing and cleanup guidance, links to official sites, a services page to show clients, and a new colourful app icon. This release adds two new modules and two new sections, the important links and services pages, two new Work checklists and the SH app icon. Points that could not be confirmed from official text carry the Verify marker.

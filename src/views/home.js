@@ -17,6 +17,10 @@ const QUICK = [
   { href: '#/tools/penalty', icon: 'Gavel', label: 'Penalty and interest' },
   { href: '#/tools/date', icon: 'ArrowLeftRight', label: 'BS and AD dates' },
   { href: '#/tools/calendar', icon: 'CalendarDays', label: 'Nepali calendar' },
+  { href: '#/tools/rates', icon: 'Percent', label: 'All rates' },
+  { href: '#/tools/import-cost', icon: 'Ship', label: 'Import cost' },
+  { href: '#/notebook', icon: 'NotebookPen', label: 'Diary' },
+  { href: '#/notebook?v=notes', icon: 'Folder', label: 'Notebook' },
   { href: '#/links', icon: 'Link', label: 'Important links' },
   { href: '#/services', icon: 'BriefcaseBusiness', label: 'Our services' },
 ];

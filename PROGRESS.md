@@ -111,6 +111,11 @@ Current phase: Phase 9 complete. Live at https://saphalism007.github.io/saphal-h
 Done: Compliance by Entity module (8 articles), Cooperatives module (5 articles), Books, Closing and Cleanup (2 articles), Online Filing Guides (5 articles), Important links page, Our services page, two Work checklists, SH app icon.
 Pending from the owner's request: penalty coverage for every remaining law, import and export compliance guide, costing guidance, more calculators. The Obsidian vault was not found on this Mac (no .obsidian folder under Documents or iCloud).
 
+## v1.5.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: universal search, diary and notebook (store key docs, synced), client groups and year by year view, five new tools (rates, import cost, valuation, projection, loan), Advisory and Case Studies modules, Running an Audit, Preparing Financial Statements, NFRS index, Import and Export, worked computations, individuals and new business roadmap. Tests: 31.
+Pending: penalty coverage for remaining laws, costing guidance in practice form, more sector guides, Obsidian vault review.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
@@ -194,3 +199,10 @@ Pending from the owner's request: penalty coverage for every remaining law, impo
 55. Cooperative promotion fund rate: 0.5 percent of the remaining surplus per Section 70 (one English translation shows 0.25 percent).
 56. Cooperative income tax rates (5, 7, 10 and 10, 15, 20 percent by area) and 6 percent final TDS on members' interest; confirm with the Finance Act 2083 schedule.
 57. Online filing guides: portal menu names and upload formats for e-TDS, the invoice level reporting limit in the VAT return, current ITR form list, OCR online login, SSF member claim portal.
+
+58. EXIM code requirement and the issuing office; NRB period for bringing export proceeds home; current exporter cash incentive and duty drawback schemes.
+59. Audit requirement for sole proprietors and partnerships above a turnover level (tax practice or rule), and whether a salaried person with one employer must file a return.
+60. Valuation rules set by SEBON (premium pricing) and NRB or DoI (foreign investment) for the current year.
+61. NFRS 17 adoption status and any ASB carve outs in the current NFRS list.
+62. Companies Act section restricting loans to directors, for the audit case study.
+63. Rent TDS: whether 10 percent on rent to an individual is final; day count used for VAT late fees.
