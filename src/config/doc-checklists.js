@@ -405,6 +405,19 @@ export const DOC_LISTS = [
     tips: ['A fixed date each month keeps VAT and TDS filings on time by the 25th.'],
   },
   {
+    id: 'ird-notice', group: 'annual', title: 'Reply to an IRD notice or assessment', office: 'IRD tax office',
+    docs: [
+      ['notice', 'Copy of the notice with the date received and the reply deadline'],
+      ['ret', 'Returns for the year in question (income tax, VAT, TDS)'],
+      ['fs', 'Audited financial statements and tax computation'],
+      ['ledger', 'Ledgers and invoices for the items the notice questions'],
+      ['bank', 'Bank statements supporting the payments'],
+      ['auth', 'Authority letter for the person replying'],
+      ['reply', 'Written reply with each point answered and evidence indexed'],
+    ],
+    tips: ['Diary the deadline the day the notice arrives; ask for more time in writing before it lapses.', 'For an assessment you disagree with, check the time limit for administrative review.'],
+  },
+  {
     id: 'renew', group: 'annual', title: 'Yearly renewals', office: 'Various', article: 'law/lifecycle/04-annual-and-event-compliance',
     docs: [
       ['ward', 'Ward registration renewal with business tax'],

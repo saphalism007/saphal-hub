@@ -180,6 +180,10 @@ Done: scroll bars and phone chip rows. Tests: 68.
 
 Done: new client and monthly bookkeeping checklists. Tests: 68.
 
+## v1.18.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: IRD notice reply checklist. Tests: 68.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
