@@ -13,19 +13,20 @@ export const articlesIn = (moduleId, sectionId) =>
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 export const countIn = (moduleId) => manifest.filter((a) => a.module === moduleId).length;
 
-/** Fetch every article and the search index quietly, a few at a time, so the library works offline.
- * Runs once per version, only when online and the offline copy is active. */
-export async function warmArticles(version) {
+/** Make sure every article and the search index are saved for offline use. Checks what is actually in
+ * the offline store and fetches only what is missing, a few at a time, when online. */
+const searchLoader = () => import('virtual:search-index');
+const chunkUrl = (fn) => { const m = String(fn).match(/import\(\s*["'`]([^"'`]+\.js)["'`]/); return m ? new URL(m[1], import.meta.url).href : null; };
+export async function warmArticles() {
   try {
-    if (!navigator.onLine || !navigator.serviceWorker?.controller) return;
-    if (localStorage.getItem('scil.warm') === version) return;
-    const list = Object.values(loaders);
-    for (let i = 0; i < list.length; i += 6) {
-      await Promise.all(list.slice(i, i + 6).map((l) => l().catch(() => {})));
+    if (!navigator.onLine || !navigator.serviceWorker?.controller || !('caches' in window)) return;
+    const urls = [...Object.values(loaders), searchLoader].map(chunkUrl).filter(Boolean);
+    const missing = [];
+    for (const u of urls) if (!(await caches.match(u))) missing.push(u);
+    for (let i = 0; i < missing.length; i += 6) {
+      await Promise.all(missing.slice(i, i + 6).map((u) => fetch(u).catch(() => {})));
       await new Promise((r) => setTimeout(r, 120));
     }
-    await import('virtual:search-index').catch(() => {});
-    localStorage.setItem('scil.warm', version);
   } catch { /* try again next time */ }
 }
 

@@ -224,6 +224,10 @@ Done: Update now reloads at once (unregister no longer awaited, caches cleared f
 
 Done: small precache (app shell only), runtime cache for articles and search index, background warm of all articles once per version. Verify: Mac Safari moves off v1.20.0 and tallies.
 
+## v1.23.3, 3 December 2026 (17 Mangsir 2083)
+
+Done: offline article saving checks the offline store and fills gaps on every online open.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

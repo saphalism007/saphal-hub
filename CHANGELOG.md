@@ -2,6 +2,13 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.23.3, 3 December 2026 (17 Mangsir 2083)
+
+Summary: Background saving of articles for offline use now checks what is actually saved on the device and fetches only what is missing, every time the app opens online, instead of trusting a one time mark.
+
+### Fixed
+- Articles and the search index are reliably saved for offline use after an update, even when the update finished while the old version was still running.
+
 ## v1.23.2, 3 December 2026 (17 Mangsir 2083)
 
 Summary: Safari on the Mac stayed on v1.20.0 and Check for update did nothing. Version 1.20.0 waits for the whole new offline copy, about 390 files, to download before it reacts, and Safari could stall on that. The update download is now about a third of the size, so it finishes quickly in Safari as well, and the articles are saved for offline use afterwards.
