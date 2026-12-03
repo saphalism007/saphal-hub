@@ -1,5 +1,7 @@
 // The calculator list, shared by the Tools page, Home and search.
 export const TOOLS = [
+  { id: 'journal', href: '#/journal', icon: 'BookText', title: 'Journal entries', blurb: 'Over 70 Nepal entries: VAT, TDS, SSF payroll, assets, year end, imports, equity, deferred tax, NFRS, cooperatives. Fill in amounts, they balance.', group: 'Accounting', keys: 'journal entry entries accounting double entry debit credit vat tds ssf lease deferred tax' },
+  { id: 'fines', href: '#/fines', icon: 'Table', title: 'Penalties, fines, fees and interest', blurb: 'Every provision across tax, company, labour, customs, securities and AML in one searchable table, with OCR fee schedules.', group: 'Rates', keys: 'penalty fine fee interest late filing table ocr fine' },
   { id: 'rates', icon: 'Percent', title: `All rates, FY 2083/84`, blurb: 'Tax slabs, TDS, entity rates, capital gains, VAT, advance tax, depreciation, payroll and OCR fines on one page.', group: 'Rates', keys: 'tds rates slabs tax rate table corporate vat ssf minimum wage' },
   { id: 'calc', icon: 'Calculator', title: 'Smart calculator and converter', blurb: 'Calculator with history and tax keys, every unit including ropani, bigha and tola, and every currency at NRB rates.', group: 'Everyday', keys: 'calculator unit converter currency length area land ropani aana bigha kattha dhur tola weight temperature volume speed data' },
   { id: 'forex', icon: 'Banknote', title: 'NRB exchange rates, live', blurb: 'Today\'s Nepal Rastra Bank buying and selling rates with a converter. Works offline with the last rates.', group: 'Everyday', keys: 'forex exchange rate dollar usd inr nrb currency' },
@@ -16,6 +18,9 @@ export const TOOLS = [
   { id: 'projection', icon: 'TrendingUp', title: 'Projection and DSCR', blurb: 'Five year profit and cash projection with loan repayment and DSCR.', group: 'Advisory', keys: 'projection dscr bank loan business plan dpr' },
   { id: 'loan', icon: 'Landmark', title: 'Loan instalment and schedule', blurb: 'EMI, interest and principal by period and by year.', group: 'Advisory', keys: 'emi loan amortisation interest' },
   { id: 'finance', icon: 'ChartLine', title: 'AFM and Cost calculators', blurb: 'NPV, IRR, WACC, EOQ, break even.', group: 'Advisory', keys: 'npv irr wacc eoq break even' },
+  { id: 'ratios', icon: 'Activity', title: 'Ratio analysis', blurb: 'Liquidity, margins, debtor and stock days, gearing, interest cover and DSCR, each with a reading.', group: 'Accounting', keys: 'ratio analysis current ratio quick gearing debt equity roe roce dscr debtor days analytical review' },
+  { id: 'cashflow', icon: 'Droplets', title: 'Cash flow statement', blurb: 'Indirect method from profit, working capital and investing and financing flows, with a cash check.', group: 'Accounting', keys: 'cash flow statement indirect method nas 7 operating investing financing' },
+  { id: 'interest', icon: 'Hourglass', title: 'Interest calculator', blurb: 'Late tax interest by month, simple and compound interest, fixed deposit after TDS.', group: 'Everyday', keys: 'interest simple compound fixed deposit late tax 119 months' },
   { id: 'date', icon: 'ArrowLeftRight', title: 'BS and AD date converter', blurb: 'Either way, with the weekday, days between two dates and the date after any number of days.', group: 'Dates', keys: 'convert nepali english date' },
   { id: 'calendar', icon: 'CalendarDays', title: 'Nepali calendar', blurb: 'BS months with AD dates, any year from 2000 to 2099.', group: 'Dates', keys: 'patro calendar month' },
 ];

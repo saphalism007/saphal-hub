@@ -13,24 +13,25 @@ import { RATES } from '../config/rates.js';
 import { LEARN_ITEMS } from '../config/github.js';
 import { GLOSSARY } from '../config/glossary.js';
 import { REGISTRATIONS, FIRM } from '../config/firm.js';
+import { JOURNALS } from '../config/journals.js';
 import { store } from './store.js';
 
 export const KINDS = [
-  ['article', 'Library', 'BookOpen'], ['tool', 'Tools', 'Calculator'], ['rate', 'Rates', 'Percent'], ['penalty', 'Penalties', 'Gavel'],
+  ['article', 'Library', 'BookOpen'], ['tool', 'Tools', 'Calculator'], ['journal', 'Journal entries', 'BookText'], ['rate', 'Rates', 'Percent'], ['penalty', 'Penalties', 'Gavel'],
   ['client', 'Clients', 'Users'], ['task', 'Tasks', 'ListTodo'], ['doc', 'Diary and notes', 'NotebookPen'], ['checklist', 'Checklists', 'ListChecks'],
   ['compliance', 'Deadlines', 'CalendarClock'], ['module', 'Modules', 'Library'], ['link', 'Links', 'Globe'], ['page', 'Pages', 'Compass'],
 ];
 export const KIND_LABEL = Object.fromEntries(KINDS.map(([k, l]) => [k, l]));
 export const KIND_ICON = Object.fromEntries(KINDS.map(([k, , i]) => [k, i]));
 // Filter chips group a few kinds together.
-export const FILTERS = [['', 'All'], ['article', 'Library'], ['tool,rate,penalty', 'Tools and rates'], ['client,task,checklist,compliance', 'Work'], ['doc', 'Notes'], ['link,module,page', 'Links and pages']];
+export const FILTERS = [['', 'All'], ['article', 'Library'], ['tool,rate,penalty,journal', 'Tools and rates'], ['client,task,checklist,compliance', 'Work'], ['doc', 'Notes'], ['link,module,page', 'Links and pages']];
 
 const PAGES = [
   ['Home', '#/', 'start today dashboard'], ['Library', '#/library', 'modules articles'], ['Tools', '#/tools', 'calculators'],
   ['Work: Today', '#/work', 'to do daily list reminders'], ['Work: Tasks', '#/work?v=tasks', 'all tasks'], ['Work: Clients', '#/work?v=clients', 'client list'],
   ['Work: Checklists', '#/work?v=templates', 'templates compliance checklist'], ['Deadlines', '#/deadlines', 'due dates statutory compliance calendar'],
   ['Diary', '#/notebook', 'daily diary journal fiscal year month day'], ['Notebook', '#/notebook?v=notes', 'folders files notes'],
-  ['Bookmarks and notes', '#/saved', 'saved highlights'], ['My Firm', '#/firm', 'my firm profile cv registration renewal cop membership pan website casaphalmaharjan contact card passport citizenship private'], ['Time', '#/time', 'timer time tracking hours billable timesheet'], ['Drafts and letters', '#/drafts', 'engagement letter representation letter board minute agm notice confirmation consent letter template draft'], ['Fee bills', '#/bills', 'invoice fee note billing outstanding receivable payment'], ['Client messages', '#/messages', 'templates reminder viber whatsapp sms email nepali document request'], ['Glossary', '#/glossary', 'nepali english terms words meaning dictionary tax legal'], ['Compliance finder', '#/comply', 'which compliances apply wizard client duties obligations checklist new client'], ['AI assistants', '#/ai', 'claude chatgpt gemini notebooklm notebook lm ask ai chat openai google anthropic'], ['Learning hub', '#/learn', 'github projects study apps education saphal'], ['Important links', '#/links', 'ird ocr websites official'], ['Our services', '#/services', 'firm services contact'],
+  ['Bookmarks and notes', '#/saved', 'saved highlights'], ['My Firm', '#/firm', 'my firm profile cv registration renewal cop membership pan website casaphalmaharjan contact card passport citizenship private'], ['Time', '#/time', 'timer time tracking hours billable timesheet'], ['Drafts and letters', '#/drafts', 'engagement letter representation letter board minute agm notice confirmation consent letter template draft'], ['Journal entries', '#/journal', 'accounting entries debit credit double entry journal voucher'], ['Penalties, fines, fees and interest', '#/fines', 'penalty fine fee interest table late filing ocr'], ['Fee bills', '#/bills', 'invoice fee note billing outstanding receivable payment'], ['Client messages', '#/messages', 'templates reminder viber whatsapp sms email nepali document request'], ['Glossary', '#/glossary', 'nepali english terms words meaning dictionary tax legal'], ['Compliance finder', '#/comply', 'which compliances apply wizard client duties obligations checklist new client'], ['AI assistants', '#/ai', 'claude chatgpt gemini notebooklm notebook lm ask ai chat openai google anthropic'], ['Learning hub', '#/learn', 'github projects study apps education saphal'], ['Important links', '#/links', 'ird ocr websites official'], ['Our services', '#/services', 'firm services contact'],
   ['Settings', '#/settings', 'backup sync google drive theme text size team'], ['Version history', '#/versions', 'changelog what is new updates'],
   ['Search', '#/search', 'find'],
 ];
@@ -49,7 +50,7 @@ function buildStatic() {
     out.push({ kind: 'module', id: `m-${m.id}`, title: m.title, sub: m.blurb, href: `#/m/${m.id}`, keys: m.short, mod: m.id });
     for (const s of m.sections) out.push({ kind: 'module', id: `s-${m.id}-${s.id}`, title: s.title, sub: `Section of ${m.title}`, href: `#/m/${m.id}?s=${s.id}`, keys: '', mod: m.id });
   }
-  for (const t of TOOLS) out.push({ kind: 'tool', id: `t-${t.id}`, title: t.title, sub: t.blurb, href: `#/tools/${t.id}`, keys: `${t.keys || ''} calculator ${t.group}` });
+  for (const t of TOOLS) out.push({ kind: 'tool', id: `t-${t.id}`, title: t.title, sub: t.blurb, href: t.href || `#/tools/${t.id}`, keys: `${t.keys || ''} calculator ${t.group}` });
   for (const t of RATES.tds.items) out.push({ kind: 'rate', id: `r-tds-${t.id}`, title: `TDS: ${t.label}`, sub: pctS(t.rate), href: '#/tools/rates', keys: 'tds withholding rate' });
   for (const b of RATES.slabs.bands) out.push({ kind: 'rate', id: `r-slab-${b.upto}`, title: `Tax slab: ${b.label}`, sub: pctS(b.rate), href: '#/tools/rates', keys: 'slab individual salary income tax rate' });
   const C = RATES.corporate;
@@ -59,7 +60,8 @@ function buildStatic() {
   out.push({ kind: 'rate', id: 'r-ssf', title: 'SSF contribution', sub: `${pctS(RATES.labour.ssf.employer)} employer, ${pctS(RATES.labour.ssf.employee)} employee`, href: '#/tools/rates', keys: 'social security fund payroll' });
   out.push({ kind: 'rate', id: 'r-minwage', title: 'Minimum wage', sub: `${RATES.labour.minimumMonthly.toLocaleString('en-IN')} a month`, href: '#/tools/rates', keys: 'minimum salary labour' });
   Object.entries(RATES.depreciation.pools).forEach(([k, p]) => out.push({ kind: 'rate', id: `r-dep-${k}`, title: `Depreciation pool ${k}: ${p.label}`, sub: pctS(p.rate), href: '#/tools/rates', keys: 'depreciation schedule 2' }));
-  for (const p of PENALTIES) out.push({ kind: 'penalty', id: `p-${p.id}`, title: p.title, sub: `${p.act}, section ${p.section}. ${p.basis}`, href: '#/tools/penalty', keys: `fine interest late ${p.section}` });
+  for (const j of JOURNALS) out.push({ kind: 'journal', id: `j-${j.id}`, title: j.title, sub: j.when, href: `#/journal?e=${j.id}`, keys: `journal entry ${j.lines.map((l) => l[1]).join(' ')} ${j.ref}` });
+  for (const p of PENALTIES) out.push({ kind: 'penalty', id: `p-${p.id}`, title: p.title, sub: `${p.act}, section ${p.section}. ${p.basis}`, href: `#/tools/penalty?id=${p.id}`, keys: `fine interest late ${p.section}` });
   for (const c of CHECKLISTS) out.push({ kind: 'checklist', id: `c-${c.id}`, title: c.title, sub: `${c.group} checklist, ${c.steps.length} steps`, href: '#/work?v=templates', keys: c.steps.join(' ') });
   for (const c of COMPLIANCES) out.push({ kind: 'compliance', id: `d-${c.id}`, title: c.label, sub: 'Statutory deadline', href: '#/deadlines', keys: `${c.short} due date` });
   for (const g of LINK_GROUPS) for (const [name, url, note] of g.links) out.push({ kind: 'link', id: `l-${url}`, title: name, sub: note, href: url, external: true, keys: `${g.title} ${url}` });

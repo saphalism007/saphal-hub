@@ -36,6 +36,9 @@ const LOADERS = {
   loan: () => import('../tools/loan.js'),
   forex: () => import('../tools/forex.js'),
   calc: () => import('../tools/calc.js'),
+  ratios: () => import('../tools/ratios.js'),
+  interest: () => import('../tools/interest.js'),
+  cashflow: () => import('../tools/cashflow.js'),
 };
 
 export async function render({ params }) {
@@ -53,7 +56,7 @@ export async function render({ params }) {
   return {
     title: 'Tools',
     html: `${pageHead('Tools', 'Nepal calculators with step by step working. Every rate is sourced and dated in one rates file.')}
-      ${groups.map((g) => `<section class="section"><div class="section-head"><h2 class="section-title">${esc(g)}</h2></div><div class="grid">${TOOLS.filter((t) => t.group === g).map((t) => `<a class="card mod-card" href="#/tools/${t.id}">
+      ${groups.map((g) => `<section class="section"><div class="section-head"><h2 class="section-title">${esc(g)}</h2></div><div class="grid">${TOOLS.filter((t) => t.group === g).map((t) => `<a class="card mod-card" href="${t.href || `#/tools/${t.id}`}">
         <div class="mod-card-head"><span class="mod-icon">${icon(t.icon)}</span><h3>${esc(t.title)}</h3></div>
         <p>${esc(t.blurb)}</p></a>`).join('')}</div></section>`).join('')}`,
   };

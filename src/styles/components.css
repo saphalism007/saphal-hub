@@ -494,3 +494,15 @@ a.chip { text-decoration: none; color: var(--ink-2); display: inline-flex; align
   .draft-doc { border: 0; box-shadow: none; padding: 0; max-width: none; }
   body:has(#df-doc) .page-head { display: none; }
 }
+
+/* Journal entries */
+.je-vars { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: var(--s-2); }
+.je-vars label { font-size: 0.875rem; }
+.je-table td.je-cr { padding-left: var(--s-4); }
+.je-detail { scroll-margin-top: var(--s-8); }
+@media print { body:has(#je-detail) #je-list, body:has(#je-detail) .chips-row, body:has(#je-detail) .lk-filter { display: none; } }
+
+/* Penalties, fines, fees and interest */
+.fn-fees { align-items: start; }
+.fn-row td:first-child { min-width: 12rem; }
+.fn-row td:first-child a { font-weight: 600; }

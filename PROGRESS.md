@@ -130,6 +130,12 @@ Pending: owner loads the private profile on each device; international knowledge
 
 Done: new passport, visiting card and national ID read from the firm folder; private profile file updated (new passport, previous passport kept as replaced). Owner reloads the private file in My Firm on each device.
 
+## v1.8.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: private details sealed into the app (scripts/seal-private.mjs, src/config/private-sealed.js, src/lib/sealed.js; passcode kept in the gitignored firm folder, passcode.txt); journal entries (src/config/journals.js, src/lib/journal.js, #/journal); penalties table (#/fines); ratio, cash flow and interest tools; Accounting Hub section; five articles. Tests: 45.
+To change the passcode or the details: edit the private profile file, run node scripts/seal-private.mjs "<new passcode>", release.
+Pending: international knowledge hub when the owner asks.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
@@ -228,3 +234,6 @@ Done: new passport, visiting card and national ID read from the firm folder; pri
 69. Income tax return extension: current procedure and period on the IRD portal (used in the Drafts extension letter).
 70. Companies Act 2063 section for appointment of the auditor and the first auditor (client acceptance article).
 71. VAT registration threshold for services used in the fees and billing article.
+72. Journal entries marked Verify: VAT share withheld by government bodies (30% after 2083, earlier 50%), bonus provision method under the Bonus Act, VAT on stock lost and free samples, share premium use, tax on bonus shares, cooperative surplus percentages and loan loss and interest suspense rules.
+73. VAT late charges: day or month counting for the section 19 additional fee and section 26 interest (computing article, example 3).
+74. OCR late filing steps under Companies Act section 81: whether the steps add up or replace each other.

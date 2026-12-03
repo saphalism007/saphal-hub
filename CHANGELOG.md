@@ -2,6 +2,24 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.8.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: The owner asked for private details as plain text in the app with no files to load and no images or PDFs stored, and for many more features and much more knowledge: tax and law guidance, rates in tables, the full penalty, fine, fee and interest table, an accounting hub with journal entry guidance, projection ideas, while keeping the app fast. Because the app and its code are public, the identity details are built in as encrypted text that opens with the owner's passcode on each device.
+
+### Added
+- Private details built in: citizenship, national ID, passport (new and previous), date of birth, family and registration details now live inside the app as locked text. Enter the passcode once on a device; no file to load. Nothing readable by anyone else.
+- Journal entries: 82 entries for Nepal practice in 12 areas (VAT, TDS and advance tax, SSF and PF payroll, fixed assets, year end, bank and loans, imports and foreign currency, inventory, equity and dividend, current and deferred tax, NFRS, cooperatives and NGOs). Put in your amounts and each entry balances itself; copy or print.
+- Penalties, fines, fees and interest: every provision across 10 laws in one searchable table, the interest charges on their own, OCR late filing fines and registration fees, each linked to the calculator.
+- Ratio analysis: liquidity, margins, returns, debtor, stock and creditor days, cash cycle, gearing, interest cover and DSCR, each with a reading.
+- Cash flow statement builder, indirect method, with a check against closing cash.
+- Interest calculator: late tax interest by month (part month as a month), simple and compound interest, fixed deposit after TDS.
+- Journal entries and every entry in search; new tools on Home, in the sidebar and under Tools.
+
+### Content updated
+- New Accounting Hub section: Journal entries in Nepal practice; Model chart of accounts; Monthly reconciliations.
+- New: Projection assumptions and ideas that hold up.
+- New: Computing interest, fees and fines in practice, with four worked examples.
+
 ## v1.7.1, 3 December 2026 (17 Mangsir 2083)
 
 Summary: The owner added a new passport, the firm visiting card and the national ID card to the firm folder. The visiting card and national ID agree with what the app already holds. The new passport replaces the old one in the private profile file, so the expiry alert now follows the new passport. No identity numbers are in the public app.

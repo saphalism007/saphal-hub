@@ -84,6 +84,7 @@ export const MODULES = [
     phase: 4,
     blurb: 'All four Nepal frameworks: full NFRS, NFRS for SMEs, NAS for Micro Entities and NAS for NPOs.',
     sections: [
+      { id: 'accounting-hub', title: 'Accounting Hub: entries, charts and reconciliations', planned: ['Journal entries in Nepal practice', 'Model chart of accounts', 'Monthly reconciliations'] },
       { id: 'statements', title: 'Preparing Financial Statements', planned: ['From trial balance to signed statements', 'Notes, policies and disclosure checklist'] },
       { id: 'framework-guide', title: 'Which framework applies?', phase: 4, planned: ['ASB and ICAN applicability criteria and thresholds', 'Comparison of the four frameworks', 'Model financial statement formats'] },
       { id: 'nfrs', title: 'Full NFRS', phase: 4, planned: ['Conceptual Framework', 'Every NFRS and NAS as adopted by ASB Nepal', 'Nepal specific carve outs and effective dates'] },

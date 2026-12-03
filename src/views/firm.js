@@ -1,5 +1,5 @@
 // My Firm (#/firm): everything about the firm and the proprietor in one place: registrations, renewals with
-// days left, profile and career, contact card to share, website, and private details loaded from a local file.
+// days left, profile and career, contact card to share, website, and private details sealed into the app as locked text.
 import { FIRM, REGISTRATIONS, PROPRIETOR } from '../config/firm.js';
 import { renewals } from '../lib/renewals.js';
 import { store } from '../lib/store.js';
@@ -92,12 +92,13 @@ function privateTab(s) {
       ${row('ICAN firm renewal', p.icanFirmRenewal && `FY ${p.icanFirmRenewal.fiscalYear}, valid to ${p.icanFirmRenewal.validUpto}, receipt ${p.icanFirmRenewal.receipt}`)}
     </div></div>
     <div class="btn-row section"><button class="btn" type="button" data-a="forget">${icon('Trash2')} Remove private details from this device</button></div>`
-    : `<div class="card card-pad stack"><p>Private details (citizenship, national ID, passport, date of birth, parents' names) are not part of the published app. They were extracted into a file on your Mac:</p>
-      <p class="small"><code>Saphal &amp; Associates, Chartered Accountants/saphal-private-profile.json</code></p>
-      <p class="small">Load it here once. It is then kept on this device and, if Google Drive sync is on, in your own Drive, so your other devices get it too.</p></div>`;
+    : `<form class="card card-pad stack" id="pv-open" autocomplete="off" onsubmit="return false">
+      <p>Your citizenship, national ID and passport numbers, date of birth and family details are built into the app as locked text. Enter your passcode once on this device to open them.</p>
+      <div class="field"><label for="pv-pass">Passcode</label><input class="input" id="pv-pass" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></div>
+      <button class="btn btn-primary" type="submit" data-a="open-private" style="width:max-content">${icon('Lock')} Open private details</button>
+      <p class="xsmall muted">The app is public, so these details stay locked for everyone else. Once opened they are kept on this device and in your own Google Drive if sync is on.</p></form>`;
   return `${body}
-    <div class="card card-pad stack section"><label class="btn btn-primary" style="width:max-content">${icon('Upload')} Load private details file<input type="file" accept="application/json,.json" id="pv-file" hidden></label>
-    <p class="xsmall muted">Keep this screen private when you share your screen or hand over the device.</p></div>`;
+    <p class="xsmall muted section">Keep this screen private when you share your screen or hand over the device.</p>`;
 }
 
 export function render({ query }) {
@@ -124,7 +125,12 @@ export function render({ query }) {
           touch((p) => p.items.push({ id: uid(), title: t, due: d, note: root.querySelector('#rn-n').value.trim() }));
           rerender();
         }
-        if (a === 'forget' && confirm('Remove the private details from this device? Your file on the Mac is not touched.')) { touch((p) => { p.private = null; }); rerender(); }
+        if (a === 'open-private') {
+          const btn = e.target.closest('[data-a]'); btn.disabled = true;
+          try { const { unseal } = await import('../lib/sealed.js'); const pv = await unseal(root.querySelector('#pv-pass').value); touch((p) => { p.private = pv; }); toast('Private details opened'); rerender(); }
+          catch (err) { toast(err.message || 'Could not open'); btn.disabled = false; }
+        }
+        if (a === 'forget' && confirm('Remove the private details from this device? You can open them again with your passcode.')) { touch((p) => { p.private = null; }); rerender(); }
         const dn = e.target.closest('[data-done]');
         if (dn) { const k = dn.dataset.done; touch((p) => { if (p.done[k]) delete p.done[k]; else p.done[k] = Date.now(); }); rerender(); }
         const del = e.target.closest('[data-del-item]');
@@ -132,17 +138,8 @@ export function render({ query }) {
         const cp = e.target.closest('[data-copy]');
         if (cp && (await copyText(cp.dataset.copy))) toast('Copied');
       };
-      const onChange = async (e) => {
-        if (e.target.id !== 'pv-file' || !e.target.files[0]) return;
-        try {
-          const j = JSON.parse(await e.target.files[0].text());
-          if (j.app !== 'saphal-hub-profile' || !j.private) throw new Error('This is not a Saphal Hub profile file.');
-          touch((p) => { p.private = j.private; });
-          toast('Private details loaded'); rerender();
-        } catch (err) { toast(err.message || 'Could not read the file'); }
-      };
-      root.addEventListener('click', onClick); root.addEventListener('change', onChange);
-      return () => { root.removeEventListener('click', onClick); root.removeEventListener('change', onChange); };
+      root.addEventListener('click', onClick);
+      return () => root.removeEventListener('click', onClick);
     },
   };
 }
