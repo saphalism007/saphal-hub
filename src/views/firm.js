@@ -4,7 +4,7 @@ import { FIRM, REGISTRATIONS, PROPRIETOR } from '../config/firm.js';
 import { renewals } from '../lib/renewals.js';
 import { store } from '../lib/store.js';
 import { uid } from '../lib/work.js';
-import { formatBs, adToBs } from '../lib/nepali-date.js';
+import { formatBs, formatAd, adToBs } from '../lib/nepali-date.js';
 import { esc, copyText, toast } from '../lib/dom.js';
 import { icon } from '../lib/icons.js';
 import { pageHead } from './_parts.js';
@@ -49,7 +49,7 @@ function overview(s) {
 function renewalsTab(s) {
   const list = renewals(s);
   return `<div class="card"><div class="list">${list.map((r) => `<div class="list-item rn-${r.status}">
-      <span class="grow"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.dueBs)} (${esc(r.dueIso)}). ${esc(LEFT(r))}. ${esc(r.note)}</span></span>
+      <span class="grow"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.dueBs)} (${esc(formatAd(r.due))}). ${esc(LEFT(r))}. ${esc(r.note)}</span></span>
       <span class="btn-row">${r.link ? `<a class="icon-btn" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Open site">${icon('ExternalLink')}</a>` : ''}
       <button class="btn" type="button" data-done="${esc(`${r.key}|${r.dueIso}`)}" aria-pressed="${r.done}">${r.done ? 'Renewed' : 'Mark renewed'}</button>
       ${r.source === 'own' ? `<button class="icon-btn" type="button" data-del-item="${esc(r.id)}" aria-label="Remove">${icon('Trash2')}</button>` : ''}</span></div>`).join('')}</div></div>

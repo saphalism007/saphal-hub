@@ -2,6 +2,21 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.21.0, 3 December 2026 (17 Mangsir 2083)
+
+Summary: BS is now the main date across the app, with AD alongside, because compliance in Nepal runs on BS. Added an Obsidian section for the three vaults, and the logo inside the app now matches the home screen icon.
+
+### Added
+- Obsidian vaults screen (#/obsidian): open Saphal CA Intelligence, Saphal Market Intelligence and Saphal Knowledge Universe in one tap, search a vault, quick capture a note, and ready notes for client meetings, IRD notices, practice learnings, market notes and ideas, dated in BS with AD.
+- Save to Obsidian button on every article: keeps the title, summary and link in the CA vault.
+- A BS readout under every date picker that had none (Time, My Firm renewals and others), updated as the date changes.
+- Obsidian on the sidebar, All features and the Home quick tools.
+
+### Changed
+- Dates read BS first with AD after everywhere: the top bar, article dates, printouts, forex and penalty results, My Firm renewals and the Time log.
+- The Home date now reads in BS with the Nepali month name and opens the Nepali calendar.
+- The logo in the sidebar and top bar is now the Saphal Hub app icon, the same as on the home screen.
+
 ## v1.20.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: One more checklist within the remaining session limit.

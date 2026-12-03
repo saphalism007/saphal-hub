@@ -24,7 +24,7 @@ export function renderShell(root) {
   root.innerHTML = `
     <nav class="sidebar" aria-label="Modules">
       <a class="side-brand" href="#/">
-        <img src="logo.svg" alt="" width="40" height="40" />
+        <img src="icons/app-icon.svg" alt="" width="40" height="40" />
         <span><span class="wordmark">${esc(SITE.appName)}</span><span class="sub" style="display:block">${esc(SITE.subtitle)}</span></span>
       </a>
       <div class="side-group">
@@ -44,7 +44,7 @@ export function renderShell(root) {
     </nav>
     <div class="main">
       <header class="topbar" id="topbar">
-        <a class="topbar-brand only-phone" href="#/" aria-label="Home"><img src="logo.svg" alt="" width="30" height="30" /></a>
+        <a class="topbar-brand only-phone" href="#/" aria-label="Home"><img src="icons/app-icon.svg" alt="" width="30" height="30" /></a>
         <div class="topbar-title" id="topbar-title"></div>
         <div class="topbar-actions">
           <button class="search-trigger" type="button" data-action="open-search">${icon('Search')}<span>Search the library</span><kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd></button>

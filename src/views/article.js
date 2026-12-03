@@ -7,6 +7,7 @@ import { store } from '../lib/store.js';
 import { icon } from '../lib/icons.js';
 import { esc, toast, copyText, timeAgo } from '../lib/dom.js';
 import { formatBoth } from '../lib/nepali-date.js';
+import { VAULTS, newNote } from '../config/obsidian.js';
 
 const SCALES = [0.9, 1, 1.1, 1.2, 1.3];
 
@@ -52,6 +53,7 @@ export async function render({ params, query }) {
         <button class="icon-btn" data-act="smaller" aria-label="Smaller text">${icon('AArrowDown')}</button>
         <button class="icon-btn" data-act="larger" aria-label="Larger text">${icon('AArrowUp')}</button>
         <span class="spacer"></span>
+        <button class="icon-btn" data-act="obsidian" aria-label="Save to Obsidian">${icon('Gem')}</button>
         <button class="icon-btn" data-act="share" aria-label="Share link">${icon('Share2')}</button>
         <button class="icon-btn" data-act="print" aria-label="Print or save as PDF">${icon('Printer')}</button>
         <div class="progress-rail" aria-hidden="true"></div>
@@ -154,6 +156,10 @@ function mount(root, a, query) {
       btn.setAttribute('aria-pressed', String(on));
       btn.innerHTML = icon(on ? 'BookmarkCheck' : 'Bookmark');
       toast(on ? 'Bookmarked' : 'Bookmark removed');
+    } else if (act === 'obsidian') {
+      const a = getMeta(id) || {};
+      const url = location.href.split('#')[0] + '#/a/' + id;
+      location.href = newNote(VAULTS[0], a.title || id, `${a.summary || ''}\n\nSource: ${url}\nSaved ${formatBoth(new Date())}\n\n## My notes\n`, 'Saphal Hub');
     } else if (act === 'notes') {
       root.querySelector('#notes-section').scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => root.querySelector('#note-input')?.focus(), 350);

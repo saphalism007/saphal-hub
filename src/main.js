@@ -11,6 +11,7 @@ import { store } from './lib/store.js';
 import { moduleById } from './config/modules.js';
 import { getMeta } from './lib/content.js';
 import { handleRedirect, startAutoSync } from './lib/gdrive.js';
+import { addBsHints, watchBsHints } from './lib/bs-hint.js';
 
 // Google sign in returns here with a token in the address; take it before the router reads the hash.
 handleRedirect();
@@ -49,6 +50,7 @@ route('/messages', () => import('./views/messages.js'));
 route('/glossary', () => import('./views/glossary.js'));
 route('/comply', () => import('./views/comply.js'));
 route('/ai', () => import('./views/ai.js'));
+route('/obsidian', () => import('./views/obsidian.js'));
 route('/learn', () => import('./views/learn.js'));
 route('/links', () => import('./views/links.js'));
 route('/services', () => import('./views/links.js'));
@@ -59,6 +61,7 @@ route('404', () => import('./views/notfound.js'));
 const app = document.getElementById('app');
 renderShell(app);
 const main = document.getElementById('main');
+watchBsHints();
 
 let cleanup = null;
 let renderSeq = 0;
@@ -81,6 +84,7 @@ startRouter(async (r) => {
   setTitle(out.title);
   markActive(r.path);
   cleanup = out.mount?.(main) || null;
+  addBsHints(main);
   const back = scrollMemory.get(r.path);
   if (!r.query.get('h')) window.scrollTo(0, out.keepScroll && back ? back : 0);
   lastPath = r.path;

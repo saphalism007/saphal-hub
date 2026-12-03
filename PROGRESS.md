@@ -196,6 +196,10 @@ Done: idle preloading of main screens; instant taps. Tests: 68.
 
 Done: SSF claim checklist. Tests: 68.
 
+## v1.21.0, 3 December 2026 (17 Mangsir 2083)
+
+Done: BS first dates everywhere with AD after, BS readout under date pickers, Obsidian vaults screen and Save to Obsidian on articles, in-app logo now the home screen icon. Tests: 71.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

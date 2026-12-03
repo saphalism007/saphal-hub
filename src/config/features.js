@@ -64,6 +64,7 @@ export const FEATURE_GROUPS = [
     id: 'grow', title: 'Learn and grow', blurb: 'Skills, AI and new work.',
     items: [
       { href: '#/learn', icon: 'GraduationCap', label: 'Learning hub', blurb: 'Public projects kept as study material, with live sites and source.', side: true },
+      { href: '#/obsidian', icon: 'Gem', label: 'Obsidian vaults', blurb: 'Open, search and capture notes in your three vaults.', side: true },
       { href: '#/ai', icon: 'MessageSquareText', label: 'AI assistants', blurb: 'Open Claude, ChatGPT, Gemini or NotebookLM in one tap.', side: true },
       { href: '#/m/global', icon: 'Globe', label: 'International outsourcing', blurb: 'Find, win and deliver bookkeeping work for overseas clients.' },
     ],

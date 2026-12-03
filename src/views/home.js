@@ -4,7 +4,7 @@ import { store } from '../lib/store.js';
 import { articlesIn } from '../lib/content.js';
 import { icon } from '../lib/icons.js';
 import { esc } from '../lib/dom.js';
-import { adToBs, formatBs, formatAd, fiscalYear, MONTHS_EN } from '../lib/nepali-date.js';
+import { adToBs, formatBs, formatAd, fiscalYear, MONTHS_EN, MONTHS_NP } from '../lib/nepali-date.js';
 import { articleList, moduleGrid, articleItem } from './_parts.js';
 import { VERSION_LINE } from '../components/shell.js';
 import { nextDeadlines, daysLeft } from '../lib/deadlines.js';
@@ -14,6 +14,7 @@ import { renewalAlerts } from '../lib/renewals.js';
 const QUICK = [
   { href: '#/features', icon: 'LayoutGrid', label: 'All features' },
   { href: '#/foreign', icon: 'Handshake', label: 'Foreign clients' },
+  { href: '#/obsidian', icon: 'Gem', label: 'Obsidian' },
   { href: '#/checklists', icon: 'ClipboardList', label: 'Document checklists' },
   { href: '#/tools/business-tax', icon: 'FileSpreadsheet', label: 'Business tax' },
   { href: '#/tools/capital-gains', icon: 'Landmark', label: 'Capital gains' },
@@ -66,7 +67,7 @@ export function render() {
   const html = `
   <section class="hello">
     <div>
-      <div class="date">${esc(formatBs(bs))}, ${esc(formatAd(now))}. FY ${esc(fiscalYear(bs))}</div>
+      <a class="date" href="#/tools/calendar">${esc(formatBs(bs))} BS, ${MONTHS_NP[bs.m - 1]}. ${esc(formatAd(now))} AD. FY ${esc(fiscalYear(bs))}</a>
       <h1>${greeting()}, CA Saphal</h1>
     </div>
     <button class="btn" type="button" data-action="open-search">${icon('Search')}Search the library</button>

@@ -161,8 +161,8 @@ export const formatBs = ({ y, m, d }) => `${d} ${MONTHS_EN[m - 1]} ${y}`;
 export const formatBsIso = ({ y, m, d }) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 export const formatAd = (dt) => `${dt.getDate()} ${MONTHS_AD[dt.getMonth()]} ${dt.getFullYear()}`;
 
-/** "2 December 2026 (16 Mangsir 2083)" */
+/** BS first, as compliance runs on BS: "16 Mangsir 2083 (2 December 2026)" */
 export function formatBoth(dt) {
   const date = typeof dt === 'string' ? new Date(dt + 'T00:00:00') : dt;
-  try { return `${formatAd(date)} (${formatBs(adToBs(date))})`; } catch { return formatAd(date); }
+  try { return `${formatBs(adToBs(date))} (${formatAd(date)})`; } catch { return formatAd(date); }
 }

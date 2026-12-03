@@ -3,7 +3,7 @@
 import { store } from '../lib/store.js';
 import { uid, isoDay } from '../lib/work.js';
 import { nextBillNo } from '../lib/bills.js';
-import { adToBs, formatBs } from '../lib/nepali-date.js';
+import { adToBs, formatBs, formatAd } from '../lib/nepali-date.js';
 import { esc, toast } from '../lib/dom.js';
 import { icon } from '../lib/icons.js';
 import { npr } from '../tools/_ui.js';
@@ -45,7 +45,7 @@ export function render({ query }) {
           <div class="field"><label for="mn-n">Note</label><input class="input" id="mn-n"></div></div>
           <button class="btn" type="button" data-a="manual">${icon('Plus')} Add</button></div></details>
       <section class="section"><div class="section-head"><h2 class="section-title">Entries</h2></div>
-        ${byDay.size ? [...byDay].map(([d, list]) => `<div class="tm-day"><div class="small muted">${esc(formatBs(adToBs(new Date(`${d}T00:00:00`))))}, ${esc(d)}. ${hm(list.reduce((n, l) => n + l.minutes, 0))}</div>
+        ${byDay.size ? [...byDay].map(([d, list]) => `<div class="tm-day"><div class="small muted">${esc(formatBs(adToBs(new Date(`${d}T00:00:00`))))} (${esc(formatAd(new Date(`${d}T00:00:00`)))}). ${hm(list.reduce((n, l) => n + l.minutes, 0))}</div>
           <div class="card"><div class="list">${list.map((l) => `<div class="list-item"><span class="grow"><span class="t">${esc(name(s, l.clientId))}</span><span class="s">${esc(l.note || '')}${l.billedIn ? ' Billed.' : ''}</span></span><span class="num">${hm(l.minutes)}</span><button class="icon-btn" type="button" data-del="${l.id}" aria-label="Delete entry">${icon('Trash2')}</button></div>`).join('')}</div></div></div>`).join('') : '<div class="card"><div class="empty">Start the timer or add time by hand. Entries show here by day.</div></div>'}
       </section>`,
     mount(root) {
