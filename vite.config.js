@@ -44,14 +44,23 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Precache everything: app, every article chunk, the search index, fonts, icons.
+        // Precache only the app itself (screens, tools, styles, icons), so installing a new version is
+        // quick and small. Safari on the Mac could stall on the old 390 file install and never update.
+        // Articles, the search index and maths fonts are cached the first time they load, and the app
+        // fetches every article quietly after it opens (warmArticles in src/lib/content.js), so the whole
+        // library still works offline.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json,webmanifest}'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         cacheId: `scil-v${pkg.version}`,
         cleanupOutdatedCaches: true,
         navigateFallback: 'index.html',
         // version.json must always come from the network, so the tally shows the live release.
-        globIgnores: ['version.json'],
+        globIgnores: ['version.json', 'assets/[0-9][0-9]-*.js', 'assets/_virtual_search-index-*.js', 'assets/KaTeX_*'],
+        runtimeCaching: [{
+          urlPattern: ({ url }) => url.pathname.includes('/assets/'),
+          handler: 'CacheFirst',
+          options: { cacheName: 'scil-assets', expiration: { maxEntries: 900, purgeOnQuotaError: true } },
+        }],
       },
       devOptions: { enabled: false },
     }),

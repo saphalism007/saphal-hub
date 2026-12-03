@@ -113,6 +113,7 @@ const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
 idle(() => {
   allRoutes().forEach((r, i) => setTimeout(() => r.load?.().catch(() => {}), i * 40));
   setTimeout(() => import('./components/search.js').then((m) => m.warmSearch?.()), 1500);
+  setTimeout(() => import('./lib/content.js').then((m) => import('virtual:version').then((v) => m.warmArticles(v.default.version))), 6000);
 });
 
 // Version tally with the live release, at start and whenever the app comes back to the front.

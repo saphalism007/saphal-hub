@@ -2,6 +2,14 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.23.2, 3 December 2026 (17 Mangsir 2083)
+
+Summary: Safari on the Mac stayed on v1.20.0 and Check for update did nothing. Version 1.20.0 waits for the whole new offline copy, about 390 files, to download before it reacts, and Safari could stall on that. The update download is now about a third of the size, so it finishes quickly in Safari as well, and the articles are saved for offline use afterwards.
+
+### Fixed
+- Updates install quickly in Safari on the Mac: the offline update now holds only the app itself (129 files, about 1.4 MB, down from about 390 files and 4.9 MB).
+- Articles, the search index and maths fonts are saved for offline use the first time they load, and the app fetches every article quietly in the background once per version, so the whole library still works offline.
+
 ## v1.23.1, 3 December 2026 (17 Mangsir 2083)
 
 Summary: Update now could still wait while the phone downloaded the new offline copy in the background. It now clears the old copy and reloads from the live site straight away, and when the app is already on the live version it finishes the background update quietly instead of asking again.

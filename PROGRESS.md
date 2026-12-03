@@ -220,6 +220,10 @@ Done: BS and AD popup calendar on every date field; everyday tools on Home, top 
 
 Done: Update now reloads at once (unregister no longer awaited, caches cleared first); quiet switch when already tallied.
 
+## v1.23.2, 3 December 2026 (17 Mangsir 2083)
+
+Done: small precache (app shell only), runtime cache for articles and search index, background warm of all articles once per version. Verify: Mac Safari moves off v1.20.0 and tallies.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

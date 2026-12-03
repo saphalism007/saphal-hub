@@ -13,6 +13,22 @@ export const articlesIn = (moduleId, sectionId) =>
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 export const countIn = (moduleId) => manifest.filter((a) => a.module === moduleId).length;
 
+/** Fetch every article and the search index quietly, a few at a time, so the library works offline.
+ * Runs once per version, only when online and the offline copy is active. */
+export async function warmArticles(version) {
+  try {
+    if (!navigator.onLine || !navigator.serviceWorker?.controller) return;
+    if (localStorage.getItem('scil.warm') === version) return;
+    const list = Object.values(loaders);
+    for (let i = 0; i < list.length; i += 6) {
+      await Promise.all(list.slice(i, i + 6).map((l) => l().catch(() => {})));
+      await new Promise((r) => setTimeout(r, 120));
+    }
+    await import('virtual:search-index').catch(() => {});
+    localStorage.setItem('scil.warm', version);
+  } catch { /* try again next time */ }
+}
+
 export async function loadArticle(id) {
   const load = loaders[`/content/${id}.md`];
   if (!load) return null;
