@@ -667,7 +667,6 @@ table.working td:first-child { min-width: 7.5em; }
 .view { overflow-wrap: break-word; }
 
 /* Excel reference (#/excel) */
-.xr-tabs { margin-bottom: var(--s-3); }
 .xf-bar { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin-bottom: var(--s-2); }
 .xf-bar .input[type="search"] { flex: 1 1 260px; min-width: 0; }
 .xf-bar select.input { flex: 0 1 240px; min-width: 0; }
@@ -686,3 +685,105 @@ table.working td:first-child { min-width: 7.5em; }
   .xs-table th, .xs-table td { padding: 8px; }
   .xs-table td:first-child { min-width: 7.5em; }
 }
+
+/* Excel reference v2: sticky search, A to Z rail, Excel style sheets, formula trees */
+:root {
+  --xr0: #2f6db5; --xr1: #c0392b; --xr2: #4a772a; --xr3: #b98a24; --xr4: #1f7a7a; --xr5: #8a5a2b;
+  --xb0: #254568; --xb1: #b98a24; --xb2: #4a772a; --xb3: #a5442f;
+  --xg-head: #efece4; --xg-grid: #dcd6c8; --xg-in: #24538a; --xg-fx: #f4f8ef; --xg-sel: #4a772a;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --xr0: #79a7dc; --xr1: #e58b84; --xr2: #93c46c; --xr3: #d4b065; --xr4: #6cc0bd; --xr5: #c79a6b;
+  --xb0: #a9c3e0; --xb1: #d4b065; --xb2: #93c46c; --xb3: #e0917c;
+  --xg-head: #18263a; --xg-grid: #2a3a50; --xg-in: #9cc2ec; --xg-fx: #15241a; --xg-sel: #93c46c;
+} }
+:root[data-theme="dark"] {
+  --xr0: #79a7dc; --xr1: #e58b84; --xr2: #93c46c; --xr3: #d4b065; --xr4: #6cc0bd; --xr5: #c79a6b;
+  --xb0: #a9c3e0; --xb1: #d4b065; --xb2: #93c46c; --xb3: #e0917c;
+  --xg-head: #18263a; --xg-grid: #2a3a50; --xg-in: #9cc2ec; --xg-fx: #15241a; --xg-sel: #93c46c;
+}
+/* A visible, easy to grab scrollbar while the Excel screens are open (desktop browsers). */
+html:has(.xr-page), html:has(.xg), .xg-scroll { scrollbar-width: auto; scrollbar-color: var(--line-strong) transparent; }
+html:has(.xr-page)::-webkit-scrollbar, html:has(.xg)::-webkit-scrollbar, .xg-scroll::-webkit-scrollbar { width: 12px; height: 12px; }
+html:has(.xr-page)::-webkit-scrollbar-thumb, html:has(.xg)::-webkit-scrollbar-thumb, .xg-scroll::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; border: 3px solid var(--bg); }
+.xr-tabs-wrap { overflow-x: auto; margin: 0 calc(-1 * var(--s-1)) var(--s-3); padding: 0 var(--s-1); scrollbar-width: none; }
+.xr-tabs-wrap::-webkit-scrollbar { display: none; }
+.xr-tabs { flex-wrap: nowrap; width: max-content; min-width: 100%; }
+.xr-tabs button { white-space: nowrap; }
+.xr-page .xf-bar { position: sticky; top: calc(var(--topbar-h, 56px) + var(--safe-t)); z-index: 5; background: var(--bg); padding: var(--s-2) 0; margin-top: calc(-1 * var(--s-2)); }
+.xf-search { flex: 1 1 100%; display: flex; }
+.xf-search .input { flex: 1; }
+.xf-filters { display: flex; flex-wrap: wrap; gap: 0 var(--s-2); align-items: center; width: 100%; margin-bottom: var(--s-1); }
+.xf-filters select.input { flex: 1 1 140px; min-width: 0; }
+.xf-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 26px; gap: 4px; align-items: start; }
+.xf-row { content-visibility: auto; contain-intrinsic-size: auto 88px; }
+.xf-tags { display: inline-flex; gap: 6px; margin-left: 8px; vertical-align: middle; }
+.xf-tag { font-size: 11px; color: var(--ink-3); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; line-height: 18px; }
+.xf-live { color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, var(--line)); }
+.xf-rail { position: sticky; top: 190px; display: flex; flex-direction: column; align-items: center; touch-action: none; user-select: none; -webkit-user-select: none; padding: 4px 0; }
+.xf-rail button { border: 0; background: none; color: var(--brand-ink); font-size: 11px; font-weight: 600; line-height: 1; padding: 3px 4px; min-width: 26px; cursor: pointer; border-radius: 4px; }
+.xf-rail button.on { background: var(--brand-ink); color: var(--surface); }
+.xr-top { position: fixed; right: calc(var(--s-4) + var(--safe-r)); bottom: calc(var(--s-4) + var(--safe-b) + 64px); z-index: 20; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); display: grid; place-items: center; cursor: pointer; }
+@media (min-width: 960px) { .xr-top { bottom: calc(var(--s-5) + var(--safe-b)); } }
+.xm-f code { font-size: 12.5px; color: var(--ink-2); white-space: normal; overflow-wrap: anywhere; }
+.xa-steps { padding: var(--s-3) var(--s-4); }
+
+/* Excel style sheet */
+.xg { border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); overflow: hidden; margin: var(--s-2) 0; }
+.xg-bar { display: flex; align-items: stretch; border-bottom: 1px solid var(--line-strong); background: var(--surface); font-size: 14px; min-height: 36px; }
+.xg-name { flex: 0 0 auto; min-width: 56px; padding: 8px 10px; border-right: 1px solid var(--line); font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); }
+.xg-fx { flex: 0 0 auto; padding: 8px 10px; border-right: 1px solid var(--line); font-style: italic; font-family: var(--font-display); color: var(--ink-3); }
+.xg-formula { flex: 1; padding: 8px 10px; font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; min-width: 0; line-height: 1.5; }
+.xg-ghost { opacity: 0.6; }
+.xg-scroll { overflow: auto; max-height: 70vh; -webkit-overflow-scrolling: touch; }
+.xg-t { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; min-width: 100%; }
+.xg-t th { background: var(--xg-head); color: var(--ink-3); font-weight: 500; font-size: 12px; border: 1px solid var(--xg-grid); padding: 2px 6px; text-align: center; position: sticky; top: 0; z-index: 1; }
+.xg-t tbody th { position: sticky; left: 0; min-width: 32px; }
+.xg-t thead th.xg-c { left: 0; z-index: 2; }
+.xg-t td { border: 1px solid var(--xg-grid); padding: 4px 8px; height: 30px; white-space: nowrap; min-width: 64px; cursor: cell; position: relative; }
+.xg-t td.num { text-align: right; }
+.xg-t td.bool { text-align: center; }
+.xg-t td.hd { font-weight: 600; }
+.xg-t td.err { color: var(--bad); text-align: center; }
+.xg-t td.fx, .xg-t td.sp { background: var(--xg-fx); }
+.xg-t td.sp { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--xr0) 30%, transparent); }
+.xg-t td.in { color: var(--xg-in); padding: 0; }
+.xg-in { width: 100%; min-width: 56px; height: 30px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 16px; padding: 2px 8px; outline: none; }
+.xg-t td.in.num .xg-in { text-align: right; }
+.xg-t td.sel { box-shadow: inset 0 0 0 2px var(--xg-sel); }
+.xg-t td[data-hl="0"] { box-shadow: inset 0 0 0 2px var(--xr0); } .xg-t td[data-hl="1"] { box-shadow: inset 0 0 0 2px var(--xr1); }
+.xg-t td[data-hl="2"] { box-shadow: inset 0 0 0 2px var(--xr2); } .xg-t td[data-hl="3"] { box-shadow: inset 0 0 0 2px var(--xr3); }
+.xg-t td[data-hl="4"] { box-shadow: inset 0 0 0 2px var(--xr4); } .xg-t td[data-hl="5"] { box-shadow: inset 0 0 0 2px var(--xr5); }
+.xg-t td.sel[data-hl] { box-shadow: inset 0 0 0 2px var(--xg-sel), inset 0 0 0 4px var(--surface); }
+.xg-hint { font-size: var(--text-xs); color: var(--ink-3); padding: 6px 10px; border-top: 1px solid var(--line); margin: 0; }
+.xg-result { padding: 10px; font-size: 14px; }
+.fx-fn { color: var(--ink); font-weight: 600; }
+.fx-str { color: var(--good); }
+.fx-ref { font-weight: 600; }
+.fx-r0 { color: var(--xr0); } .fx-r1 { color: var(--xr1); } .fx-r2 { color: var(--xr2); } .fx-r3 { color: var(--xr3); } .fx-r4 { color: var(--xr4); } .fx-r5 { color: var(--xr5); }
+.fx-b { font-weight: 700; }
+.fx-b0 { color: var(--xb0); } .fx-b1 { color: var(--xb1); } .fx-b2 { color: var(--xb2); } .fx-b3 { color: var(--xb3); }
+
+/* Function and formula pages */
+.xd-meta { margin-top: calc(-1 * var(--s-2)); }
+.xd-syntax, .xr-formula { display: flex; gap: var(--s-2); align-items: flex-start; background: var(--surface-sunk); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--s-2) var(--s-3); margin: var(--s-3) 0; }
+.xd-syntax code, .xr-formula-code { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 14px; overflow-wrap: anywhere; line-height: 1.6; background: none; }
+.xr-formula-code code { background: none; padding: 0; white-space: normal; }
+.xd-syntax .btn, .xr-formula .btn { flex: 0 0 auto; min-height: 36px; padding: 4px 12px; font-size: var(--text-sm); }
+.xd-args td:first-child { white-space: nowrap; }
+.xd-req { color: var(--accent-ink); }
+.xd-ul, .xd-ol { padding-left: 1.3em; margin: 0; }
+.xd-ul li, .xd-ol li { margin: 4px 0; }
+.xd-note { color: var(--ink-2); border-left: 3px solid var(--accent); padding-left: var(--s-3); }
+.xd-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.xd-chip code { background: none; padding: 0; }
+.xd-pn { display: flex; justify-content: space-between; gap: var(--s-2); flex-wrap: wrap; margin: var(--s-5) 0 var(--s-3); }
+.xr-var { margin-bottom: var(--s-2); }
+.xr-var .xr-formula { margin-top: 4px; }
+.ft-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--s-3); overflow-x: auto; margin: var(--s-2) 0; }
+.ft { font-family: var(--font-mono); font-size: 14px; line-height: 1.7; }
+.ft-eq { color: var(--ink-3); }
+.ft-args { display: block; margin-left: 0.6em; padding-left: 1em; border-left: 2px solid var(--xb0); }
+.ft-d1 > .ft-args { border-left-color: var(--xb1); } .ft-d2 > .ft-args { border-left-color: var(--xb2); } .ft-d3 > .ft-args { border-left-color: var(--xb3); }
+.ft-arg { display: block; white-space: nowrap; }
+.ft-comma { color: var(--ink-3); }

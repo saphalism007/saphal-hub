@@ -118,6 +118,8 @@ export function parentOf(path, hasQuery = false) {
   if (path.startsWith('/a/')) return `/m/${path.split('/')[2]}`;
   if (path.startsWith('/m/')) return '/library';
   if (path.startsWith('/tools/')) return '/tools';
+  if (path.startsWith('/excel/m/')) return '/excel?tab=mixed';
+  if (path.startsWith('/excel/')) return '/excel';
   const parts = path.split('/').filter(Boolean);
   return parts.length > 1 ? `/${parts.slice(0, -1).join('/')}` : '/';
 }

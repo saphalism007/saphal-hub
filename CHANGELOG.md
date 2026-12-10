@@ -2,6 +2,21 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.27.0, 10 December 2026 (24 Mangsir 2083)
+
+Summary: The Excel reference now works like a learning app. Tapping any function opens its own page, and 81 of the most used functions have a working Excel style sheet where the reader can change the blue input cells and watch the answers recalculate. A new Advanced formulas tab holds 33 formulas that combine several functions, each with the case, when to use it, the brackets laid out one by one, errors and other ways to write it. A new Automation tab and three guides cover dashboards that refresh and send themselves.
+
+### Added
+- Function pages for all 532 functions: syntax with a Copy button, every argument explained as required or optional, version notes, related functions and the advanced formulas that use it.
+- Live Excel style examples for 81 functions (96 function names with aliases): Name Box, formula bar, column letters and row numbers, blue input cells that recalculate as you type, the cells a formula refers to outlined in colour, spill ranges and errors shown as in Excel.
+- Advanced formulas tab with 33 mixed formulas in eight groups (decisions, lookups, totals, text, dates, dynamic reports, audit checks, tax and loans), such as nested IF ageing, IF with AND and OR, TDS by nature with a threshold, slab tax with LET and XMATCH, two way INDEX MATCH, XLOOKUP on two conditions, PAN from a narration, Dr and Cr text into numbers, fiscal year from a date, FILTER SORT TAKE top lists, duplicate bills, first digit test, gross up and a loan schedule. Each page has a bracket tree that puts every function on its own line with a coloured rail joining each pair of brackets, the bracket count, how Excel works it out, a live sheet, errors and fixes, and versions for older Excel.
+- Automation tab and three guides: Build a dashboard that updates itself, The monthly reporting pipeline, and Automation recipes for everyday office work.
+- Search that understands tasks: emi finds PMT, age finds DATEDIF, duplicate finds COUNTIF and UNIQUE, ranked with the best match first. Filters for category, the Excel version a file must work in, Essentials and Live examples.
+- A to Z letter rail beside the function list (tap or drag), a Back to top button, and wider, easier to grab scrollbars on the Excel screens on computers.
+
+### Changed
+- The function list is now A to Z with the category under each name, and only the search box stays pinned while scrolling so more of the list is visible on a phone.
+
 ## v1.26.0, 10 December 2026 (24 Mangsir 2083)
 
 Summary: A new Excel Encyclopedia module and an Excel reference screen, covering Excel from the first formula to automation for practice in Nepal. Every worksheet function is listed with syntax and an example, shortcuts are given for Windows and Mac, and 27 guides cover functions, pivots, data tools, what if analysis, Power Query, Power Pivot, VBA and ready workbooks.
