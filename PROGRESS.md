@@ -236,6 +236,10 @@ Done: Android install (Chrome prompt button, steps per device, icon shortcuts). 
 
 Done: overflow fixes (date pairs, working tables, grid min widths), checked on 82 screens at 390 and 768 px; Back button on every inner screen with parent fallback.
 
+## v1.26.0, 10 December 2026 (24 Mangsir 2083)
+
+Done: Excel Encyclopedia module (27 articles), Excel reference screen with all 532 functions and 137 Windows and Mac shortcuts, tests for the function list; checked at 390 and 1032 px. Function names, categories and versions, and shortcuts, taken from Microsoft support pages on 10 December 2026. Tax rates in Excel examples are illustrations only; articles point to the Rates screen.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

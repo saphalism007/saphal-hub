@@ -11,6 +11,7 @@ export const FEATURE_GROUPS = [
       { href: '#/fines', icon: 'Table', label: 'Penalties and fines', blurb: 'Every fine, fee and interest provision in one table.', side: true },
       { href: '#/tools/rates', icon: 'Percent', label: 'All rates', blurb: 'Slabs, TDS, entity rates, capital gains, VAT, depreciation, payroll.' },
       { href: '#/a/tax/direct-tax/23-inclusions-and-deductions-allowed-and-not-allowed', icon: 'ListChecks', label: 'Deductions allowed and not allowed', blurb: 'Inclusions, full deductions, limited deductions and blocked items with sections.' },
+      { href: '#/excel', icon: 'FileSpreadsheet', label: 'Excel reference', blurb: 'All 532 functions with examples, Windows and Mac shortcuts, pivots and automation.', side: true },
       { href: '#/glossary', icon: 'Languages', label: 'Glossary', blurb: 'Nepali and English terms used in practice.', side: true },
       { href: '#/links', icon: 'Link', label: 'Important links', blurb: 'IRD, OCR, NRB, SEBON, SSF and other portals.', side: true },
       { href: '#/saved', icon: 'Bookmark', label: 'Bookmarks and notes', blurb: 'Articles you saved, your notes and highlights.', side: true },

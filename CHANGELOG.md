@@ -2,6 +2,18 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.26.0, 10 December 2026 (24 Mangsir 2083)
+
+Summary: A new Excel Encyclopedia module and an Excel reference screen, covering Excel from the first formula to automation for practice in Nepal. Every worksheet function is listed with syntax and an example, shortcuts are given for Windows and Mac, and 27 guides cover functions, pivots, data tools, what if analysis, Power Query, Power Pivot, VBA and ready workbooks.
+
+### Added
+- Excel reference screen (Library, sidebar and Home): all 532 Excel worksheet functions from Microsoft's official list, each with syntax, a plain description, an example and the Excel version it needs, searchable and filterable by category, with an Essentials filter of 118 functions to learn first.
+- Shortcut finder with 137 Windows and Mac shortcuts side by side from Microsoft's shortcut page, a Windows or Mac only view, and the common ribbon key sequences.
+- Excel Encyclopedia module with 27 articles in seven sections: Foundations (references, number formats with lakh and crore, Tables); Functions by family (maths and rounding, logic, lookup, text cleaning, dates with a Saturday weekend, statistics, financial, dynamic arrays and LAMBDA); Pivot tables (start to finish, and 30 pivot ideas for accountants and auditors); Features (data tools and validation, conditional formatting and charts, Goal Seek, Data Tables and Solver, auditing, protection and printing); Automation (Power Query with M code, Power Pivot and DAX, macros and VBA with twelve ready macros including amount in words in lakh and crore, LAMBDA library, Office Scripts, Power Automate, Python and Copilot); Shortcuts for Windows and Mac; Practice (ten workbooks for practice in Nepal, errors and fixes, fifty tips with modelling rules, and a learning path from beginner to advanced).
+
+### Changed
+- The Excel for accountants article in Accountant's Desk links to the new module.
+
 ## v1.25.0, 3 December 2026 (17 Mangsir 2083)
 
 Summary: Screens now fit phones and iPads without text running outside the boxes, and a Back button sits in the top bar on every inner screen.

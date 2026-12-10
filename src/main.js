@@ -49,6 +49,7 @@ route('/bills', () => import('./views/bills.js'));
 route('/bills/:id', () => import('./views/bills.js'));
 route('/messages', () => import('./views/messages.js'));
 route('/glossary', () => import('./views/glossary.js'));
+route('/excel', () => import('./views/excel.js'));
 route('/comply', () => import('./views/comply.js'));
 route('/ai', () => import('./views/ai.js'));
 route('/obsidian', () => import('./views/obsidian.js'));

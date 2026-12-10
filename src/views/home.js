@@ -25,6 +25,7 @@ const QUICK = [
   { href: '#/features', icon: 'LayoutGrid', label: 'All features' },
   { href: '#/foreign', icon: 'Handshake', label: 'Foreign clients' },
   { href: '#/obsidian', icon: 'Gem', label: 'Obsidian' },
+  { href: '#/excel', icon: 'FileSpreadsheet', label: 'Excel' },
   { href: '#/checklists', icon: 'ClipboardList', label: 'Document checklists' },
   { href: '#/tools/business-tax', icon: 'FileSpreadsheet', label: 'Business tax' },
   { href: '#/tools/capital-gains', icon: 'Landmark', label: 'Capital gains' },

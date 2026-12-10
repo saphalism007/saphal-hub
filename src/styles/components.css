@@ -665,3 +665,24 @@ table.working td:first-child { min-width: 7.5em; }
   table.working td, table.working th { padding-left: var(--s-3); padding-right: var(--s-3); }
 }
 .view { overflow-wrap: break-word; }
+
+/* Excel reference (#/excel) */
+.xr-tabs { margin-bottom: var(--s-3); }
+.xf-bar { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin-bottom: var(--s-2); }
+.xf-bar .input[type="search"] { flex: 1 1 260px; min-width: 0; }
+.xf-bar select.input { flex: 0 1 240px; min-width: 0; }
+.xf-ess { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: var(--text-sm); color: var(--ink-2); }
+.xf-row .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.xf-name { font-weight: 600; font-size: 1em; color: var(--ink); }
+.xf-row code { white-space: normal; overflow-wrap: anywhere; }
+.xf-syn code { color: var(--ink-2); }
+.xf-ex code { color: var(--mod-accent, var(--ink-2)); }
+.xs-table td { vertical-align: top; }
+.xs-table td:first-child { min-width: 11em; }
+.xs-table td:not(:first-child) { white-space: normal; line-height: 1.9; }
+.xs-table kbd { font-size: 12px; white-space: nowrap; }
+#xs-groups[data-p="win"] .xs-mac, #xs-groups[data-p="mac"] .xs-win { display: none; }
+@media (max-width: 560px) {
+  .xs-table th, .xs-table td { padding: 8px; }
+  .xs-table td:first-child { min-width: 7.5em; }
+}

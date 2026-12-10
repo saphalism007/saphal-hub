@@ -13,7 +13,7 @@ sources:
   - label: Microsoft Excel function reference
     url: https://support.microsoft.com/excel
 tags: [excel, spreadsheet, sumifs, xlookup, vlookup, pivot table, lakh format, number format, reconciliation, data validation, conditional formatting, power query]
-related: [desk/controls/01-cash-bank-and-petty-cash, desk/reporting/01-the-monthly-report-pack, desk/reporting/02-budget-and-cash-forecast]
+related: [excel/practice/01-practical-workbooks-for-practice-in-nepal, desk/controls/01-cash-bank-and-petty-cash, desk/reporting/01-the-monthly-report-pack, desk/reporting/02-budget-and-cash-forecast]
 ---
 
 ## Key points
