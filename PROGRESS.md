@@ -251,6 +251,11 @@ Done: Excel Encyclopedia module (27 articles), Excel reference screen with all 5
 Done: Back button on every screen except Home; search button in the phone top bar; Excel functions and advanced formulas in global search; recent searches; scroll helper (progress line, top and bottom buttons, drag handle with section label) on every long page; argument meanings for all 532 functions (src/config/excel-args.js) with a test; labelled example sheets and part tables for plain examples; cell notes on live examples and recipes.
 Pending: real device check of the drag handle on iPhone and iPad.
 
+## v1.29.0, 11 December 2026 (25 Mangsir 2083)
+
+Done: Word reference (features, field codes with live field engine in src/lib/wordfield.js, recipes, shortcuts, automation, guides) and PowerPoint reference (features, animations and transitions with CSS previews, recipes, shortcuts, automation, guides), sharing one view (src/views/office.js) and app config (src/config/office-apps.js); Word and PowerPoint modules with 13 articles; global search; tests in tests/office.test.js.
+Pending: check ribbon paths against a current Word and PowerPoint build on the owner's Mac (Mac menus differ in places); real device check of the previews.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

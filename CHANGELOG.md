@@ -2,6 +2,16 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.29.0, 11 December 2026 (25 Mangsir 2083)
+
+Summary: New Word and PowerPoint sections, built like the Excel reference. Each has every ribbon feature with its path and steps, a catalogue with live examples (Word field codes you can type and see the result of; PowerPoint animations and transitions with a moving preview), practical recipes for office work, Windows and Mac shortcuts from Microsoft's own lists, automation, and guides.
+
+### Added
+- Word reference (#/word): 111 features by ribbon tab with path, steps, use in practice and tips; 79 field codes with every switch explained and a live box that works out the result against a sample document (dates, page numbers, totals with VAT, merge fields, IF rules, text and number formats); 24 recipes such as engagement letters by mail merge, firm letterhead template, numbered headings, contents, landscape pages, linked Excel schedules, tracked review, client forms and Nepali Unicode; 129 shortcuts for Windows and Mac.
+- PowerPoint reference (#/powerpoint): 66 features by ribbon tab; 60 animations and transitions, each with options, when it suits a business deck and a live preview; 17 recipes such as the firm slide master, Excel linked charts, revealing a chart by year, Morph zoom, clickable agenda, Presenter view, kiosk loop, PDF handouts and training videos; 88 shortcuts for editing and presenting.
+- Word and PowerPoint guide modules with 13 articles: styles and templates, long reports, field codes, mail merge, review and protection, Word automation with ready VBA, slide masters, slides for numbers, animation used well, presenting, PowerPoint automation, and learning paths.
+- Both references in global search, the sidebar, All features and the home screen.
+
 ## v1.28.0, 11 December 2026 (25 Mangsir 2083)
 
 Summary: Two requests. First, a Back button on every screen, a fuller search and a scroll helper on every long page. Second, every Excel example now says exactly what each cell holds: plain examples such as =AMORLINC(B1,B2,B3,0,1,20%) are laid out as a small sheet with B1, B2 and B3 labelled as cost, date purchased and first period, and a table maps each part of the formula to its argument and meaning. All 532 functions now have a plain meaning for every argument.

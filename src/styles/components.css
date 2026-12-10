@@ -829,3 +829,136 @@ body:has(.progress-rail) .sc-progress { display: none; }
 .xg-refchip { cursor: pointer; border: 1.5px solid currentColor; border-radius: 4px; padding: 1px 6px; background: none; }
 .xg-part { white-space: normal; overflow-wrap: anywhere; background: none; font-size: 13.5px; }
 .xd-fline code { overflow-wrap: anywhere; white-space: normal; background: none; }
+
+/* Word and PowerPoint references */
+.of-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: var(--s-2) 0; }
+.of-crumb { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 4px 10px; font-size: var(--text-sm); background: var(--surface); }
+.of-crumb.tab { border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.of-sep { color: var(--ink-3); }
+.of-play { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--s-3); background: var(--surface); }
+.of-code { width: 100%; font-family: var(--font-mono); font-size: 16px; line-height: 1.5; resize: vertical; margin: var(--s-1) 0 var(--s-2); min-height: 64px; }
+.of-result { border-left: 3px solid var(--accent); padding: var(--s-2) var(--s-3); background: var(--surface-sunk); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.of-out { font-size: 17px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.5em; font-family: Calibri, var(--font-sans, -apple-system, sans-serif); }
+.of-out.err { color: #a33a2a; font-weight: 600; }
+.of-out.desc { color: var(--ink-2); font-style: italic; }
+.of-sample { margin: var(--s-2) 0 0; }
+.of-tries { margin-top: var(--s-2); align-items: center; }
+.of-tries .chip { min-height: 44px; text-align: left; }
+.of-tries code { white-space: normal; overflow-wrap: anywhere; }
+.of-pre { flex: 1; min-width: 0; margin: 0; overflow-x: auto; font-size: 13px; line-height: 1.55; background: none; }
+.of-pre code { background: none; padding: 0; white-space: pre; }
+
+.of-fx { margin: var(--s-3) 0; display: grid; gap: var(--s-2); justify-items: start; }
+.of-fx .btn { min-height: 44px; display: inline-flex; gap: 6px; align-items: center; }
+.of-fx .btn .i { width: 16px; height: 16px; }
+.fx-stage { position: relative; width: min(100%, 440px); aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fdfbf6; perspective: 600px; }
+.fx-title { position: absolute; left: 6%; top: 8%; font: 600 15px/1.2 ui-serif, Georgia, serif; color: #16273c; }
+.fx-title::after { content: ''; display: block; width: 40px; height: 2px; background: #b98a24; margin-top: 6px; }
+.fx-o { position: absolute; left: 30%; top: 38%; width: 40%; height: 34%; display: grid; place-items: center; background: #254568; color: #fff; border-radius: 6px; font-weight: 600; font-size: 15px; }
+.fx-a, .fx-b { position: absolute; inset: 0; padding: 7% 8%; display: grid; align-content: start; gap: 6px; }
+.fx-a { background: #fdfbf6; color: #16273c; z-index: 2; }
+.fx-b { background: #16273c; color: #fff; z-index: 1; }
+.fx-a b, .fx-b b { font: 600 15px ui-serif, Georgia, serif; }
+.fx-a span, .fx-b span { font-size: 13px; opacity: .85; }
+.fx-stage.trans .fx-b { z-index: 3; }
+.fx-stage.trans[data-fx="t-reveal"] .fx-b, .fx-stage.trans[data-fx="t-fall"] .fx-b { z-index: 1; }
+.fx-stage.trans[data-fx="t-reveal"] .fx-a, .fx-stage.trans[data-fx="t-fall"] .fx-a { z-index: 3; }
+.fx-stage.trans[data-fx="t-morph"] .fx-b { display: none; }
+.fx-stage.run .fx-o, .fx-stage.run .fx-a, .fx-stage.run .fx-b { animation-duration: 1s; animation-fill-mode: both; animation-timing-function: cubic-bezier(.2,.7,.3,1); animation-delay: .15s; }
+.fx-stage.run[data-fx^="out-"] .fx-o { animation-direction: reverse; animation-timing-function: ease-in; }
+.fx-stage.run[data-fx="appear"] .fx-o, .fx-stage.run[data-fx="out-appear"] .fx-o { animation-name: fxAppear; animation-timing-function: steps(1, end); animation-duration: .6s; }
+.fx-stage.run[data-fx$="fade"] .fx-o { animation-name: fxFade; }
+.fx-stage.run[data-fx$="fly"] .fx-o { animation-name: fxFly; }
+.fx-stage.run[data-fx$="float"] .fx-o { animation-name: fxFloat; }
+.fx-stage.run[data-fx$="split"] .fx-o { animation-name: fxSplit; }
+.fx-stage.run[data-fx$="wipe"] .fx-o { animation-name: fxWipe; }
+.fx-stage.run[data-fx="shape"] .fx-o { animation-name: fxShape; }
+.fx-stage.run[data-fx="wheel"] .fx-o { animation-name: fxWheel; }
+.fx-stage.run[data-fx="bars"] .fx-o { animation-name: fxBars; animation-timing-function: steps(6, end); }
+.fx-stage.run[data-fx$="growturn"] .fx-o { animation-name: fxGrowTurn; }
+.fx-stage.run[data-fx$="zoom"] .fx-o { animation-name: fxZoom; }
+.fx-stage.run[data-fx="swivel"] .fx-o { animation-name: fxSwivel; }
+.fx-stage.run[data-fx="bounce"] .fx-o { animation-name: fxBounce; animation-timing-function: linear; animation-duration: 1.2s; }
+.fx-stage.run[data-fx="pulse"] .fx-o { animation-name: fxPulse; }
+.fx-stage.run[data-fx="colorpulse"] .fx-o { animation-name: fxColorPulse; }
+.fx-stage.run[data-fx="teeter"] .fx-o { animation-name: fxTeeter; }
+.fx-stage.run[data-fx="spin"] .fx-o { animation-name: fxSpin; }
+.fx-stage.run[data-fx="grow"] .fx-o { animation-name: fxGrow; }
+.fx-stage.run[data-fx="desat"] .fx-o { animation-name: fxDesat; }
+.fx-stage.run[data-fx="darken"] .fx-o { animation-name: fxDarken; }
+.fx-stage.run[data-fx="lighten"] .fx-o { animation-name: fxLighten; }
+.fx-stage.run[data-fx="transp"] .fx-o { animation-name: fxTransp; }
+.fx-stage.run[data-fx="objcolor"] .fx-o { animation-name: fxObjColor; }
+.fx-stage.run[data-fx="underline"] .fx-o { animation-name: fxUnderline; }
+.fx-stage.run[data-fx="boldflash"] .fx-o { animation-name: fxBoldFlash; }
+.fx-stage.run[data-fx="wave"] .fx-o { animation-name: fxWave; }
+.fx-stage.run[data-fx="path-line"] .fx-o { animation-name: fxPathLine; animation-duration: 1.4s; }
+.fx-stage.run[data-fx="path-arc"] .fx-o { animation-name: fxPathArc; animation-duration: 1.4s; animation-timing-function: linear; }
+.fx-stage.run[data-fx="path-turn"] .fx-o { animation-name: fxPathTurn; animation-duration: 1.4s; animation-timing-function: linear; }
+.fx-stage.run[data-fx="path-loop"] .fx-o { animation-name: fxPathLoop; animation-duration: 1.8s; animation-timing-function: linear; }
+.fx-stage.run[data-fx="t-fade"] .fx-b, .fx-stage.run[data-fx="t-cut"] .fx-b { animation-name: fxFade; }
+.fx-stage.run[data-fx="t-cut"] .fx-b { animation-timing-function: steps(1, end); animation-duration: .5s; }
+.fx-stage.run[data-fx="t-push"] .fx-b { animation-name: fxInRight; }
+.fx-stage.run[data-fx="t-push"] .fx-a { animation-name: fxOutLeft; }
+.fx-stage.run[data-fx="t-wipe"] .fx-b { animation-name: fxWipeLeft; }
+.fx-stage.run[data-fx="t-split"] .fx-b { animation-name: fxSplit; }
+.fx-stage.run[data-fx="t-reveal"] .fx-a { animation-name: fxOutLeft; }
+.fx-stage.run[data-fx="t-bars"] .fx-b { animation-name: fxBars; animation-timing-function: steps(6, end); }
+.fx-stage.run[data-fx="t-shape"] .fx-b { animation-name: fxShape; }
+.fx-stage.run[data-fx="t-flash"] .fx-b { animation-name: fxFlash; }
+.fx-stage.run[data-fx="t-fall"] .fx-a { animation-name: fxFall; transform-origin: 50% 100%; animation-timing-function: ease-in; }
+.fx-stage.run[data-fx="t-flip"] .fx-b { animation-name: fxFlip; }
+.fx-stage.run[data-fx="t-zoom"] .fx-b { animation-name: fxZoom; }
+.fx-stage.run[data-fx="t-morph"] .fx-o { animation-name: fxMorph; animation-duration: 1.3s; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+.fx-stage[data-fx="t-morph"] .fx-o { left: 8%; top: 62%; width: 22%; height: 22%; font-size: 9px; }
+@keyframes fxAppear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fxFade { from { opacity: 0; } }
+@keyframes fxFly { from { transform: translateY(260%); } }
+@keyframes fxFloat { from { opacity: 0; transform: translateY(30px); } }
+@keyframes fxSplit { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes fxWipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes fxWipeLeft { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes fxBars { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes fxShape { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes fxWheel { from { opacity: 0; transform: rotate(-180deg) scale(.4); } }
+@keyframes fxGrowTurn { from { opacity: 0; transform: scale(.1) rotate(-90deg); } }
+@keyframes fxZoom { from { opacity: 0; transform: scale(.2); } }
+@keyframes fxSwivel { from { opacity: 0; transform: rotateY(-540deg); } }
+@keyframes fxBounce { 0% { transform: translateY(-260%); } 45% { transform: translateY(0); } 62% { transform: translateY(-30%); } 78% { transform: translateY(0); } 90% { transform: translateY(-8%); } 100% { transform: translateY(0); } }
+@keyframes fxPulse { 50% { transform: scale(1.14); } }
+@keyframes fxColorPulse { 50% { background: #b98a24; } }
+@keyframes fxTeeter { 20% { transform: rotate(-6deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); } }
+@keyframes fxSpin { to { transform: rotate(360deg); } }
+@keyframes fxGrow { to { transform: scale(1.35); } }
+@keyframes fxDesat { to { filter: grayscale(1); background: #6f7680; } }
+@keyframes fxDarken { to { filter: brightness(.55); } }
+@keyframes fxLighten { to { filter: brightness(1.7) saturate(.6); } }
+@keyframes fxTransp { to { opacity: .3; } }
+@keyframes fxObjColor { to { background: #4a772a; } }
+@keyframes fxUnderline { to { box-shadow: inset 0 -5px 0 #b98a24; } }
+@keyframes fxBoldFlash { 50% { text-shadow: 0 0 1px #fff, 0 0 1px #fff; letter-spacing: .04em; } }
+@keyframes fxWave { 25% { transform: translateY(-10%); } 50% { transform: translateY(6%); } 75% { transform: translateY(-4%); } }
+@keyframes fxPathLine { from { transform: translateX(-70%); } to { transform: translateX(70%); } }
+@keyframes fxPathArc { 0% { transform: translate(-70%, 30%); } 50% { transform: translate(0, -45%); } 100% { transform: translate(70%, 30%); } }
+@keyframes fxPathTurn { 0% { transform: translate(-70%, -40%); } 50% { transform: translate(60%, -40%); } 100% { transform: translate(60%, 50%); } }
+@keyframes fxPathLoop { 0% { transform: translate(0, -45%); } 25% { transform: translate(60%, 0); } 50% { transform: translate(0, 45%); } 75% { transform: translate(-60%, 0); } 100% { transform: translate(0, -45%); } }
+@keyframes fxInRight { from { transform: translateX(100%); } }
+@keyframes fxOutLeft { to { transform: translateX(-100%); } }
+@keyframes fxFlash { 0% { opacity: 0; } 30% { opacity: 1; filter: brightness(4); } 100% { opacity: 1; filter: none; } }
+@keyframes fxFall { to { transform: rotateX(-90deg); opacity: 0; } }
+@keyframes fxFlip { from { transform: rotateY(90deg); } }
+@keyframes fxMorph { to { left: 18%; top: 30%; width: 64%; height: 52%; font-size: 24px; } }
+
+.of-fxrow { align-items: center; }
+.fx-mini { flex: 0 0 48px; height: 28px; border: 1px solid var(--line); border-radius: 4px; position: relative; overflow: hidden; background: var(--surface-sunk); }
+.fx-mini i { position: absolute; left: 30%; top: 28%; width: 40%; height: 44%; border-radius: 2px; background: var(--accent); }
+.fx-mini[data-fx^="t-"] i { inset: 0; border-radius: 0; opacity: .75; }
+@media (hover: hover) {
+  .of-fxrow:hover .fx-mini i { animation: fxMini 1s ease-out both; }
+}
+@keyframes fxMini { from { opacity: 0; transform: translateY(70%); } }
+@media (prefers-reduced-motion: reduce) {
+  .fx-stage.run *, .of-fxrow:hover .fx-mini i { animation: none !important; }
+}
+.fx-o[hidden] { display: none; }
+.fx-o { z-index: 4; }

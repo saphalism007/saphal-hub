@@ -52,6 +52,10 @@ route('/glossary', () => import('./views/glossary.js'));
 route('/excel', () => import('./views/excel.js'));
 route('/excel/f/:name', () => import('./views/excel-detail.js'));
 route('/excel/m/:id', () => import('./views/excel-recipe.js'));
+for (const app of ['word', 'powerpoint']) {
+  route(`/${app}`, () => import('./views/office.js'));
+  for (const k of ['f', 'x', 'm']) route(`/${app}/${k}/:id`, () => import('./views/office.js'));
+}
 route('/comply', () => import('./views/comply.js'));
 route('/ai', () => import('./views/ai.js'));
 route('/obsidian', () => import('./views/obsidian.js'));

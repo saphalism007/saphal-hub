@@ -12,7 +12,7 @@ export const VERSION_LINE = `v${VERSION}${release.date ? `, updated ${release.da
 
 const TABS = [
   { href: '#/', label: 'Home', icon: 'House', match: (p) => p === '/' },
-  { href: '#/library', label: 'Library', icon: 'Library', match: (p) => /^\/(library|m\/|a\/|saved|standards|acts|glossary|links|learn|excel)/.test(p) },
+  { href: '#/library', label: 'Library', icon: 'Library', match: (p) => /^\/(library|m\/|a\/|saved|standards|acts|glossary|links|learn|excel|word|powerpoint)/.test(p) },
   { href: '#/tools', label: 'Tools', icon: 'Wrench', match: (p) => /^\/(tools|journal|fines|checklists|features|foreign|ai|obsidian|services)/.test(p) },
   { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines|notebook|bills|messages|comply|time|drafts|portfolio|routine|audit|firm)/.test(p) },
   { href: '#/search', label: 'Search', icon: 'Search', match: (p) => p.startsWith('/search') },
@@ -121,6 +121,8 @@ export function parentOf(path, hasQuery = false) {
   if (path.startsWith('/tools/')) return '/tools';
   if (path.startsWith('/excel/m/')) return '/excel?tab=mixed';
   if (path.startsWith('/excel/')) return '/excel';
+  const office = /^\/(word|powerpoint)\/([fxm])\//.exec(path);
+  if (office) return `/${office[1]}?tab=${{ f: 'features', x: 'catalog', m: 'recipes' }[office[2]]}`;
   const parts = path.split('/').filter(Boolean);
   return parts.length > 1 ? `/${parts.slice(0, -1).join('/')}` : '/';
 }

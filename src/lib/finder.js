@@ -22,12 +22,12 @@ import { store } from './store.js';
 export const KINDS = [
   ['article', 'Library', 'BookOpen'], ['tool', 'Tools', 'Calculator'], ['journal', 'Journal entries', 'BookText'], ['standard', 'Standards', 'BookOpenCheck'], ['rate', 'Rates', 'Percent'], ['penalty', 'Penalties', 'Gavel'],
   ['client', 'Clients', 'Users'], ['task', 'Tasks', 'ListTodo'], ['doc', 'Diary and notes', 'NotebookPen'], ['checklist', 'Checklists', 'ListChecks'],
-  ['compliance', 'Deadlines', 'CalendarClock'], ['excel', 'Excel functions and formulas', 'FileSpreadsheet'], ['module', 'Modules', 'Library'], ['link', 'Links', 'Globe'], ['page', 'Pages', 'Compass'],
+  ['compliance', 'Deadlines', 'CalendarClock'], ['excel', 'Excel functions and formulas', 'FileSpreadsheet'], ['office', 'Word and PowerPoint', 'FileType'], ['module', 'Modules', 'Library'], ['link', 'Links', 'Globe'], ['page', 'Pages', 'Compass'],
 ];
 export const KIND_LABEL = Object.fromEntries(KINDS.map(([k, l]) => [k, l]));
 export const KIND_ICON = Object.fromEntries(KINDS.map(([k, , i]) => [k, i]));
 // Filter chips group a few kinds together.
-export const FILTERS = [['', 'All'], ['article', 'Library'], ['tool,rate,penalty,journal,standard', 'Tools and rates'], ['client,task,checklist,compliance', 'Work'], ['doc', 'Notes'], ['excel', 'Excel'], ['link,module,page', 'Links and pages']];
+export const FILTERS = [['', 'All'], ['article', 'Library'], ['tool,rate,penalty,journal,standard', 'Tools and rates'], ['client,task,checklist,compliance', 'Work'], ['doc', 'Notes'], ['excel,office', 'Office apps'], ['link,module,page', 'Links and pages']];
 
 const PAGES = [
   ['Home', '#/', 'start today dashboard'], ['Library', '#/library', 'modules articles'], ['Tools', '#/tools', 'calculators'],
@@ -107,6 +107,24 @@ async function excelItems() {
   return excelPool;
 }
 
+let officePool = null;
+async function officeItems() {
+  if (officePool) return officePool;
+  const { OFFICE_APPS } = await import('../config/office-apps.js');
+  const out = [];
+  for (const app of Object.values(OFFICE_APPS)) {
+    const d = await app.load();
+    for (const f of d.features) out.push({ kind: 'office', id: `${app.id}-f-${f.id}`, title: `${f.name} (${app.short})`, sub: `${f.what} ${f.path.join(', ')}.`, href: `#${app.base}/f/${f.id}`, keys: `${app.short} ${f.tab} ${f.use}` });
+    for (const c of d.catalog) {
+      if (app.id === 'word') out.push({ kind: 'office', id: `word-x-${c.name}`, title: `${c.name} field (Word)`, sub: `${c.what} ${c.example}`, href: `#/word/x/${encodeURIComponent(c.name)}`, keys: `word field code ${c.cat} ${c.syntax}` });
+      else out.push({ kind: 'office', id: `ppt-x-${c.id}`, title: `${c.name} (PowerPoint ${c.kind.toLowerCase()})`, sub: `${c.what} ${c.grp}.`, href: `#/powerpoint/x/${c.id}`, keys: `powerpoint ${c.grp} ${c.when} animation transition` });
+    }
+    for (const r of d.recipes) out.push({ kind: 'office', id: `${app.id}-m-${r.id}`, title: r.t, sub: `${app.short} recipe: ${r.s}`, href: `#${app.base}/m/${r.id}`, keys: `${app.short} ${r.real.join(' ')} ${(r.uses || []).join(' ')}` });
+  }
+  officePool = out.map((x) => ({ ...x, _t: norm(x.title), _k: norm(`${x.sub} ${x.keys}`) }));
+  return officePool;
+}
+
 /** Score one item for the query terms. Every term must match somewhere. */
 function score(x, terms, whole) {
   let total = 0;
@@ -139,7 +157,8 @@ export async function findAll(query, filter = '') {
   const kinds = filter ? new Set(filter.split(',')) : null;
   const terms = whole.split(/\s+/).filter(Boolean);
   const xl = (!kinds || kinds.has('excel')) && whole.length > 1 ? await excelItems() : [];
-  const pool = [...staticItems, ...userItems(), ...xl].filter((x) => !kinds || kinds.has(x.kind));
+  const of = (!kinds || kinds.has('office')) && whole.length > 1 ? await officeItems() : [];
+  const pool = [...staticItems, ...userItems(), ...xl, ...of].filter((x) => !kinds || kinds.has(x.kind));
   const hits = new Map();
   for (const x of pool) { const sc = score(x, terms, whole); if (sc) hits.set(x.id, { ...x, score: sc }); }
   if ((!kinds || kinds.has('article')) && whole.length > 1) {
