@@ -2,6 +2,26 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.28.0, 11 December 2026 (25 Mangsir 2083)
+
+Summary: Two requests. First, a Back button on every screen, a fuller search and a scroll helper on every long page. Second, every Excel example now says exactly what each cell holds: plain examples such as =AMORLINC(B1,B2,B3,0,1,20%) are laid out as a small sheet with B1, B2 and B3 labelled as cost, date purchased and first period, and a table maps each part of the formula to its argument and meaning. All 532 functions now have a plain meaning for every argument.
+
+### Added
+- What each part is: under every example, a table mapping each piece of the formula (B1, B2, 0, 20% and so on) to the argument it fills, its position, and what it means. 509 functions have one; the rest take no arguments.
+- Labelled example sheets for 239 functions that had only a one line example: each referenced cell shows the name of the figure that goes there with a label beside it, and the formula sits in its own Result cell.
+- What each cell in the formula holds: on live examples and all 33 advanced formulas, each reference is listed with its column heading or label and current value. Tap a reference to jump to that cell in the sheet.
+- Search everywhere: a search button in the top bar on phones, Excel functions and advanced formulas in the global search, and recent searches you can tap again or clear.
+- Scroll helper on every long page: a thin progress line under the top bar, buttons for top and bottom, and on touch screens a drag handle that shows which section you are in.
+
+### Changed
+- Back button now shows on every screen except Home, including Library, Tools, Work and Search.
+- Argument meanings moved to their own file and now cover all 532 functions, with wording specific to the function where a name means different things (rate in a bond against rate in a loan, for example).
+- Scrollbars are wider and easier to grab on computers throughout the app.
+
+### Fixed
+- Plain examples no longer show the Name Box as B2 while the formula itself uses B2.
+- Arguments no longer show "See the syntax above" with no meaning.
+
 ## v1.27.0, 10 December 2026 (24 Mangsir 2083)
 
 Summary: The Excel reference now works like a learning app. Tapping any function opens its own page, and 81 of the most used functions have a working Excel style sheet where the reader can change the blue input cells and watch the answers recalculate. A new Advanced formulas tab holds 33 formulas that combine several functions, each with the case, when to use it, the brackets laid out one by one, errors and other ways to write it. A new Automation tab and three guides cover dashboards that refresh and send themselves.

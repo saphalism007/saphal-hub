@@ -49,6 +49,7 @@ export function renderShell(root) {
         <div class="topbar-title" id="topbar-title"></div>
         <div class="topbar-actions">
           <button class="search-trigger" type="button" data-action="open-search">${icon('Search')}<span>Search the library</span><kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd></button>
+          <button class="icon-btn search-icon" type="button" data-action="open-search" aria-label="Search everything" title="Search everything">${icon('Search')}</button>
           <button class="icon-btn update-btn" type="button" data-action="update" aria-label="Check for update" title="Check for update">${icon('RefreshCw')}</button>
           <a class="icon-btn" href="#/tools/calc?tab=calc" data-path="/tools/calc" aria-label="Calculator" title="Calculator">${icon('Calculator')}</a>
           <a class="icon-btn" href="#/tools/calendar" data-path="/tools/calendar" aria-label="Nepali calendar" title="Nepali calendar">${icon('CalendarDays')}</a>
@@ -110,8 +111,8 @@ export function markActive(path) {
   });
 }
 
-// Back button: shown on every screen except Home and the main tabs. It goes back to the previous screen
-// in this app, or, when there is none (opened from a link or the home screen), to the parent screen.
+// Back button: shown on every screen except Home. It goes back to the previous screen in this app, or,
+// when there is none (opened from a link or the home screen), to the parent screen, and from a main tab to Home.
 const TOP = new Set(['/', '/library', '/tools', '/work', '/search']);
 export function parentOf(path, hasQuery = false) {
   if (hasQuery && !TOP.has(path)) return path;
@@ -126,7 +127,7 @@ export function parentOf(path, hasQuery = false) {
 export function setBack(path) {
   const b = document.querySelector('[data-action="back"]');
   if (!b) return;
-  const show = !TOP.has(path);
+  const show = path !== '/';
   b.hidden = !show;
   document.getElementById('topbar')?.classList.toggle('has-back', show);
 }

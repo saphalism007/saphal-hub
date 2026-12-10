@@ -22,12 +22,12 @@ import { store } from './store.js';
 export const KINDS = [
   ['article', 'Library', 'BookOpen'], ['tool', 'Tools', 'Calculator'], ['journal', 'Journal entries', 'BookText'], ['standard', 'Standards', 'BookOpenCheck'], ['rate', 'Rates', 'Percent'], ['penalty', 'Penalties', 'Gavel'],
   ['client', 'Clients', 'Users'], ['task', 'Tasks', 'ListTodo'], ['doc', 'Diary and notes', 'NotebookPen'], ['checklist', 'Checklists', 'ListChecks'],
-  ['compliance', 'Deadlines', 'CalendarClock'], ['module', 'Modules', 'Library'], ['link', 'Links', 'Globe'], ['page', 'Pages', 'Compass'],
+  ['compliance', 'Deadlines', 'CalendarClock'], ['excel', 'Excel functions and formulas', 'FileSpreadsheet'], ['module', 'Modules', 'Library'], ['link', 'Links', 'Globe'], ['page', 'Pages', 'Compass'],
 ];
 export const KIND_LABEL = Object.fromEntries(KINDS.map(([k, l]) => [k, l]));
 export const KIND_ICON = Object.fromEntries(KINDS.map(([k, , i]) => [k, i]));
 // Filter chips group a few kinds together.
-export const FILTERS = [['', 'All'], ['article', 'Library'], ['tool,rate,penalty,journal,standard', 'Tools and rates'], ['client,task,checklist,compliance', 'Work'], ['doc', 'Notes'], ['link,module,page', 'Links and pages']];
+export const FILTERS = [['', 'All'], ['article', 'Library'], ['tool,rate,penalty,journal,standard', 'Tools and rates'], ['client,task,checklist,compliance', 'Work'], ['doc', 'Notes'], ['excel', 'Excel'], ['link,module,page', 'Links and pages']];
 
 const PAGES = [
   ['Home', '#/', 'start today dashboard'], ['Library', '#/library', 'modules articles'], ['Tools', '#/tools', 'calculators'],
@@ -96,6 +96,17 @@ function userItems() {
   return out.map((x) => ({ ...x, _t: norm(x.title), _k: norm(`${x.sub} ${x.keys}`) }));
 }
 
+// Excel functions and advanced formulas load on the first search of two or more letters.
+let excelPool = null;
+async function excelItems() {
+  if (excelPool) return excelPool;
+  const [{ excelFunctions }, { MIXED }] = await Promise.all([import('../config/excel-functions.js'), import('../config/excel-mixed.js')]);
+  const out = excelFunctions().map((f) => ({ kind: 'excel', id: `xf-${f.name}`, title: f.name, sub: `${f.desc} ${f.cat}.`, href: `#/excel/f/${encodeURIComponent(f.name)}`, keys: `excel function formula ${f.cat} ${f.args}` }));
+  for (const m of MIXED) out.push({ kind: 'excel', id: `xm-${m.id}`, title: m.t, sub: `Advanced formula: ${m.formula}`, href: `#/excel/m/${m.id}`, keys: `excel formula ${m.fns.join(' ')} ${m.s} ${m.real.join(' ')}` });
+  excelPool = out.map((x) => ({ ...x, _t: norm(x.title), _k: norm(`${x.sub} ${x.keys}`) }));
+  return excelPool;
+}
+
 /** Score one item for the query terms. Every term must match somewhere. */
 function score(x, terms, whole) {
   let total = 0;
@@ -127,7 +138,8 @@ export async function findAll(query, filter = '') {
   staticItems ||= buildStatic();
   const kinds = filter ? new Set(filter.split(',')) : null;
   const terms = whole.split(/\s+/).filter(Boolean);
-  const pool = [...staticItems, ...userItems()].filter((x) => !kinds || kinds.has(x.kind));
+  const xl = (!kinds || kinds.has('excel')) && whole.length > 1 ? await excelItems() : [];
+  const pool = [...staticItems, ...userItems(), ...xl].filter((x) => !kinds || kinds.has(x.kind));
   const hits = new Map();
   for (const x of pool) { const sc = score(x, terms, whole); if (sc) hits.set(x.id, { ...x, score: sc }); }
   if ((!kinds || kinds.has('article')) && whole.length > 1) {

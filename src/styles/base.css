@@ -94,7 +94,7 @@ svg.i { width: 20px; height: 20px; flex: none; stroke-width: 1.75; }
 .back-btn svg { width: 24px; height: 24px; }
 .back-btn:hover { background: var(--surface-sunk); }
 .topbar.has-back .topbar-brand { display: none; }
-@media (max-width: 480px) { .back-btn span { display: none; } }
+@media (max-width: 480px) { .back-btn span { display: none; } .topbar-actions { gap: 0; } }
 
 .icon-btn {
   display: inline-grid; place-items: center;
@@ -166,6 +166,7 @@ kbd {
   .tabbar { display: none; }
   .main { padding-bottom: var(--s-6); }
   .search-trigger { display: inline-flex; }
+  .topbar .search-icon { display: none; }
   .topbar .only-phone { display: none; }
   .topbar-brand { display: none; }
 

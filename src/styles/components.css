@@ -702,10 +702,9 @@ table.working td:first-child { min-width: 7.5em; }
   --xb0: #a9c3e0; --xb1: #d4b065; --xb2: #93c46c; --xb3: #e0917c;
   --xg-head: #18263a; --xg-grid: #2a3a50; --xg-in: #9cc2ec; --xg-fx: #15241a; --xg-sel: #93c46c;
 }
-/* A visible, easy to grab scrollbar while the Excel screens are open (desktop browsers). */
-html:has(.xr-page), html:has(.xg), .xg-scroll { scrollbar-width: auto; scrollbar-color: var(--line-strong) transparent; }
-html:has(.xr-page)::-webkit-scrollbar, html:has(.xg)::-webkit-scrollbar, .xg-scroll::-webkit-scrollbar { width: 12px; height: 12px; }
-html:has(.xr-page)::-webkit-scrollbar-thumb, html:has(.xg)::-webkit-scrollbar-thumb, .xg-scroll::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; border: 3px solid var(--bg); }
+.xg-scroll { scrollbar-width: auto; scrollbar-color: var(--line-strong) transparent; }
+.xg-scroll::-webkit-scrollbar { width: 12px; height: 12px; }
+.xg-scroll::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; border: 3px solid var(--bg); }
 .xr-tabs-wrap { overflow-x: auto; margin: 0 calc(-1 * var(--s-1)) var(--s-3); padding: 0 var(--s-1); scrollbar-width: none; }
 .xr-tabs-wrap::-webkit-scrollbar { display: none; }
 .xr-tabs { flex-wrap: nowrap; width: max-content; min-width: 100%; }
@@ -723,8 +722,6 @@ html:has(.xr-page)::-webkit-scrollbar-thumb, html:has(.xg)::-webkit-scrollbar-th
 .xf-rail { position: sticky; top: 190px; display: flex; flex-direction: column; align-items: center; touch-action: none; user-select: none; -webkit-user-select: none; padding: 4px 0; }
 .xf-rail button { border: 0; background: none; color: var(--brand-ink); font-size: 11px; font-weight: 600; line-height: 1; padding: 3px 4px; min-width: 26px; cursor: pointer; border-radius: 4px; }
 .xf-rail button.on { background: var(--brand-ink); color: var(--surface); }
-.xr-top { position: fixed; right: calc(var(--s-4) + var(--safe-r)); bottom: calc(var(--s-4) + var(--safe-b) + 64px); z-index: 20; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); display: grid; place-items: center; cursor: pointer; }
-@media (min-width: 960px) { .xr-top { bottom: calc(var(--s-5) + var(--safe-b)); } }
 .xm-f code { font-size: 12.5px; color: var(--ink-2); white-space: normal; overflow-wrap: anywhere; }
 .xa-steps { padding: var(--s-3) var(--s-4); }
 
@@ -787,3 +784,48 @@ html:has(.xr-page)::-webkit-scrollbar-thumb, html:has(.xg)::-webkit-scrollbar-th
 .ft-d1 > .ft-args { border-left-color: var(--xb1); } .ft-d2 > .ft-args { border-left-color: var(--xb2); } .ft-d3 > .ft-args { border-left-color: var(--xb3); }
 .ft-arg { display: block; white-space: nowrap; }
 .ft-comma { color: var(--ink-3); }
+
+/* Scroll helper on every screen (src/components/scroller.js) */
+html { scrollbar-width: auto; scrollbar-color: var(--line-strong) transparent; }
+html::-webkit-scrollbar { width: 13px; height: 13px; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; border: 3px solid var(--bg); min-height: 48px; }
+html::-webkit-scrollbar-thumb:hover { background: var(--ink-3); }
+.sc-progress { position: fixed; left: 0; right: 0; top: var(--sc-top, 0); height: 2px; z-index: 19; pointer-events: none; opacity: 0; transition: opacity 200ms var(--ease); }
+.scroller.scrollable .sc-progress { opacity: 1; }
+.sc-progress span { display: block; height: 100%; background: var(--gold-400); transform-origin: left; transform: scaleX(0); }
+.sc-track { position: fixed; right: calc(2px + var(--safe-r)); top: calc(var(--sc-top, 0px) + 8px); bottom: calc(var(--sc-bottom, 0px) + 8px); width: 30px; z-index: 18; pointer-events: none; display: none; }
+.scroller.long .sc-track { display: block; }
+.sc-thumb { position: absolute; top: 0; right: 0; width: 30px; pointer-events: auto; touch-action: none; cursor: grab; opacity: 0; transition: opacity 250ms var(--ease); }
+.sc-thumb::before { content: ""; position: absolute; top: 0; bottom: 0; right: 4px; width: 8px; border-radius: 8px; background: color-mix(in srgb, var(--brand-ink) 55%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--surface) 70%, transparent); }
+.scroller.active .sc-thumb, .sc-thumb:hover { opacity: 1; }
+.scroller.dragging .sc-thumb { cursor: grabbing; }
+.scroller.dragging .sc-thumb::before { width: 10px; background: var(--brand-ink); }
+.sc-label { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); display: none; max-width: 60vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 6px 12px; border-radius: 10px; background: var(--navy-900); color: var(--cream); font-size: var(--text-sm); font-weight: 600; box-shadow: var(--shadow-2); }
+.scroller.dragging .sc-label:not(:empty) { display: block; }
+.sc-btns { position: fixed; right: calc(var(--s-5) + var(--safe-r)); bottom: calc(var(--sc-bottom, 0px) + var(--s-3)); z-index: 18; display: flex; flex-direction: column; gap: var(--s-2); }
+.sc-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); display: grid; place-items: center; cursor: pointer; }
+.sc-btn[hidden] { display: none; }
+.sc-btn:hover { background: var(--surface-2); }
+@media (min-width: 960px) { .sc-btns { bottom: calc(var(--s-5) + var(--safe-b)); } }
+@media (prefers-reduced-motion: reduce) { .sc-progress, .sc-thumb { transition: none; } }
+@media print { .scroller { display: none; } }
+.r-recent { padding: var(--s-2) var(--s-3); }
+.r-recent-list { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+.r-clear { margin-left: auto; float: right; border: 0; background: none; color: var(--brand-ink); font: inherit; font-size: var(--text-xs); cursor: pointer; padding: 4px 8px; }
+@media (max-width: 959px) { .xf-wrap { margin-right: 18px; } }
+/* With a mouse or trackpad the (wider) system scrollbar does the job; the drag handle is for touch screens. */
+@media (pointer: fine) { .scroller.long .sc-track { display: none; } }
+body:has(.progress-rail) .sc-progress { display: none; }
+
+/* Explaining examples: placeholder cells, what each cell holds, what each part means */
+.xg-t td.ph { color: var(--ink-3); font-style: italic; background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--line) 45%, transparent) 6px 7px); }
+.xg-t td.flash { box-shadow: inset 0 0 0 3px var(--accent); }
+.xg-notes { margin: var(--s-3) 0; }
+.xg-notes-h { font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); margin-bottom: var(--s-2); }
+.xg-notes-t td { vertical-align: top; }
+.xg-notes-t td:first-child { white-space: nowrap; width: 1%; max-width: 40vw; }
+.xg-notes-t td:first-child .xg-part { white-space: normal; }
+.xg-refchip { cursor: pointer; border: 1.5px solid currentColor; border-radius: 4px; padding: 1px 6px; background: none; }
+.xg-part { white-space: normal; overflow-wrap: anywhere; background: none; font-size: 13.5px; }
+.xd-fline code { overflow-wrap: anywhere; white-space: normal; background: none; }

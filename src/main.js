@@ -64,6 +64,7 @@ route('404', () => import('./views/notfound.js'));
 
 const app = document.getElementById('app');
 renderShell(app);
+import('./components/scroller.js').then((m) => m.initScroller());
 const main = document.getElementById('main');
 
 let cleanup = null;

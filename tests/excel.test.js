@@ -60,3 +60,20 @@ test('formula tree keeps every bracket', async () => {
   assert.equal(text.split(')').length, f.split(')').length);
   assert.deepEqual(bracketCount('=MID(A2,FIND("(",A2)+1,3)'), { open: 2, close: 2, deepest: 2 });
 });
+
+test('every argument of every Excel function has a plain meaning', async () => {
+  const { excelFunctions } = await import('../src/config/excel-functions.js');
+  const { splitArgs, helpFor } = await import('../src/config/excel-args.js');
+  const missing = [];
+  for (const f of excelFunctions()) {
+    if (f.name.startsWith('.')) continue;
+    for (const a of splitArgs(f.args)) if (!helpFor(a.name, f.name)) missing.push(`${f.name}.${a.name}`);
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('example references are found and split by argument', async () => {
+  const { callArgs, refsIn } = await import('../src/components/xlgrid.js');
+  assert.deepEqual(callArgs('=AMORLINC(B1,B2,B3,0,1,20%)', 'AMORLINC'), ['B1', 'B2', 'B3', '0', '1', '20%']);
+  assert.deepEqual(refsIn('=SUMIFS(D2:D7,B2:B7,"B9",F2)'), ['D2:D7', 'B2:B7', 'F2']);
+});

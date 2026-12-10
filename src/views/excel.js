@@ -136,8 +136,7 @@ export function render({ query } = {}) {
     title: 'Excel reference',
     html: `<div class="xr-page">${pageHead('Excel reference', `All ${excelFunctions().length} worksheet functions, advanced formulas with live examples, shortcuts for Windows and Mac, automation and guides.`)}
       <div class="xr-tabs-wrap"><div class="segmented xr-tabs" role="tablist" aria-label="Excel reference">${TABS.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-pressed="${k === cur}">${l}</button>`).join('')}</div></div>
-      <div id="xr-body"></div>
-      <button type="button" class="xr-top" id="xr-top" hidden aria-label="Back to top">${icon('ChevronUp')}</button></div>`,
+      <div id="xr-body"></div></div>`,
     mount(root) {
       const body = root.querySelector('#xr-body');
       let off = () => {};
@@ -156,13 +155,8 @@ export function render({ query } = {}) {
       };
       const onTab = (e) => { const b = e.target.closest('[data-tab]'); if (b) show(b.dataset.tab); };
       root.querySelector('.xr-tabs').addEventListener('click', onTab);
-      const top = root.querySelector('#xr-top');
-      let ticking = false;
-      const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { top.hidden = window.scrollY < 600; ticking = false; }); };
-      top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-      window.addEventListener('scroll', onScroll, { passive: true });
       show(cur);
-      return () => { off(); window.removeEventListener('scroll', onScroll); };
+      return () => off();
     },
   };
 }

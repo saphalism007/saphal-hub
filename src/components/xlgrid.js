@@ -77,7 +77,7 @@ export function gridHTML(ex) {
   return `<div class="xg" data-xg>
     <div class="xg-bar"><span class="xg-name" data-name></span><span class="xg-fx">fx</span><div class="xg-formula" data-formula></div></div>
     <div class="xg-scroll"><table class="xg-t" data-table></table></div>
-    ${ex.input?.length ? '<p class="xg-hint">Blue cells are inputs. Tap one and type a new value; the results recalculate. Tap any cell to see what it holds.</p>' : '<p class="xg-hint">Tap any cell to see what it holds.</p>'}
+    ${ex.hint ? `<p class="xg-hint">${esc(ex.hint)}</p>` : ex.input?.length ? '<p class="xg-hint">Blue cells are inputs. Tap one and type a new value; the results recalculate. Tap any cell to see what it holds.</p>' : '<p class="xg-hint">Tap any cell to see what it holds.</p>'}
   </div>`;
 }
 
@@ -111,6 +111,7 @@ export function mountGrid(root, ex) {
     if (formulas[ref]) cls.push('fx');
     if (state.spill.has(ref)) cls.push('sp');
     if (inputs.has(ref)) cls.push('in');
+    if (ex.ph?.includes(ref)) cls.push('ph');
     if ((r === 0 && ex.head !== false) || bold.has(ref)) cls.push('hd');
     return cls.join(' ');
   };
@@ -172,6 +173,17 @@ export function mountGrid(root, ex) {
   }
 
   const onClick = (e) => { const td = e.target.closest('td[data-ref]'); if (td) select(td.dataset.ref); };
+  const onChip = (e) => {
+    const chip = e.target.closest('.xg-refchip'); if (!chip) return;
+    const ref = chip.textContent.split(':')[0];
+    if (!parseRef(ref)) return;
+    select(ref);
+    const td = tableEl.querySelector(`td[data-ref="${ref}"]`);
+    td?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    td?.classList.add('flash'); setTimeout(() => { td?.classList.remove('flash'); }, 1200);
+  };
+  root.addEventListener('click', onChip);
   let raf = 0;
   const onInput = (e) => {
     const input = e.target.closest('.xg-in'); if (!input) return;
@@ -184,7 +196,7 @@ export function mountGrid(root, ex) {
   tableEl.addEventListener('input', onInput);
   tableEl.addEventListener('focusin', onFocus);
   draw();
-  return () => { tableEl.removeEventListener('click', onClick); tableEl.removeEventListener('input', onInput); tableEl.removeEventListener('focusin', onFocus); };
+  return () => { root.removeEventListener('click', onChip); tableEl.removeEventListener('click', onClick); tableEl.removeEventListener('input', onInput); tableEl.removeEventListener('focusin', onFocus); };
 }
 
 // Formula laid out as a tree: each function on its own line with its arguments indented under it, and a
@@ -240,4 +252,70 @@ export function bracketCount(formula) {
   let open = 0; let close = 0; let deepest = 0; let d = 0;
   for (const ch of s) { if (ch === '(') { open += 1; d += 1; deepest = Math.max(deepest, d); } if (ch === ')') { close += 1; d -= 1; } }
   return { open, close, deepest };
+}
+
+// The arguments of the first call to fnName inside a formula, as typed: "=ROUND(A2*13%,2)" gives
+// ["A2*13%", "2"]. Returns null when the function is not called in it.
+export function callArgs(formula, fnName) {
+  const segs = parseSeq(String(formula).replace(/^=/, ''), { i: 0 });
+  const find = (list) => {
+    for (const x of list) {
+      if (typeof x === 'string') continue;
+      if (x.fn.toUpperCase() === fnName.toUpperCase()) return x;
+      for (const a of x.args) { const hit = find(a); if (hit) return hit; }
+    }
+    return null;
+  };
+  const node = find(segs);
+  return node ? node.args.map((a) => flat(a)).filter((a, i, all) => a !== '' || i < all.length - 1) : null;
+}
+
+// Cell references in a formula, in order, without repeats: ["B2:B7", "F2"].
+export function refsIn(formula) {
+  const s = String(formula).replace(/"[^"]*"/g, '""');
+  const out = []; const re = /(?<![A-Za-z0-9_.[])(\$?[A-Z]{1,3}\$?\d+(?::\$?[A-Z]{1,3}\$?\d+)?)(?![A-Za-z0-9_(])/g;
+  let m;
+  while ((m = re.exec(s))) { const k = m[1].replace(/\$/g, ''); if (!out.includes(k)) out.push(k); }
+  const cols = /(?<![A-Za-z0-9_.[$])(\$?[A-Z]{1,3}:\$?[A-Z]{1,3})(?![A-Za-z0-9_(])/g;
+  while ((m = cols.exec(s))) { const k = m[1].replace(/\$/g, ''); if (!out.includes(k)) out.push(k); }
+  return out;
+}
+
+// What each reference in a formula points at on the example sheet, worded from the sheet's own labels.
+export function refNotes(ex, formula) {
+  const base = ex.sheet;
+  const fmts = fmtTable(ex.fmt);
+  const at = (r, c) => base[r]?.[c] ?? '';
+  const head = (c) => (ex.head !== false && typeof at(0, c) === 'string' ? at(0, c) : '');
+  const left = (r, c) => { for (let k = c - 1; k >= 0; k -= 1) { const v = at(r, k); if (typeof v === 'string' && v && !/^[A-Z]-?\d/.test(v)) return v; if (v !== '') break; } return ''; };
+  const colours = new Map();
+  colourFormula(formula, colours);
+  const state = evaluate(ex, base);
+  return refsIn(formula).map((ref) => {
+    const k = colours.get(ref) ?? 0;
+    const { r1, c1, r2, c2 } = parseRange(ref);
+    let text;
+    if (r1 === r2 && c1 === c2) {
+      const label = r1 > 0 && head(c1) ? head(c1) : left(r1, c1) || head(c1);
+      const v = state.values[r1]?.[c1] ?? '';
+      const shown = isErr(v) ? v : show(v, fmts.get(ref));
+      const where = ex.input?.includes(ref) ? 'an input you can change' : ex.f?.[ref] ? 'a formula result' : '';
+      text = `${label ? `${label}` : 'The cell'}${shown !== '' ? `, now ${shown}` : ''}${where ? ` (${where})` : ''}`;
+    } else if (c1 === c2) {
+      const label = head(c1) || left(r1, c1);
+      text = `${label ? `The ${label} column` : `Column ${colName(c1)}`}, rows ${r1 + 1} to ${r2 + 1} (${r2 - r1 + 1} cells)`;
+    } else if (r1 === r2) {
+      text = `${left(r1, c1) || `Row ${r1 + 1}`}, columns ${colName(c1)} to ${colName(c2)}`;
+    } else {
+      const heads = Array.from({ length: c2 - c1 + 1 }, (_, i) => head(c1 + i)).filter(Boolean);
+      text = `The table in rows ${r1 + 1} to ${r2 + 1}${heads.length ? `, columns ${heads.join(', ')}` : ''}`;
+    }
+    return { ref, k, text };
+  });
+}
+
+export function refNotesHTML(ex, formula, title = 'What each cell in the formula holds') {
+  const notes = refNotes(ex, formula);
+  if (!notes.length) return '';
+  return `<div class="xg-notes"><div class="xg-notes-h">${esc(title)}</div><table class="table xg-notes-t"><tbody>${notes.map((n) => `<tr><td><code class="fx-ref fx-r${n.k} xg-refchip" data-k="${n.k}">${n.ref}</code></td><td>${esc(n.text)}</td></tr>`).join('')}</tbody></table></div>`;
 }

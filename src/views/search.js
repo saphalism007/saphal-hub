@@ -21,7 +21,7 @@ export function render({ query }) {
         perGroup: 8,
       });
       input.value = query.get('q') || '';
-      if (input.value) run(); else root.querySelector('#results').innerHTML = SEARCH_HINT;
+      run();
       if (matchMedia('(min-width: 960px)').matches) input.focus();
     },
   };

@@ -246,6 +246,11 @@ Done: Excel Encyclopedia module (27 articles), Excel reference screen with all 5
 - Checked: every example and formula calculates without an error (unit test), engine answers checked against known values, layout at 390 and 1032 px with no sideways scrolling.
 - Verify: none added. Rates inside the Excel examples are marked as illustrations and point to the Rates screen.
 
+## v1.28.0, 11 December 2026 (25 Mangsir 2083)
+
+Done: Back button on every screen except Home; search button in the phone top bar; Excel functions and advanced formulas in global search; recent searches; scroll helper (progress line, top and bottom buttons, drag handle with section label) on every long page; argument meanings for all 532 functions (src/config/excel-args.js) with a test; labelled example sheets and part tables for plain examples; cell notes on live examples and recipes.
+Pending: real device check of the drag handle on iPhone and iPad.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

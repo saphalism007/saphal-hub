@@ -31,6 +31,15 @@ export function filterChips(active = '') {
   return FILTERS.map(([v, l]) => `<button class="chip" type="button" data-filter="${v}" aria-pressed="${active === v}">${l}</button>`).join('');
 }
 
+// The last few searches that led somewhere, kept on this device only (a separate key from the app data).
+const RECENT_KEY = 'scil.recent-searches';
+const recent = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || []; } catch { return []; } };
+const remember = (q) => {
+  const t = q.trim(); if (t.length < 2) return;
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify([t, ...recent().filter((x) => x.toLowerCase() !== t.toLowerCase())].slice(0, 8))); } catch { /* storage full or blocked */ }
+};
+const recentHtml = () => { const r = recent(); return r.length ? `<div class="r-recent"><div class="r-group-head">Recent searches <button type="button" class="r-clear" data-clear-recent>Clear</button></div><div class="r-recent-list">${r.map((x) => `<button type="button" class="chip" data-recent="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''; };
+
 /** Wires an input, filter bar and results box together. Returns a function to run a query. */
 export function bindSearch({ input, filters, results, onPick, emptyHtml = '', perGroup = 5 }) {
   let filter = '';
@@ -52,7 +61,7 @@ export function bindSearch({ input, filters, results, onPick, emptyHtml = '', pe
   const run = async () => {
     const mine = ++seq;
     const q = input.value;
-    if (!q.trim()) { results.innerHTML = emptyHtml; sel = -1; return; }
+    if (!q.trim()) { results.innerHTML = recentHtml() + emptyHtml; sel = -1; return; }
     const res = await findAll(q, filter);
     if (mine !== seq) return;
     last = res;
@@ -77,19 +86,22 @@ export function bindSearch({ input, filters, results, onPick, emptyHtml = '', pe
       items[sel].scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'Enter') {
       const it = items[Math.max(sel, 0)];
-      if (it) { if (it.target === '_blank') window.open(it.href, '_blank', 'noopener'); else location.hash = it.getAttribute('href'); onPick?.(); }
+      if (it) { remember(input.value); if (it.target === '_blank') window.open(it.href, '_blank', 'noopener'); else location.hash = it.getAttribute('href'); onPick?.(); }
     }
   });
   results.addEventListener('click', (e) => {
     const more = e.target.closest('[data-more]');
     if (more) { expanded.add(more.dataset.more); draw(input.value); return; }
-    if (e.target.closest('.result')) onPick?.();
+    const rec = e.target.closest('[data-recent]');
+    if (rec) { input.value = rec.dataset.recent; run(); input.focus(); return; }
+    if (e.target.closest('[data-clear-recent]')) { try { localStorage.removeItem(RECENT_KEY); } catch { /* blocked */ } run(); return; }
+    if (e.target.closest('.result')) { remember(input.value); onPick?.(); }
   });
   getSearch(); // warm the full text index
   return run;
 }
 
-const HINT = '<div class="empty">Type a letter or a word. Searches the library, tools, every rate, penalties, your clients, tasks, diary and notes, links and pages. Works offline.</div>';
+const HINT = '<div class="empty">Type a letter or a word. Searches the library, tools, every rate, penalties, all Excel functions and formulas, your clients, tasks, diary and notes, links and pages. Works offline.</div>';
 
 let open = false;
 export function openPalette() {
@@ -111,7 +123,7 @@ export function openPalette() {
   document.addEventListener('keydown', esc_);
   ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('[data-close]')) close(); });
   bindSearch({ input, filters: ov.querySelector('.palette-filters'), results: ov.querySelector('.palette-results'), onPick: close, emptyHtml: HINT });
-  ov.querySelector('.palette-results').innerHTML = HINT;
+  ov.querySelector('.palette-results').innerHTML = recentHtml() + HINT;
   requestAnimationFrame(() => input.focus());
 }
 

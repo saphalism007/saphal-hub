@@ -1,7 +1,7 @@
 // One advanced formula (#/excel/m/<id>): the case, when to use it, the formula laid out bracket by bracket,
 // how Excel works it out, a live Excel style example, errors, and versions for other Excel releases.
 import { esc, copyText, toast } from '../lib/dom.js';
-import { gridHTML, mountGrid, colourFormula, formulaTree, bracketCount } from '../components/xlgrid.js';
+import { gridHTML, mountGrid, colourFormula, formulaTree, bracketCount, refNotesHTML } from '../components/xlgrid.js';
 import { pageHead } from './_parts.js';
 import { fnLink } from './excel-detail.js';
 
@@ -30,7 +30,7 @@ export async function render({ params }) {
         <div class="ft-wrap">${formulaTree(m.formula, new Map(colours))}</div>
         <p class="small">${esc(m.br)}</p>`)}
       ${section('How Excel works it out', `<ol class="xd-ol">${m.parts.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>`)}
-      ${section('Try it in the sheet', `${gridHTML(m.grid)}`)}
+      ${section('Try it in the sheet', `${gridHTML(m.grid)}${refNotesHTML(m.grid, m.formula, 'What each cell in the formula holds (tap a reference to find it in the sheet)')}`)}
       ${m.note ? `<p class="small xd-note">${esc(m.note)}</p>` : ''}
       ${section('Potential errors and fixes', `<div class="table-wrap"><table class="table"><thead><tr><th>What you see</th><th>Why, and the fix</th></tr></thead><tbody>${m.err.map(([a, c]) => `<tr><td>${esc(a)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></div>`)}
       ${m.vars?.length ? section('Other ways to write it', m.vars.map(([lbl, f]) => `<div class="xr-var"><span class="small muted">${esc(lbl)}</span><div class="xr-formula"><div class="xr-formula-code"><code>${f.startsWith('=') ? colourFormula(f) : esc(f)}</code></div>${f.startsWith('=') ? `<button type="button" class="btn btn-sm" data-copy="${esc(f.split('  (')[0])}">Copy</button>` : ''}</div></div>`).join('')) : ''}
