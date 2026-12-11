@@ -317,10 +317,10 @@ E.GROUPBY = {
   use: ['Pivot style summaries that need no Refresh (Microsoft 365)'],
 };
 E.SEQUENCE = {
-  t: 'Numbers 1 to 6 and month starts', s: 'SEQUENCE spills a list of numbers. Combined with EDATE it gives month start dates.',
+  t: 'Numbers 1 to 6 and month starts', s: 'SEQUENCE spills a list of numbers. Combined with EDATE it gives the first day of each month from July 2026 (AD months; Nepali month starts need the date converter).',
   sheet: [['No.', 'Month start'], ['', '']], fmt: { 'B2:B7': 'date' },
-  f: { A2: '=SEQUENCE(6)', B2: '=EDATE(DATE(2026,7,17),SEQUENCE(6)-1)' },
-  calc: () => ({ A2: [1, 2, 3, 4, 5, 6], B2: [0, 1, 2, 3, 4, 5].map((k) => X.EDATE(D('2026-07-17'), k)) }),
+  f: { A2: '=SEQUENCE(6)', B2: '=EDATE(DATE(2026,7,1),SEQUENCE(6)-1)' },
+  calc: () => ({ A2: [1, 2, 3, 4, 5, 6], B2: [0, 1, 2, 3, 4, 5].map((k) => X.EDATE(D('2026-07-01'), k)) }),
   use: ['Serial numbers', 'Loan schedule month numbers', 'Calendars and date lists'],
 };
 

@@ -256,6 +256,10 @@ Pending: real device check of the drag handle on iPhone and iPad.
 Done: Word reference (features, field codes with live field engine in src/lib/wordfield.js, recipes, shortcuts, automation, guides) and PowerPoint reference (features, animations and transitions with CSS previews, recipes, shortcuts, automation, guides), sharing one view (src/views/office.js) and app config (src/config/office-apps.js); Word and PowerPoint modules with 13 articles; global search; tests in tests/office.test.js.
 Pending: check ribbon paths against a current Word and PowerPoint build on the owner's Mac (Mac menus differ in places); real device check of the previews.
 
+## v1.29.1, 11 December 2026 (25 Mangsir 2083)
+
+Done: fixed the Excel blank page caused by a shared class name (fx-b) between the Excel formula display and the new PowerPoint previews; previews now use pv- names; tests/css-clash.test.js guards against reused class names in the Word and PowerPoint styles; all Excel, Word and PowerPoint pages checked at 375 px.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.

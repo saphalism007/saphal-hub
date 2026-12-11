@@ -33,7 +33,7 @@ export async function maybeShowWhatsNew() {
   d.innerHTML = `<div class="sheet-head"><h2>What’s new in v${esc(current)}</h2><button class="icon-btn" data-x aria-label="Close">${icon('X')}</button></div>
     <div class="sheet-body">
       <div class="small muted">${esc(entry.date)}</div>
-      <div class="release" style="padding-left:0"><div class="body">${entry.html.replace(/<p>/, '<p class="summary">')}</div></div>
+      <div class="release plain"><div class="body">${entry.html.replace(/<p>/, '<p class="summary">')}</div></div>
       <p style="margin-top:var(--s-2)"><a href="#/versions" data-x>See full version history</a></p>
     </div>`;
   document.body.appendChild(d);

@@ -58,9 +58,9 @@ function fxStage(fx, label) {
   if (!fx) return '';
   const trans = fx.startsWith('t-');
   return `<div class="of-fx">
-    <div class="fx-stage${trans ? ' trans' : ''}" data-fx="${esc(fx)}" role="img" aria-label="Preview of ${esc(label)}">
-      ${trans ? '<div class="fx-a"><b>Slide 4</b><span>Revenue by year</span></div><div class="fx-b"><b>Slide 5</b><span>Profit grew 18 percent</span></div>' : '<div class="fx-title">Results FY 2082/83</div>'}
-      <div class="fx-o"${trans && fx !== 't-morph' ? ' hidden' : ''}>NPR 42 lakh</div>
+    <div class="pv-stage${trans ? ' trans' : ''}" data-fx="${esc(fx)}" role="img" aria-label="Preview of ${esc(label)}">
+      ${trans ? '<div class="pv-a"><b>Slide 4</b><span>Revenue by year</span></div><div class="pv-b"><b>Slide 5</b><span>Profit grew 18 percent</span></div>' : '<div class="pv-title">Results FY 2082/83</div>'}
+      <div class="pv-o"${trans && fx !== 't-morph' ? ' hidden' : ''}>NPR 42 lakh</div>
     </div>
     <button type="button" class="btn btn-sm" data-fx-play>${icon('Play')} Play the preview</button>
     <p class="xsmall muted">Drawn in the browser to show the movement. PowerPoint's own effect looks similar, with more options. Previews are switched off if your device is set to reduce motion.</p>
@@ -69,11 +69,11 @@ function fxStage(fx, label) {
 function wireFx(root) {
   const onPlay = (e) => {
     const b = e.target.closest('[data-fx-play]'); if (!b) return;
-    const st = b.parentElement.querySelector('.fx-stage');
+    const st = b.parentElement.querySelector('.pv-stage');
     st.classList.remove('run'); void st.offsetWidth; st.classList.add('run');
   };
   root.addEventListener('click', onPlay);
-  const first = root.querySelector('.fx-stage');
+  const first = root.querySelector('.pv-stage');
   if (first) setTimeout(() => first.classList.add('run'), 300);
   return () => root.removeEventListener('click', onPlay);
 }
@@ -105,7 +105,7 @@ function catalogRow(app, c) {
       <span class="grow"><span class="t"><code class="xf-name">${esc(c.name)}</code>${c.essential ? '<span class="xf-tags"><span class="xf-tag">Essential</span></span>' : ''}</span><span class="s xf-syn"><code>${esc(c.example)}</code></span><span class="s">${esc(c.what)}</span><span class="xsmall muted">${esc(c.cat)}</span></span>${icon('ChevronRight', 'i chev')}</a>`;
   }
   return `<a class="list-item of-row of-fxrow" href="#${app.base}/x/${c.id}" data-t="${esc(`${c.name} ${c.grp} ${c.what} ${c.when}`.toLowerCase())}" data-n="${esc(c.name.toLowerCase())}">
-    <span class="fx-mini" data-fx="${esc(c.fx)}" aria-hidden="true"><i></i></span>
+    <span class="pv-mini" data-fx="${esc(c.fx)}" aria-hidden="true"><i></i></span>
     <span class="grow"><span class="t">${esc(c.name)}</span><span class="s">${esc(c.what)}</span><span class="xsmall muted">${esc(c.grp)}. ${esc(c.when)}</span></span>${icon('ChevronRight', 'i chev')}</a>`;
 }
 function catalogPane(app, d) {

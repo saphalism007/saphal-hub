@@ -2,6 +2,21 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.29.1, 11 December 2026 (25 Mangsir 2083)
+
+Summary: Fix for Excel function pages showing a dark blank screen after v1.29.0. The new PowerPoint preview styles reused a class name that the Excel formula display already used, so each formula piece was drawn as a full screen navy block. The preview styles now have their own names, every new rule is scoped to the Word and PowerPoint screens, and every Excel, Word and PowerPoint page was checked on a phone sized screen.
+
+### Fixed
+- Excel function pages (such as SEQUENCE) no longer show a dark empty screen with a stray bracket; the formula, arguments and live example show again.
+- PowerPoint preview styles renamed so they cannot affect any other screen.
+- The What's new box no longer draws the version history dot and line over the first letter of the notes.
+
+### Content updated
+- SEQUENCE example: the Month start column now gives the 1st of each month (it showed the 17th, which was not a month start).
+
+### Added
+- A test that stops new styles reusing a class name the app already uses.
+
 ## v1.29.0, 11 December 2026 (25 Mangsir 2083)
 
 Summary: New Word and PowerPoint sections, built like the Excel reference. Each has every ribbon feature with its path and steps, a catalogue with live examples (Word field codes you can type and see the result of; PowerPoint animations and transitions with a moving preview), practical recipes for office work, Windows and Mac shortcuts from Microsoft's own lists, automation, and guides.
