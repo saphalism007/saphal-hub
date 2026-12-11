@@ -2,6 +2,18 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.30.0, 11 December 2026 (25 Mangsir 2083)
+
+Summary: the owner asked for a new section, leaving the Journal entries screen exactly as it is, holding every journal entry from opening the books to closing them, industry by industry, with explanations and where each line goes in the financial statements. Books by industry is that section: pick an industry and see every entry it needs, change the amounts, and follow a full sample year through to the statements and closing entries.
+
+### Added
+- Books by industry (Tools, sidebar, home and search): 406 entries for 29 industries (trading, manufacturing, construction, hydropower, consulting, professional firms, IT, law firms, schools, hospitals, hotels, travel, NGO and INGO, cooperatives, banks, real estate, transport, agriculture, pharmacy, petrol pumps, e-commerce, import and export, media, remittance, manpower, stock brokers, landlords, individuals and proprietors, mining) plus the entries every business uses.
+- Entries cover opening, capital and loans, purchases, sales, operations, expenses, payroll and SSF, VAT, TDS, advance tax and income tax, fixed assets, inventory, bank, foreign currency, investments, fines and penalties, donations and CSR, year end adjustments, error correction, closing and reopening.
+- Each entry: live amounts that always balance, a card for every line saying whether it raises or lowers an asset, liability, equity, income or expense, the statement and heading it lands in, the cash flow classification, tax and return notes, practical tips, common mistakes and references.
+- Each industry: entries by stage with search and an industry only filter, a full sample year (journal, trial balance, profit or loss or income and expenditure, balance sheet, closing entries, post closing trial balance, reopening), key accounting points and the accounts used.
+- Chart of accounts page (236 accounts with statement, heading, normal balance and tax notes) and an Opening to closing guide (accounting equation, debit and credit rules, golden rules, the cycle, cash flow classes, book versus taxable profit).
+- Tests for the new section, including a guard that its styles stay scoped.
+
 ## v1.29.1, 11 December 2026 (25 Mangsir 2083)
 
 Summary: Fix for Excel function pages showing a dark blank screen after v1.29.0. The new PowerPoint preview styles reused a class name that the Excel formula display already used, so each formula piece was drawn as a full screen navy block. The preview styles now have their own names, every new rule is scoped to the Word and PowerPoint screens, and every Excel, Word and PowerPoint page was checked on a phone sized screen.

@@ -39,6 +39,7 @@ const QUICK = [
   { href: '#/time', icon: 'Clock', label: 'Time' },
   { href: '#/drafts', icon: 'FileText', label: 'Drafts' },
   { href: '#/journal', icon: 'BookText', label: 'Journal entries' },
+  { href: '#/books', icon: 'BookMarked', label: 'Books by industry' },
   { href: '#/standards', icon: 'BookOpenCheck', label: 'NFRS and NAS' },
   { href: '#/acts', icon: 'Scale', label: 'Acts and laws index' },
   { href: '#/fines', icon: 'Table', label: 'Penalties table' },

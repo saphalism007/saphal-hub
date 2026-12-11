@@ -13,7 +13,7 @@ export const VERSION_LINE = `v${VERSION}${release.date ? `, updated ${release.da
 const TABS = [
   { href: '#/', label: 'Home', icon: 'House', match: (p) => p === '/' },
   { href: '#/library', label: 'Library', icon: 'Library', match: (p) => /^\/(library|m\/|a\/|saved|standards|acts|glossary|links|learn|excel|word|powerpoint)/.test(p) },
-  { href: '#/tools', label: 'Tools', icon: 'Wrench', match: (p) => /^\/(tools|journal|fines|checklists|features|foreign|ai|obsidian|services)/.test(p) },
+  { href: '#/tools', label: 'Tools', icon: 'Wrench', match: (p) => /^\/(tools|journal|books|fines|checklists|features|foreign|ai|obsidian|services)/.test(p) },
   { href: '#/work', label: 'Work', icon: 'ListTodo', match: (p) => /^\/(work|deadlines|notebook|bills|messages|comply|time|drafts|portfolio|routine|audit|firm)/.test(p) },
   { href: '#/search', label: 'Search', icon: 'Search', match: (p) => p.startsWith('/search') },
 ];
@@ -115,6 +115,7 @@ export function markActive(path) {
 // when there is none (opened from a link or the home screen), to the parent screen, and from a main tab to Home.
 const TOP = new Set(['/', '/library', '/tools', '/work', '/search']);
 export function parentOf(path, hasQuery = false) {
+  if (/^\/books\/(e|i)\//.test(path) || path === '/books/coa' || path === '/books/guide') return '/books';
   if (hasQuery && !TOP.has(path)) return path;
   if (path.startsWith('/a/')) return `/m/${path.split('/')[2]}`;
   if (path.startsWith('/m/')) return '/library';

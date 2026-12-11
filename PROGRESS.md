@@ -260,6 +260,11 @@ Pending: check ribbon paths against a current Word and PowerPoint build on the o
 
 Done: fixed the Excel blank page caused by a shared class name (fx-b) between the Excel formula display and the new PowerPoint previews; previews now use pv- names; tests/css-clash.test.js guards against reused class names in the Word and PowerPoint styles; all Excel, Word and PowerPoint pages checked at 375 px.
 
+## v1.30.0, 11 December 2026 (25 Mangsir 2083)
+
+Done: Books by industry (#/books), a new section beside the untouched Journal entries screen. 406 entries in 21 stages from opening the books to reopening next year, for 29 industries plus an Every business view; a chart of 236 accounts mapped to the statements (src/config/books/accounts.js); an engine (src/lib/books.js) that posts entries, explains where each line goes (balance sheet, profit or loss, OCI, cash flow), runs a full sample year per industry into a trial balance, profit or loss (income and expenditure for NGOs), balance sheet, closing entries for each business form and a post closing trial balance; a guide page (cycle, golden rules, where each class goes) and a chart of accounts page; search covers every entry and industry; tests in tests/books.test.js (every entry balances, every sample year balances before and after closing, styles scoped to bk- classes). All 529 Books pages checked at 375 px.
+Pending: settle the Verify items 97 to 99; real device check on iPhone and iPad.
+
 ## Next
 
 - Owner: create the Google client ID (steps in Settings) and connect each device.
@@ -383,3 +388,6 @@ Done: fixed the Excel blank page caused by a shared class name (fx-b) between th
 94. Repatriation: bank versus NRB approval after the Poush 2082 bylaw change, for branch profit and closing balances; OCR procedure to cancel a foreign company's registration.
 95. VAT refund checklist: refund conditions and waiting period under the VAT Act and Rules.
 96. SSF claim checklist: claim forms, time limits and benefit ceilings.
+97. Books by industry entries marked Verify (59): open-share-premium, drawings-goods, partner-salary, bonus-share, customer-advance, utilities, festival-allowance, bonus-provide, vat-withheld, tax-presumptive, fx-restate, shares-sell, donation-pm-fund, donation-in-kind, csr-provide, tr-gift-voucher-sell, tr-expiry, mf-sale-excise, cn-ipc, hp-local-ipo, hp-land, hp-civil, hp-em-import, hp-energy-bill, hp-royalty, it-export, sc-scholarship, sc-tax-guthi, hs-pharmacy, hs-free-treatment, ht-room, tv-ticket, tv-package-earn, tv-guide-insurance, ng-grant-receive, cp-saving-interest, cp-loan-loss, cp-appropriation, cp-dividend, bk-interest-suspense, bk-llp, bk-statutory-reserve, re-apartment-progress, tp-freight, ag-sale, ph-sale, ph-expiry-destroy, ph-licence, ix-export-incentive, md-ad-revenue, rm-fx-margin, mp-licence-deposit, mp-service-fee, mp-employer-fee, mp-welfare-fund, bk2-sell-client, bk2-sebon-fee, rt-local-tax, mn-royalty.
+98. Books by industry key points marked Verify: hydropower royalty rates and tax holiday, IT export concessions and bank withholding on IT receipts, school scholarship quota and guthi rate, hospital free treatment duty, hotel beverage credit, travel VAT on tourism services, NGO tax and SSF duties, cooperative loss provision and surplus appropriation, bank loss provision basis, transport VAT exemption scope, agricultural income of firms and companies, VAT on medicines, e-commerce 1% withholding, remittance limits, manpower licence deposit and fee ceilings, presumptive tax for individuals.
+99. Sample years in Books by industry use illustrative figures and a flat tax on accounting profit; they show the flow of entries, not a tax computation.

@@ -5,7 +5,7 @@ import {
   ChevronLeft, X, Printer, Share2, Copy, StickyNote, Highlighter, AArrowUp, AArrowDown, Clock, ShieldCheck,
   RefreshCw, Download, Upload, Trash2, CalendarDays, ExternalLink, FileText, Info, ArrowLeftRight, Percent,
   Receipt, PiggyBank, Building2, TrendingUp, Layers, CircleCheck, ListChecks, Menu, Sun, Moon, Monitor,
-  UserPlus, Plus, Pencil, Check, Users, ListTodo, CalendarPlus, Archive, Cloud, Bell, Merge, Handshake, Link, Globe, Phone, Mail, BriefcaseBusiness, Ship, NotebookPen, Folder, FolderPlus, FilePlus, BookOpen, ChevronDown, CornerUpLeft, GraduationCap, CodeXml, Coins, Banknote, MessageSquareText, Languages, Route, WholeWord, FileCheck, Lock, BookText, Activity, Hourglass, Table, Droplets, Sigma, FileSpreadsheet, LayoutGrid, HandCoins, ClipboardList, Gem, Ruler, ChevronUp, Presentation, FileType, Play,
+  UserPlus, Plus, Pencil, Check, Users, ListTodo, CalendarPlus, Archive, Cloud, Bell, Merge, Handshake, Link, Globe, Phone, Mail, BriefcaseBusiness, Ship, NotebookPen, Folder, FolderPlus, FilePlus, BookOpen, ChevronDown, CornerUpLeft, GraduationCap, CodeXml, Coins, Banknote, MessageSquareText, Languages, Route, WholeWord, FileCheck, Lock, BookText, Activity, Hourglass, Table, Droplets, Sigma, FileSpreadsheet, LayoutGrid, HandCoins, ClipboardList, Gem, Ruler, ChevronUp, Presentation, FileType, Play, HardHat, Zap, Factory, Store, Stethoscope, BedDouble, Plane, Truck, Sprout, Pill, Fuel, ShoppingCart, Megaphone, Laptop, HandHeart, Pickaxe, ChartCandlestick, Send, Container, Warehouse, KeyRound, User,
 } from 'lucide';
 
 const ICONS = {
@@ -14,7 +14,7 @@ const ICONS = {
   ChevronLeft, X, Printer, Share2, Copy, StickyNote, Highlighter, AArrowUp, AArrowDown, Clock, ShieldCheck,
   RefreshCw, Download, Upload, Trash2, CalendarDays, ExternalLink, FileText, Info, ArrowLeftRight, Percent,
   Receipt, PiggyBank, Building2, TrendingUp, Layers, CircleCheck, ListChecks, Menu, Sun, Moon, Monitor,
-  UserPlus, Plus, Pencil, Check, Users, ListTodo, CalendarPlus, Archive, Cloud, Bell, Merge, Handshake, Link, Globe, Phone, Mail, BriefcaseBusiness, Ship, NotebookPen, Folder, FolderPlus, FilePlus, BookOpen, ChevronDown, CornerUpLeft, GraduationCap, CodeXml, Coins, Banknote, MessageSquareText, Languages, Route, WholeWord, FileCheck, Lock, BookText, Activity, Hourglass, Table, Droplets, Sigma, FileSpreadsheet, LayoutGrid, HandCoins, ClipboardList, Gem, Ruler, ChevronUp, Presentation, FileType, Play,
+  UserPlus, Plus, Pencil, Check, Users, ListTodo, CalendarPlus, Archive, Cloud, Bell, Merge, Handshake, Link, Globe, Phone, Mail, BriefcaseBusiness, Ship, NotebookPen, Folder, FolderPlus, FilePlus, BookOpen, ChevronDown, CornerUpLeft, GraduationCap, CodeXml, Coins, Banknote, MessageSquareText, Languages, Route, WholeWord, FileCheck, Lock, BookText, Activity, Hourglass, Table, Droplets, Sigma, FileSpreadsheet, LayoutGrid, HandCoins, ClipboardList, Gem, Ruler, ChevronUp, Presentation, FileType, Play, HardHat, Zap, Factory, Store, Stethoscope, BedDouble, Plane, Truck, Sprout, Pill, Fuel, ShoppingCart, Megaphone, Laptop, HandHeart, Pickaxe, ChartCandlestick, Send, Container, Warehouse, KeyRound, User,
 };
 
 const cache = new Map();
