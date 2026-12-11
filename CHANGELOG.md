@@ -2,6 +2,20 @@
 
 All notable changes to Saphal Hub (named Saphal CA Intelligence Lab up to v1.0.0). Newest first. Dates in AD with BS.
 
+## v1.31.0, 11 December 2026 (25 Mangsir 2083)
+
+Summary: the owner pointed out that investment companies and private equity companies were missing from Books by industry. Both are now added, with entries checked against the Finance Act 2083 capital gains rates and the NFRS investment entity rules in the ICAN Sixth Edition material.
+
+### Added
+- Investment and holding companies: 18 entries covering trading and strategic shares, IPO and right share allotment, bonus shares and their tax, dividends, sales with book gain against tax gain, fair value changes to profit and to OCI, the fair value reserve transfer, deferred tax, associates by the equity method, subsidiaries, debentures, mutual fund units, demat charges and margin loans.
+- Private equity, venture capital and fund managers: 19 entries covering first close, capital calls, portfolio investments at fair value under the investment entity exception, deal costs, valuation changes, exits, management fees, carried interest, distributions, wind up, and the manager's own fees, carry and sponsor stake.
+- Key points and a full sample year for both industries.
+- Capital gains rates in entries now come from rates.js.
+
+### Fixed
+- Listed share sale entry: the default capital gains rate is now 10% for a resident entity, and the note gives the Finance Act 2083 rates (individuals 7.5% or 10%), replacing the older 5% and 7.5%.
+- Fair value changes on strategic shares now close to the fair value reserve instead of the revaluation reserve.
+
 ## v1.30.0, 11 December 2026 (25 Mangsir 2083)
 
 Summary: the owner asked for a new section, leaving the Journal entries screen exactly as it is, holding every journal entry from opening the books to closing them, industry by industry, with explanations and where each line goes in the financial statements. Books by industry is that section: pick an industry and see every entry it needs, change the amounts, and follow a full sample year through to the statements and closing entries.

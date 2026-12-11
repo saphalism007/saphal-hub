@@ -37,7 +37,7 @@ export const FEATURE_GROUPS = [
       { href: '#/tools/penalty', icon: 'Gavel', label: 'Penalty and interest', blurb: 'Any provision, amount and dates.' },
       { href: '#/tools/payroll', icon: 'Users', label: 'Payroll', blurb: 'SSF and non SSF salary sheet.' },
       { href: '#/journal', icon: 'BookText', label: 'Journal entries', blurb: 'Over 70 Nepal entries that balance.', side: true },
-      { href: '#/books', icon: 'BookMarked', label: 'Books by industry', blurb: 'Every entry for 29 industries, opening to closing, with where each line goes.', side: true },
+      { href: '#/books', icon: 'BookMarked', label: 'Books by industry', blurb: 'Every entry for 31 industries, opening to closing, with where each line goes.', side: true },
     ],
   },
   {

@@ -174,6 +174,30 @@ export const INDUSTRIES = [
     skip: OWNER_ONLY,
     year: [['open-share-capital', { a: 100000000 }], ['bk-deposit', { a: 500000000 }], ['bk-loan', { a: 450000000 }], ['bk-interest-accrue', { a: 62000000 }], ['bk-interest-suspense', { a: 2000000 }], ['bk-deposit-interest', { a: 25000000 }], ['bk-llp', { a: 5000000 }], ...PAYROLL(15000000, 10000000, 1500000), ['rent-pay', { a: 3000000 }], ['@settle', 'tdspay'], ['@settle', 'ssfpay'], ['@settle', 'salpay'], ['@tax', 30]] },
 
+  { id: 'investment', name: 'Investment and holding companies', short: 'Investment', icon: 'ChartLine', form: 'company', blurb: 'Investment companies, holding companies, portfolio investors and mutual fund investors.',
+    points: [
+      'For an investment company, dividends, gains and fair value changes are its main revenue, so they are shown as revenue, not other income.',
+      'Classify every holding on purchase (NFRS 9): trading shares at fair value through profit or loss; strategic shares at fair value through OCI, a choice that cannot be reversed; debentures held to collect interest at amortised cost.',
+      'Subsidiaries are consolidated in group statements (NFRS 10). Associates (usually 20% to 50%) use the equity method (NAS 28). In separate statements they may be carried at cost.',
+      'Keep a tax cost register beside the book register. Book gains use the last fair value; capital gains tax uses original cost including brokerage.',
+      'Capital gains tax on listed shares sold by a resident entity is 10%, withheld at sale as advance tax; unlisted shares 15% (section 95Ka, Finance Act 2083). Dividends carry a 5% final tax, and so do bonus shares issued from profit.',
+      'Bonus shares need no entry beyond the tax: the same total cost is spread over more shares.',
+      'Unrealised fair value gains create a deferred tax liability (NAS 12).',
+    ],
+    year: [['open-share-capital', { a: 100000000 }], ['iv-buy-trading', { p: 30000000, c: 120000 }], ['iv-buy-strategic', { p: 40000000, c: 150000 }], ['iv-associate-buy', { a: 20000000 }], ['iv-ipo-allot', { u: 20000, p: 100 }], ['iv-dividend', { a: 3000000 }], ['iv-bonus-tax', { a: 1000000 }], ['iv-sell-trading', { k: 12000000, b: 10040000, s: 13500000 }], ['iv-fv-trading', { a: 2500000 }], ['iv-fv-strategic', { a: 4000000 }], ['iv-associate-profit', { p: 15000000, h: 30 }], ['iv-associate-dividend', { a: 1000000 }], ['iv-debenture-interest', { a: 800000 }], ['iv-dp-fee', { a: 25000 }], ...PAYROLL(2400000, 1600000, 80000), ['rent-pay', { a: 600000 }], ['iv-deferred-tax', { a: 2500000, r: 25 }], ['@settle', 'tdspay'], ['@settle', 'ssfpay'], ['@settle', 'salpay'], ['@tax', 25], ['@taxset']] },
+
+  { id: 'pe', name: 'Private equity, venture capital and fund managers', short: 'Private equity', icon: 'Briefcase', form: 'company', blurb: 'Specialized investment funds (private equity, venture capital, hedge funds) and the companies that manage them.',
+    points: [
+      'In Nepal private equity and venture capital funds are specialized investment funds run by a SEBON licensed fund manager under the Specialized Investment Fund Regulation 2075. {{verify}}',
+      'A fund that meets the investment entity test (raises money to manage investments, invests only for returns, judges everything on fair value) does not consolidate its portfolio companies: it measures them at fair value through profit or loss (NFRS 10). Venture capital funds may also measure associates this way (NAS 28 para 18).',
+      'Book only capital actually called. Uncalled commitments are disclosed, not recorded.',
+      'Deal costs are expensed, because the investments are at fair value through profit or loss. Unlisted holdings are valued with level 3 methods (NFRS 13), with full disclosure of inputs.',
+      'The manager earns a management fee (typically about 2% a year) and carried interest (typically 20% of profit above a hurdle). For the manager, carry is variable consideration, recognised only when a reversal is unlikely.',
+      'Exits of unlisted stakes carry 15% advance tax for a resident entity (section 95Ka). Whether the fund or only its unit holders bear tax, and the tax on distributions, need confirming. {{verify}}',
+      'Section 57 change of control does not apply when new capital comes into a startup, venture capital or private equity fund while existing holders keep their shares.',
+    ],
+    year: [['pe-first-close', { a: 200000000 }], ['pe-capital-call', { a: 100000000 }], ['pe-call-receipt', { a: 100000000 }], ['pe-invest', { a: 150000000 }], ['pe-invest', { a: 80000000 }], ['pe-deal-cost', { a: 3000000 }], ['pe-mgmt-fee', { c: 300000000, r: 2, q: 12 }], ['pe-mgmt-fee-pay', { a: 6000000 }], ['pe-portfolio-dividend', { a: 5000000 }], ['pe-exit', { k: 80000000, b: 80000000, s: 120000000 }], ['pe-fv-gain', { a: 30000000 }], ['pe-carry', { p: 50000000, r: 20 }], ['pe-sebon-fee', { a: 500000 }], ['pe-distribution', { a: 60000000 }], ['pe-distribution-pay', { a: 60000000 }], ['@settle', 'tdspay']] },
+
   { id: 'realestate', name: 'Real estate and housing', short: 'Real estate', icon: 'Building2', form: 'company', blurb: 'Land plotting, housing and apartment developers, land brokers.',
     points: [
       'Land and buildings a developer holds to sell are inventory, not fixed assets.',

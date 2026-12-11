@@ -34,6 +34,7 @@ advstaff|Staff advances and loans|CA|Loans and advances|
 prepaid|Prepaid expenses|CA|Advances and prepayments|
 related|Due from related parties|CA|Loans and advances|Disclose under NAS 24. Interest free loans to related parties draw IRD attention.
 othrec|Other receivables|CA|Trade and other receivables|
+callrec|Capital called from fund investors, not yet received|CA|Trade and other receivables|Only money called is recorded; uncalled commitments are disclosed, not booked.
 claimrec|Insurance claim receivable|CA|Other current assets|
 grantrec|Grant receivable|CA|Other current assets|
 disbrec|Client disbursements recoverable|CA|Trade and other receivables|
@@ -91,6 +92,9 @@ invprop|Investment property|NCA|Investment property|NAS 40.
 invest|Long term investments in shares|NCA|Investments|
 invsub|Investment in subsidiaries and associates|NCA|Investments|
 invst|Short term investments (listed shares)|CA|Investments|
+mfunits|Mutual fund units|CA|Investments|Income of a SEBON approved mutual fund is exempt in the fund (section 10).
+invfv|Investments at fair value through profit or loss (portfolio companies)|NCA|Investments|Investment entities and venture capital funds measure their holdings at fair value (NFRS 10 investment entity exception, NAS 28 para 18).
+invassoc|Investment in associates (equity method)|NCA|Investments|NAS 28: cost plus share of profit less dividends received.
 bond|Bonds and debentures held|NCA|Investments|
 dta|Deferred tax asset|NCA|Deferred tax|NAS 12.
 
@@ -124,6 +128,9 @@ dtl|Deferred tax liability|NCL|Deferred tax|NAS 12.
 royaltypay|Royalty payable to government|CL|Other current liabilities|
 csrpay|CSR fund payable|CL|Other current liabilities|
 divpay|Dividend payable|CL|Other current liabilities|
+distpay|Distributions payable to fund unit holders|CL|Other current liabilities|
+mgmtfeepay|Management fee payable to the fund manager|CL|Other current liabilities|
+carrypay|Carried interest payable to the fund manager|CL|Other current liabilities|Owed only after investors get their capital and the hurdle return.
 interestpay|Interest payable|CL|Other current liabilities|
 provision|Provisions (claims, warranties, litigation)|CL|Provisions|NAS 37. Deductible only when actually paid, so it creates a deferred tax asset.
 loan|Term loan from bank|NCL|Borrowings|
@@ -155,7 +162,8 @@ statres|Statutory reserve fund|EQ|Reserves|
 regres|Regulatory reserve|EQ|Reserves|Set aside from retained earnings as NRB directs; not distributable.
 revres|Revaluation reserve|EQ|Other components of equity|Through other comprehensive income.
 fvres|Fair value reserve (OCI)|EQ|Other components of equity|
-divdecl|Dividend declared|EQc|Retained earnings|Appropriation of profit, not an expense. Recorded in the statement of changes in equity.
+unitcap|Unit capital of the fund|EQ|Unit capital|Equity for closed end fund units that investors cannot put back; puttable units can be liabilities under NAS 32.
+divdecl|Dividend or distribution declared|EQc|Retained earnings|Appropriation of profit, not an expense. Recorded in the statement of changes in equity.
 memshare|Member share capital|EQ|Share capital|
 genfund|General fund (unrestricted)|FUND|Funds|
 restfund|Restricted fund (donor)|FUND|Funds|
@@ -184,6 +192,12 @@ donationinc|Donations received|REV|Income|
 membershipinc|Membership and service fees|REV|Income|
 rentinc|Rental income|OI|Other income|TDS of 10% is deducted by a business tenant.
 interestinc|Interest income|OI|Other income|
+divrev|Dividend income (investment business)|REV|Revenue from investments|5% withholding on dividend from resident companies is a final tax.
+gainrev|Gain on sale of investments (investment business)|REV|Revenue from investments|Capital gains tax withheld at sale is an advance tax for a resident entity.
+fvrev|Fair value change on investments (investment business)|REV|Revenue from investments|Unrealised; taxed only when sold.
+mgmtfeeinc|Fund management and advisory fees|REV|Revenue|
+carryinc|Performance fee and carried interest|REV|Revenue|Recognise only when it is highly probable it will not reverse (NFRS 15 variable consideration).
+assocshare|Share of profit of associates|OI|Other income|Equity method. Not taxable; tax follows the dividend actually received.
 divinc|Dividend income|OI|Other income|5% final withholding on dividend from resident companies.
 gainasset|Gain or loss on sale of assets|OI|Other income|For tax, pool sale proceeds reduce the pool (Schedule 2), not this book gain.
 fxgain|Foreign exchange gain or loss|OI|Other income|
@@ -194,6 +208,7 @@ fvgain|Fair value gain or loss on investments|OI|Other income|
 fvbio|Fair value change of biological assets|OI|Other income|
 miscinc|Miscellaneous income|OI|Other income|
 ocigain|Revaluation and fair value gains (OCI)|OCI|Other comprehensive income|Shown below profit; never part of profit.
+ocifv|Fair value change on equity investments (OCI)|OCI|Other comprehensive income|Never recycled to profit, even on sale; closed to the fair value reserve.
 
 # Cost of sales
 purchases|Purchases|COS|Cost of sales|
@@ -242,6 +257,11 @@ preop|Pre operating and formation expenses|OPX|Administrative expenses|Under NFR
 progexp|Programme expenses|OPX|Programme expenditure|NGO spending on the programme itself.
 advert|Advertising and promotion|OPX|Selling and distribution|
 commission|Commission paid|OPX|Selling and distribution|Deduct 15% TDS on commission to a resident.
+brokerage|Brokerage, SEBON and exchange fees on trades|OPX|Administrative expenses|Expensed for investments at fair value through profit or loss; added to cost for others.
+depfee|Depository, demat and custody fees|OPX|Administrative expenses|
+mgmtfeeexp|Fund management fee|OPX|Administrative expenses|
+carryexp|Carried interest to the fund manager|OPX|Administrative expenses|
+dealcost|Deal, valuation and due diligence costs|OPX|Administrative expenses|
 carriageout|Carriage outward and delivery|OPX|Selling and distribution|
 discallowed|Discount allowed|OPX|Selling and distribution|
 gift|Gifts, entertainment and business promotion|OPX|Selling and distribution|Keep bills and purpose; personal entertainment is not deductible.

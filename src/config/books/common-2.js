@@ -191,9 +191,9 @@ S('invest');
 J('shares-buy', 'Listed shares bought', 'Shares bought through a broker.', 'a:Price paid:200000; c:Broker commission and fees:1000',
   'dr invst a+c | cr bank a+c',
   { x: 'Investments are recorded at cost including transaction costs (except those measured at fair value through profit or loss, where costs are expensed).' });
-J('shares-sell', 'Listed shares sold, capital gain', 'Shares sold through a broker; capital gains tax deducted.', 'c:Cost:201000; s:Net sale proceeds:260000; r:Capital gains tax rate:15:%',
-  'dr bank s-(s-c)*r/100 | dr advtax (s-c)*r/100 | cr invst c | cr gainasset s-c',
-  { x: 'The gain is the difference between the net proceeds and cost. The broker deducts capital gains tax and deposits it.', tax: 'Rates: 5% or 7.5% for individuals by holding period, 10% for entities on listed shares; the tax withheld is a credit for an entity. {{verify}}', verify: true });
+J('shares-sell', 'Listed shares sold, capital gain', 'Shares sold through a broker; capital gains tax deducted.', 'c:Cost:201000; s:Net sale proceeds:260000; CG:listedEntity',
+  'dr bank s-(s-c)*g/100 | dr advtax (s-c)*g/100 | cr invst c | cr gainasset s-c',
+  { x: 'The gain is the difference between the net proceeds and cost. The broker deducts capital gains tax and deposits it.', tax: 'Section 95Ka(2) as amended by the Finance Act 2083: listed shares 7.5% (held over 365 days) or 10% for individuals, 10% for resident entities, 25% for others. Unlisted shares: 10% individuals, 15% entities. For a resident entity the tax withheld is a credit against its tax.', ref: 'Income Tax Act 2058, section 95Ka(2)' });
 J('dividend-received', 'Dividend received from a company', 'Cash dividend credited after withholding.', 'a:Gross dividend:50000; T:dividend',
   'dr bank a-a*t/100 | dr taxexp a*t/100 | cr divinc a',
   { x: 'Dividend is other income. The 5% withheld is a final tax, so it is shown as tax expense, not a credit.', tax: 'Final withholding (section 92); not included again in taxable income.' });
@@ -201,7 +201,7 @@ J('fv-gain', 'Fair value gain on trading shares', 'Year end: listed shares value
   'dr invst a | cr fvgain a',
   { x: 'Investments held for trading are measured at fair value through profit or loss (NFRS 9).', tax: 'Unrealised gains are not taxed until sale.' });
 J('fv-oci', 'Fair value gain on strategic shares (OCI)', 'Long term shares designated at fair value through OCI.', 'a:Increase in fair value:100000',
-  'dr invest a | cr ocigain a',
+  'dr invest a | cr ocifv a',
   { x: 'For equity investments designated at fair value through OCI, gains never pass through profit, even when sold.' });
 J('loan-given', 'Loan given to another party', 'The business lends money.', 'a:Loan:500000',
   'dr loangiven a | cr bank a',

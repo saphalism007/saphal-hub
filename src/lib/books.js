@@ -38,12 +38,15 @@ const tdsRate = (id) => {
   return [r.rate * 100, r.label];
 };
 
-/** "a:Amount:100000; V; T:rent; SSF; p:Rate:10:%" into [id, label, default, suffix]. V is VAT, T:id a TDS rate, SSF the two SSF shares, all from rates.js. */
+const CG_LABEL = { listedEntity: 'listed shares, resident entity', unlistedEntity: 'unlisted shares, resident entity', listedOver365: 'listed shares, individual, held over 365 days', listedUpto365: 'listed shares, individual, held up to 365 days', unlistedIndividual: 'unlisted shares, individual', others: 'non resident and others' };
+
+/** "a:Amount:100000; V; T:rent; CG:listedEntity (capital gains rate); SSF; p:Rate:10:%" into [id, label, default, suffix]. V is VAT, T:id a TDS rate, SSF the two SSF shares, all from rates.js. */
 export function parseVars(src) {
   if (!src) return [];
   return src.split(';').map((s) => s.trim()).filter(Boolean).flatMap((tok) => {
     if (tok === 'SSF') return [['er', 'Employer SSF share of basic', RATES.labour.ssf.employer * 100, '%'], ['ee', 'Employee SSF share of basic', RATES.labour.ssf.employee * 100, '%']];
     if (tok === 'V') return [['v', 'VAT rate', VATP, '%']];
+    if (tok.startsWith('CG:')) { const k = tok.slice(3); const r = RATES.capitalGains[k]; if (r == null) throw new Error(`Unknown capital gains rate ${k}`); return [['g', `Capital gains tax rate (${CG_LABEL[k] || k})`, r * 100, '%']]; }
     if (tok.startsWith('T:')) { const [rate, label] = tdsRate(tok.slice(2)); return [['t', `TDS rate: ${label}`, rate, '%']]; }
     const [id, label, def, suf] = tok.split(':');
     return [[id, label, Number(def), suf === '%' ? '%' : suf || 'NPR']];
@@ -199,7 +202,7 @@ export function closingEntries(bal, form = 'company') {
   if (Math.abs(p) >= 0.005) move(p >= 0 ? `Transfer the profit to ${ACCOUNTS[target].name.toLowerCase()}` : `Transfer the loss to ${ACCOUNTS[target].name.toLowerCase()}`, p >= 0 ? [{ side: 'dr', key: 'pl', amount: p }, { side: 'cr', key: target, amount: p }] : [{ side: 'dr', key: target, amount: -p }, { side: 'cr', key: 'pl', amount: -p }]);
   // 4. OCI to reserve.
   for (const [k, v] of of(['OCI'])) {
-    const l1 = { side: v < 0 ? 'dr' : 'cr', key: k, amount: Math.abs(v) }; const l2 = { side: v < 0 ? 'cr' : 'dr', key: 'revres', amount: Math.abs(v) };
+    const l1 = { side: v < 0 ? 'dr' : 'cr', key: k, amount: Math.abs(v) }; const l2 = { side: v < 0 ? 'cr' : 'dr', key: k === 'ocifv' ? 'fvres' : 'revres', amount: Math.abs(v) };
     move('Close other comprehensive income to the revaluation reserve', l1.side === 'dr' ? [l1, l2] : [l2, l1]);
   }
   // 5. Drawings and dividends.

@@ -4,10 +4,11 @@ import common2 from './common-2.js';
 import ind1 from './ind-1.js';
 import ind2 from './ind-2.js';
 import ind3 from './ind-3.js';
+import ind4 from './ind-4.js';
 import { INDUSTRIES, industryById } from './industries.js';
 import { STAGES } from '../../lib/books.js';
 
-export const ENTRIES = [...common1, ...common2, ...ind1, ...ind2, ...ind3];
+export const ENTRIES = [...common1, ...common2, ...ind1, ...ind2, ...ind3, ...ind4];
 export const ENTRY_BY_ID = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
 export { INDUSTRIES, industryById };
 
